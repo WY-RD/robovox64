@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIX4CAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSI1IiBwcmVzZXRJZD0iYXBlbWFuX2FtYmllbnQiIHByZXNldE5hbWU9IjA2OiBBUEVNQU4gQU1CSUVOVCAoM3hPU0MpIj48UEFSQU0gaWQ9ImNhcnJpZXIiIHZhbHVlPSIwLjAiLz48UEFSQU0gaWQ9ImNoYXJhY3RlciIgdmFsdWU9IjEuMCIvPjxQQVJBTSBpZD0iY2hvcnVzIiB2YWx1ZT0iMC4yODAwMDAwMDExOTIwOTI5Ii8+PFBBUkFNIGlkPSJjb25zb25hbnQiIHZhbHVlPSIwLjQwMDAwMDAwNTk2MDQ2NDUiLz48UEFSQU0gaWQ9ImNydXNoIiB2YWx1ZT0iMC40Nzk5OTk5ODkyNzExNjM5Ii8+PFBBUkFNIGlkPSJkYXRhcmF0ZSIgdmFsdWU9IjM0LjAiLz48UEFSQU0gaWQ9ImZvcm1hbnQiIHZhbHVlPSItMC45OTk5OTk3NjE1ODE0MjA5Ii8+PFBBUkFNIGlkPSJtaXgiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9Im1vZGUiIHZhbHVlPSIwLjAiLz48UEFSQU0gaWQ9Im91dHB1dCIgdmFsdWU9IjEuNDAwMDAwMDk1MzY3NDMyIi8+PFBBUkFNIGlkPSJyZXNvbmFuY2UiIHZhbHVlPSIxMS44MDAwMDAxOTA3MzQ4NiIvPjxQQVJBTSBpZD0icm9ib3QiIHZhbHVlPSIwLjk0OTk5OTk4ODA3OTA3MSIvPjwvUk9CT1ZPWDY0PgA=</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>06: APEMAN AMBIENT (3xOSC)</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

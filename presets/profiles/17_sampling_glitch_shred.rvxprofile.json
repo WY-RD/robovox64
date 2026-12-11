@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "17_sampling_glitch_shred",
+  "name": "USER: 17 GLITCH SHRED",
+  "shortName": "GLITCH SHRED",
+  "source_ref": {
+    "title": "ROBOVOX-64 v2.0 Carrier-less Showcase",
+    "duration_sec": 2.0
+  },
+  "selected_variant": 0,
+  "variants": [
+    {
+      "label": "CLOSEST",
+      "engine_id": "SamplingGlitch",
+      "scale_id": "MinorPentatonic",
+      "root_pc": 2,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 0,
+        "robot": 0.78,
+        "resonance": 13.5,
+        "datarate": 72.0,
+        "formant": 2.0,
+        "consonant": 0.32,
+        "crush": 0.35,
+        "chorus": 0.25,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Carrier-less Euclidean stutter & pitch-locked micro-loop",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "BALANCED",
+      "engine_id": "EuroVocalistDirect",
+      "scale_id": "NaturalMinor",
+      "root_pc": 7,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 7,
+        "robot": 0.86,
+        "resonance": 11.0,
+        "datarate": 165.0,
+        "formant": 1.2,
+        "consonant": 0.35,
+        "crush": 0.20,
+        "chorus": 0.42,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Direct TD-PSOLA pitch-quantized vocal harmony",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "HARDWARE-PURE",
+      "engine_id": "MetallicDroid",
+      "scale_id": "FixedMonotone",
+      "root_pc": 0,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 1,
+        "carrier": 0,
+        "robot": 0.92,
+        "resonance": 14.0,
+        "datarate": 55.0,
+        "formant": -2.0,
+        "consonant": 0.28,
+        "crush": 0.50,
+        "chorus": 0.0,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Dry metallic comb waveguide + diode ring-mod",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "CREATIVE",
+      "engine_id": "SamplingGlitch",
+      "scale_id": "Chromatic",
+      "root_pc": 0,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 0,
+        "robot": 0.94,
+        "resonance": 16.0,
+        "datarate": 145.0,
+        "formant": -4.0,
+        "consonant": 0.40,
+        "crush": 0.45,
+        "chorus": 0.45,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Deep formant machine-gun micro-loop freeze",
+        "gap_flags": []
+      }
+    }
+  ]
+}

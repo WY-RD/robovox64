@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROBOVOX-64 v3.3.0 — Interactive 18-Sound Browser &amp; Audio Preview Catalog</title>
+<style>
+:root {
+    --bg: #0e1116;
+    --panel: #161b22;
+    --panel-alt: #1d242e;
+    --card-bg: #1a2029;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --red: #ff3b3b;
+    --cyan: #38d9a9;
+    --amber: #f59f00;
+    --gold: #facc15;
+    --violet: #a78bfa;
+    --blue: #58a6ff;
+    --border: #2d3540;
+}
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: radial-gradient(circle at top right, #1b2230 0%, var(--bg) 55%);
+    color: var(--text);
+    margin: 0;
+    padding: 28px 16px 64px;
+    line-height: 1.6;
+}
+.container {
+    max-width: 1240px;
+    margin: 0 auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 40px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+header {
+    border-bottom: 3px solid var(--red);
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+h1 {
+    margin: 0;
+    font-size: 2.15rem;
+    letter-spacing: 0.04em;
+}
+.subtitle {
+    color: var(--muted);
+    font-size: 0.96rem;
+    margin-top: 6px;
+}
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+.badge-modern { background: rgba(56, 217, 169, 0.14); color: var(--cyan); border: 1px solid rgba(56, 217, 169, 0.5); }
+.badge-retro { background: rgba(255, 59, 59, 0.14); color: var(--red); border: 1px solid rgba(255, 59, 59, 0.5); }
+.badge-featured { background: rgba(245, 159, 0, 0.16); color: var(--amber); border: 1px solid rgba(245, 159, 0, 0.55); }
+.badge-ymo { background: rgba(250, 204, 21, 0.14); color: var(--gold); border: 1px solid rgba(250, 204, 21, 0.55); }
+.badge-v2 { background: rgba(167, 139, 250, 0.16); color: var(--violet); border: 1px solid rgba(167, 139, 250, 0.55); }
+.badge-lineage { background: rgba(88, 166, 255, 0.12); color: var(--blue); border: 1px solid rgba(88, 166, 255, 0.4); }
+
+h2 {
+    font-size: 1.35rem;
+    border-left: 4px solid var(--red);
+    padding-left: 12px;
+    margin: 36px 0 16px;
+}
+
+/* Browser Controls */
+.browser-toolbar {
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    background: rgba(22, 27, 34, 0.94);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.toolbar-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.pill-btn {
+    background: var(--panel-alt);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.pill-btn:hover {
+    color: var(--text);
+    border-color: var(--cyan);
+}
+.pill-btn.active {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+    box-shadow: 0 0 14px rgba(255, 59, 59, 0.35);
+}
+.search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 260px;
+    max-width: 360px;
+}
+.search-input {
+    width: 100%;
+    background: #0d1117;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    outline: none;
+}
+.search-input:focus {
+    border-color: var(--cyan);
+}
+.result-count {
+    font-size: 0.82rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* Sound Cards Grid */
+.sound-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 18px;
+}
+.sound-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.sound-card:hover {
+    border-color: #4b5563;
+}
+.sound-card.is-playing {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 1px rgba(56, 217, 169, 0.35), 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+.card-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+}
+.card-id {
+    font-family: ui-monospace, Menlo, Monaco, monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 2px;
+}
+.badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* 4-Axis Timbre Bars */
+.timbre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
+    background: rgba(13, 17, 23, 0.65);
+    border: 1px solid #252c36;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+.timbre-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.timbre-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+}
+.timbre-track {
+    height: 6px;
+    background: #252c36;
+    border-radius: 999px;
+    overflow: hidden;
+}
+.timbre-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+.fill-robot { background: linear-gradient(90deg, #ff6b6b, var(--red)); }
+.fill-edge { background: linear-gradient(90deg, #f59f00, #ffd43b); }
+.fill-size { background: linear-gradient(90deg, #38d9a9, #69db7c); }
+.fill-space { background: linear-gradient(90deg, #58a6ff, #a78bfa); }
+
+/* A/B Synced Player */
+.ab-player {
+    background: #10141b;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.ab-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.play-btn {
+    background: var(--cyan);
+    color: #0b1116;
+    border: none;
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    min-width: 76px;
+}
+.play-btn.playing {
+    background: var(--red);
+    color: #fff;
+}
+.ab-switch {
+    display: inline-flex;
+    background: #1b222c;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+}
+.ab-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    padding: 5px 10px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ab-btn.active-dry {
+    background: var(--amber);
+    color: #111;
+}
+.ab-btn.active-wet {
+    background: var(--cyan);
+    color: #0b1116;
+}
+.time-readout {
+    margin-left: auto;
+    font-family: ui-monospace, Menlo, Monaco, monospace;
+    font-size: 0.76rem;
+    color: var(--muted);
+}
+.scrub-bar {
+    width: 100%;
+    accent-color: var(--cyan);
+    cursor: pointer;
+    height: 4px;
+}
+.tip-box {
+    font-size: 0.84rem;
+    color: #c9d1d9;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid var(--amber);
+    padding: 7px 10px;
+    border-radius: 0 6px 6px 0;
+}
+.param-line {
+    font-family: ui-monospace, Menlo, Monaco, monospace;
+    font-size: 0.74rem;
+    color: var(--muted);
+}
+
+/* Audition & Showcase Sections */
+.hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+.card {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+}
+.card h3 {
+    margin: 0 0 8px;
+    font-size: 1.02rem;
+}
+audio.native-audio {
+    width: 100%;
+    height: 34px;
+    margin-top: 6px;
+}
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 18px;
+    margin-top: 16px;
+}
+.gallery figure {
+    margin: 0;
+    background: #12161c;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+}
+.gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+}
+.gallery figcaption {
+    margin-top: 8px;
+    font-size: 0.84rem;
+    color: var(--muted);
+    text-align: center;
+}
+code {
+    font-family: ui-monospace, Menlo, Monaco, monospace;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.86em;
+}
+@media (max-width: 720px) {
+    .container { padding: 22px 16px; }
+    .sound-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <h1>ROBOVOX-64 <span style="color:var(--red);">v3.3.0</span></h1>
+            <div class="subtitle">Interactive 18-Sound Browser &amp; Audio Preview Catalog — 16 Factory Presets + 2 v2.0 Engines</div>
+        </div>
+        <div class="badges-row">
+            <span class="badge badge-modern">VST3 / AU / Standalone / CLI</span>
+            <span class="badge badge-ymo">18 Sounds (16 Factory + 2 v2.0)</span>
+            <span class="badge badge-v2">A/B Synced Dry/Wet Preview</span>
+        </div>
+    </header>
+
+    <h2>1. インタラクティブ 18サウンド・ブラウザ (A/B Dry/Wet 即時試聴)</h2>
+    <div class="browser-toolbar">
+        <div class="toolbar-top">
+            <div class="filter-pills" id="filterPills">
+                <button class="pill-btn active" data-cat="ALL">ALL (18)</button>
+                <button class="pill-btn" data-cat="TALK & FUNK">TALK &amp; FUNK</button>
+                <button class="pill-btn" data-cat="80S CHIP">80S CHIP</button>
+                <button class="pill-btn" data-cat="CHOIR & SYN">CHOIR &amp; SYN</button>
+                <button class="pill-btn" data-cat="TUNE & FX">TUNE &amp; FX</button>
+                <button class="pill-btn" data-cat="VOICE ONLY">VOICE ONLY</button>
+                <button class="pill-btn" data-cat="MIDI">MIDI</button>
+            </div>
+            <div class="search-wrap">
+                <input type="search" id="searchBox" class="search-input" placeholder="検索: Kraftwerk, Daft Punk, YMO, glitch, talkbox...">
+                <span class="result-count" id="resultCount">18 / 18</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="sound-grid" id="soundGrid"></div>
+
+    <h2>2. オーディション用ドライ入力フレーズ (48kHz / 16-bit Mono / -18 dBFS RMS)</h2>
+    <div class="hero-grid">
+        <div class="card">
+            <h3>01: English Robot Phrase (Daniel)</h3>
+            <p style="color:var(--muted);font-size:0.88rem;"><code>presets/audition/01_en_robot_phrase.wav</code> — 英語スピーチ系プリセット（Apeman / Votrax / Talker）の明瞭度検証用。</p>
+            <audio class="native-audio" controls src="presets/audition/01_en_robot_phrase.wav"></audio>
+        </div>
+        <div class="card">
+            <h3>02: Japanese Vocal Phrase (Kyoko)</h3>
+            <p style="color:var(--muted);font-size:0.88rem;"><code>presets/audition/02_ja_vocal_phrase.wav</code> — 日本語子音・母音のボコーダー追従性テスト用。</p>
+            <audio class="native-audio" controls src="presets/audition/02_ja_vocal_phrase.wav"></audio>
+        </div>
+        <div class="card">
+            <h3>03: Melodic Sing Phrase (A3→C#4→E4→D4→B3→A3)</h3>
+            <p style="color:var(--muted);font-size:0.88rem;"><code>presets/audition/03_melodic_sing_phrase.wav</code> — Digital Love / Blue Da Ba Dee / Dance Floor / Rydeen Joa 歌唱検証用。</p>
+            <audio class="native-audio" controls src="presets/audition/03_melodic_sing_phrase.wav"></audio>
+        </div>
+    </div>
+
+    <h2>3. マスター・ショーケース音源 (Full Demo Tracks)</h2>
+    <div class="hero-grid">
+        <div class="card">
+            <h3>14: RYDEEN JOA (YMO 1979 KORG PS-3100)</h3>
+            <p style="color:var(--muted);font-size:0.88rem;">「ジョアァー！」専用シャウト実演 &amp; 日本語解説付きショーケース。</p>
+            <audio class="native-audio" controls src="demo_audio/apeman_showcase/rydeen_joa_shout.wav"></audio>
+            <audio class="native-audio" controls src="demo_audio/apeman_showcase/preset_14_rydeen_joa.wav"></audio>
+        </div>
+        <div class="card">
+            <h3>16: BLUE DA BA DEE (Auto Verse &amp; MIDI Chorus)</h3>
+            <p style="color:var(--muted);font-size:0.88rem;">G Natural Minor ハードクオンタイズ &amp; 4ボイスポリフォニック MIDI コーラス。</p>
+            <audio class="native-audio" controls src="demo_audio/blue65_demo/blue65_auto_verse.wav"></audio>
+            <audio class="native-audio" controls src="demo_audio/blue65_demo/blue65_midi_chorus.wav"></audio>
+        </div>
+        <div class="card">
+            <h3>日本語人間音声 全15プリセット比較デモ</h3>
+            <p style="color:var(--muted);font-size:0.88rem;">Kyoko 音声による全15プリセット連続比較（<code>robovox_japanese_human_demo.wav</code>）。</p>
+            <audio class="native-audio" controls src="demo_audio/robovox_japanese_human_demo.wav"></audio>
+            <audio class="native-audio" controls src="demo_audio/robovox_all_presets_demo.wav"></audio>
+        </div>
+    </div>
+
+    <h2>4. ハードウェア・ラック GUI スナップショット</h2>
+    <div class="gallery">
+        <figure>
+            <img src="docs/images/ui_snapshot_blue_da_ba_dee.png" alt="16: BLUE DA BA DEE UI">
+            <figcaption>16: <code>BLUE DA BA DEE</code> (IVL TD-PSOLA Euro Vocalist)</figcaption>
+        </figure>
+        <figure>
+            <img src="docs/images/ui_snapshot_harder_better.png" alt="15: HARDER BETTER TALKER UI">
+            <figcaption>15: <code>HARDER BETTER TALKER</code> (DigiTech Talker LPC-24 NuVo)</figcaption>
+        </figure>
+        <figure>
+            <img src="docs/images/ui_snapshot_rydeen_joa.png" alt="14: RYDEEN JOA UI">
+            <figcaption>14: <code>RYDEEN JOA</code> (YMO KORG PS-3100 KLM-62 Resonator)</figcaption>
+        </figure>
+        <figure>
+            <img src="docs/images/ui_snapshot_dance_floor.png" alt="12: DANCE FLOOR UI">
+            <figcaption>12: <code>DANCE FLOOR</code> (Zapp &amp; Roger Minimoog + Vinyl Tube)</figcaption>
+        </figure>
+        <figure>
+            <img src="docs/images/ui_snapshot_computer_love.png" alt="13: COMPUTER LOVE FM UI">
+            <figcaption>13: <code>COMPUTER LOVE FM</code> (Yamaha DX100 Alg 2 4-Op FM)</figcaption>
+        </figure>
+        <figure>
+            <img src="docs/images/ui_snapshot_digital_love.png" alt="11: DIGITAL LOVE UI">
+            <figcaption>11: <code>DIGITAL LOVE</code> (Daft Punk Discovery Singing Vocoder)</figcaption>
+        </figure>
+        <figure>
+            <img src="docs/images/ui_snapshot_retro.png" alt="02: ELECTRONIC APEMAN UI">
+            <figcaption>02: <code>ELECTRONIC APEMAN</code> (Karl Bartos Speech Chip)</figcaption>
+        </figure>
+        <figure>
+            <img src="docs/images/ui_snapshot.png" alt="01: STUDIO DEFAULT UI">
+            <figcaption>01: <code>STUDIO DEFAULT</code> (AUTO / MODERN)</figcaption>
+        </figure>
+    </div>
+</div>
+
+<script>
+const SOUNDS = [
+  {
+    num: "01", id: "default", name: "STUDIO DEFAULT",
+    cats: ["CHOIR & SYN", "VOICE ONLY"],
+    mode: "AUTO / MODERN / 3xOSC",
+    lineage: "Studio Linear / Andy Simper TPT-SVF",
+    badgeClass: "badge-modern",
+    wet: "demo_audio/presets/01_studio_default.wav",
+    robot: 80, q: 10.0, datarate: 40, formant: 0.0, cons: 25, crush: 50, chorus: 30, out: "0.0 dB",
+    tip: "位相線形16バンド TPT-SVF の標準基準音。まずはこのプリセットで入力ゲインと発声の明瞭度を確認してください。"
+  },
+  {
+    num: "02", id: "apeman", name: "ELECTRONIC APEMAN",
+    cats: ["80S CHIP", "VOICE ONLY"],
+    mode: "AUTO / RETRO / CHIP LSI",
+    lineage: "1981 Kraftwerk / Karl Bartos / TI TMS5100",
+    badgeClass: "badge-retro",
+    wet: "demo_audio/presets/02_electronic_apeman.wav",
+    robot: 97, q: 6.8, datarate: 26, formant: -0.7, cons: 40, crush: 22, chorus: 0, out: "0.0 dB",
+    tip: "低音寄りの英語・日本語ナレーションに最適。抑揚を殺して平坦に喋ると 80年代アナログ・ロボット感が際立ちます。"
+  },
+  {
+    num: "03", id: "apeman_open", name: "APEMAN OPEN (CLASSIC)",
+    cats: ["80S CHIP", "VOICE ONLY"],
+    mode: "AUTO / RETRO / CHIP LSI",
+    lineage: "1981 Kling Klang / Open Speech Chip",
+    badgeClass: "badge-retro",
+    wet: "demo_audio/presets/03_apeman_open.wav",
+    robot: 96, q: 6.2, datarate: 28, formant: 0.0, cons: 38, crush: 18, chorus: 0, out: "+0.5 dB",
+    tip: "02 よりフォルマント補正をニュートラルにし、Qを下げて開放的なクラシック・トークチップ質感を再現。"
+  },
+  {
+    num: "04", id: "apeman_tube", name: "APEMAN TUBE (CLEAN CHIP)",
+    cats: ["80S CHIP", "VOICE ONLY"],
+    mode: "AUTO / RETRO / CHIP LSI",
+    lineage: "Clean Chip / High-Q Tube Resonance",
+    badgeClass: "badge-retro",
+    wet: "demo_audio/presets/04_apeman_tube.wav",
+    robot: 96, q: 13.2, datarate: 28, formant: 0.7, cons: 36, crush: 18, chorus: 0, out: "+0.2 dB",
+    tip: "高い Q=13.2 により母音の共鳴ピークが鋭く立ち、ミックスの中でも埋もれない芯のあるチップボイスになります。"
+  },
+  {
+    num: "05", id: "apeman_grit", name: "APEMAN GRIT (CHIP)",
+    cats: ["80S CHIP", "VOICE ONLY"],
+    mode: "AUTO / RETRO / CHIP LSI",
+    lineage: "TI TMS5100 / 12-bit DAC Grit",
+    badgeClass: "badge-retro",
+    wet: "demo_audio/presets/05_apeman_grit.wav",
+    robot: 96, q: 14.4, datarate: 28, formant: 0.7, cons: 38, crush: 62, chorus: 0, out: "+0.9 dB",
+    tip: "Crush 62% の粗い量子化ノイズと高Q共振で、初期 Speak & Spell 風のザラついたローファイ音声を演出。"
+  },
+  {
+    num: "06", id: "apeman_ambient", name: "APEMAN AMBIENT (3xOSC)",
+    cats: ["80S CHIP", "CHOIR & SYN", "VOICE ONLY"],
+    mode: "AUTO / RETRO / 3xOSC",
+    lineage: "1980s Kling Klang 3xOsc Analog Vocoder",
+    badgeClass: "badge-retro",
+    wet: "demo_audio/presets/06_apeman_ambient.wav",
+    robot: 95, q: 11.8, datarate: 34, formant: -1.0, cons: 40, crush: 48, chorus: 28, out: "+1.4 dB",
+    tip: "3xOsc と BBD コーラス 28% により、レトロな質感のまま立体的な空間の広がりを与えるアンビエント仕様。"
+  },
+  {
+    num: "07", id: "apeman_midi", name: "APEMAN VOCODER (MIDI)",
+    cats: ["80S CHIP", "MIDI"],
+    mode: "MANUAL / RETRO / 3xOSC",
+    lineage: "Kraftwerk Polyphonic MIDI Vocoder",
+    badgeClass: "badge-retro",
+    wet: "demo_audio/presets/07_apeman_midi.wav",
+    robot: 90, q: 10.8, datarate: 42, formant: -0.6, cons: 38, crush: 40, chorus: 36, out: "+1.4 dB",
+    tip: "MANUAL モード用。MIDI キーボードでマイナーコードを弾きながら喋ると、重厚な和音ロボットボイスになります。"
+  },
+  {
+    num: "08", id: "electric_cafe", name: "ELECTRIC CAFE 1986",
+    cats: ["80S CHIP", "VOICE ONLY"],
+    mode: "AUTO / RETRO / 3xOSC",
+    lineage: "1986 Kraftwerk Electric Cafe / Musique Non Stop",
+    badgeClass: "badge-retro",
+    wet: "demo_audio/presets/08_electric_cafe.wav",
+    robot: 86, q: 10.6, datarate: 48, formant: -0.4, cons: 44, crush: 36, chorus: 34, out: "+1.4 dB",
+    tip: "Consonant 44% で子音のキレを強調。短いリズムフレーズや「Musique Non Stop」風の反復ボコーダーに最適。"
+  },
+  {
+    num: "09", id: "votrax_raw", name: "VOTRAX SC-01 RAW",
+    cats: ["80S CHIP", "VOICE ONLY"],
+    mode: "AUTO / RETRO / CHIP LSI",
+    lineage: "1980 Votrax SC-01 Phoneme Synthesizer",
+    badgeClass: "badge-retro",
+    wet: "demo_audio/presets/09_votrax_raw.wav",
+    robot: 100, q: 14.0, datarate: 26, formant: 1.8, cons: 36, crush: 70, chorus: 0, out: "+0.6 dB",
+    tip: "Robot 100% 完全モノトーン＋Formant +1.8 st。無感情な 1980年初期音素合成チップの硬質な響きを再現。"
+  },
+  {
+    num: "10", id: "kling_klang", name: "KLING KLANG STRINGS",
+    cats: ["CHOIR & SYN", "MIDI"],
+    mode: "MANUAL / MODERN / VP-330",
+    lineage: "Roland VP-330 Vocoder Plus / MN3004 BBD",
+    badgeClass: "badge-modern",
+    wet: "demo_audio/presets/10_kling_klang_strings.wav",
+    robot: 80, q: 7.6, datarate: 145, formant: 0.2, cons: 32, crush: 14, chorus: 58, out: "+0.6 dB",
+    tip: "MANUAL モードで白玉コードを入力すると、Roland VP-330 譲りの美しいストリングス・クワイアが鳴り響きます。"
+  },
+  {
+    num: "11", id: "digital_love", name: "DIGITAL LOVE",
+    cats: ["CHOIR & SYN", "TUNE & FX", "VOICE ONLY"],
+    mode: "AUTO / MODERN / 3xOSC",
+    lineage: "2001 Daft Punk Discovery / A-Major Tenor",
+    badgeClass: "badge-featured",
+    wet: "demo_audio/presets/11_digital_love.wav",
+    robot: 55, q: 7.4, datarate: 185, formant: 1.1, cons: 30, crush: 14, chorus: 52, out: "+1.0 dB",
+    tip: "Aメジャー・スケール自動クオンタイズ。メロディを歌い上げると人間味を残したままフレンチタッチな歌声に変換。"
+  },
+  {
+    num: "12", id: "dance_floor", name: "DANCE FLOOR",
+    cats: ["TALK & FUNK", "VOICE ONLY"],
+    mode: "AUTO / MODERN / MOOG TB",
+    lineage: "1980s Zapp & Roger / Minimoog + 1.6m Vinyl Tube",
+    badgeClass: "badge-featured",
+    wet: "demo_audio/presets/12_dance_floor.wav",
+    robot: 92, q: 11.8, datarate: 112, formant: -0.2, cons: 42, crush: 28, chorus: 0, out: "+0.4 dB",
+    tip: "ファンク・トークボックス定番。口を大きく動かして母音をはっきり発音するとビニールチューブ管共鳴が映えます。"
+  },
+  {
+    num: "13", id: "computer_love", name: "COMPUTER LOVE FM",
+    cats: ["TALK & FUNK", "VOICE ONLY"],
+    mode: "AUTO / MODERN / DX100 FM",
+    lineage: "Zapp / Yamaha DX100 Alg 2 Solid Bass",
+    badgeClass: "badge-featured",
+    wet: "demo_audio/presets/13_computer_love.wav",
+    robot: 88, q: 13.4, datarate: 148, formant: 0.3, cons: 38, crush: 20, chorus: 20, out: "+0.6 dB",
+    tip: "Yamaha DX100 の金属的でタイトな 4-Op FM キャリアを採用。メロウなスローファンクや R&B コーラスに最適。"
+  },
+  {
+    num: "14", id: "rydeen_joa", name: "RYDEEN JOA",
+    cats: ["CHOIR & SYN", "TUNE & FX", "VOICE ONLY"],
+    mode: "AUTO / MODERN / KORG RES",
+    lineage: "1979 YMO / KORG PS-3100 KLM-62 + Sansui QS-1",
+    badgeClass: "badge-ymo",
+    wet: "demo_audio/presets/14_rydeen_joa.wav",
+    robot: 86, q: 8.8, datarate: 165, formant: 0.4, cons: 36, crush: 16, chorus: 56, out: "+1.4 dB",
+    tip: "「ジョア！」や「ホワァー！」とアタック強めに発声すると、バクトロール包絡による [o]→[a] 掃引が劇的に作動。"
+  },
+  {
+    num: "15", id: "harder_better", name: "HARDER BETTER TALKER",
+    cats: ["TALK & FUNK", "VOICE ONLY"],
+    mode: "AUTO / MODERN / DIGITECH TALKER",
+    lineage: "2001 Daft Punk / DigiTech Talker LPC-24 NuVo",
+    badgeClass: "badge-featured",
+    wet: "demo_audio/presets/15_harder_better_talker.wav",
+    robot: 88, q: 10.2, datarate: 175, formant: 0.15, cons: 34, crush: 18, chorus: 16, out: "+0.8 dB",
+    tip: "24次オールポール LPC により子音の輪郭が極めて明瞭。早口のリズミカルな歌詞やラップ調フレーズに最適です。"
+  },
+  {
+    num: "16", id: "blue_da_ba_dee", name: "BLUE DA BA DEE",
+    cats: ["TUNE & FX", "VOICE ONLY", "MIDI"],
+    mode: "AUTO / MODERN / EURO VOCALIST",
+    lineage: "1998 Eiffel 65 / IVL TD-PSOLA Euro Vocalist",
+    badgeClass: "badge-modern",
+    wet: "demo_audio/presets/16_blue_da_ba_dee.wav",
+    robot: 88, q: 11.5, datarate: 180, formant: 1.6, cons: 42, crush: 16, chorus: 48, out: "+4.2 dB",
+    tip: "AUTO では G ナチュラルマイナー階段ピッチ補正、MANUAL では 4音ポリフォニック MIDI ハーモニーとして動作。"
+  },
+  {
+    num: "17", id: "glitch_shred", name: "SAMPLING GLITCH SHRED",
+    cats: ["TUNE & FX", "VOICE ONLY"],
+    mode: "AUTO / v2.0 ENGINE / GLITCH",
+    lineage: "v2.0 Carrier-Optional / Glitch S&H Shredder",
+    badgeClass: "badge-v2",
+    wet: "demo_audio/presets_v2_showcase/17_sampling_glitch_shred.wav",
+    robot: 100, q: 10.0, datarate: 18, formant: 0.0, cons: 25, crush: 50, chorus: 30, out: "0.0 dB",
+    tip: "CLI: --engine glitch --datarate 18 --robot 1.0。低速 S&H と高速リトリガーで声をデジタル・シュレッド化します。"
+  },
+  {
+    num: "18", id: "droid_ring", name: "METALLIC DROID RING",
+    cats: ["TUNE & FX", "VOICE ONLY"],
+    mode: "AUTO / v2.0 ENGINE / DROID",
+    lineage: "v2.0 Carrier-Optional / Ring-Mod Metallic Droid",
+    badgeClass: "badge-v2",
+    wet: "demo_audio/presets_v2_showcase/18_metallic_droid_ring.wav",
+    robot: 80, q: 15.0, datarate: 40, formant: -3.0, cons: 25, crush: 50, chorus: 30, out: "0.0 dB",
+    tip: "CLI: --engine droid --resonance 15 --formant -3。リングモジュレーションと低フォルマントで重金属ドロイド声を生成。"
+  }
+];
+
+const DRY_SRC = "demo_audio/original_voice.wav";
+let activeCat = "ALL";
+let searchQuery = "";
+let activeCardState = null;
+
+function calcTimbre(s) {
+    const edge = Math.min(100, Math.max(8, Math.round((((s.q - 3) / 15) * 0.6 + (s.crush / 100) * 0.4) * 100)));
+    const size = Math.min(100, Math.max(8, Math.round(50 + s.formant * 12)));
+    const space = Math.min(100, Math.max(0, s.chorus));
+    return { robot: s.robot, edge, size, space };
+}
+
+function formatTime(sec) {
+    if (!Number.isFinite(sec)) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60).toString().padStart(2, "0");
+    return `${m}:${s}`;
+}
+
+function pauseAllNativeAudios(exceptEl) {
+    document.querySelectorAll("audio.native-audio").forEach(a => {
+        if (a !== exceptEl && !a.paused) a.pause();
+    });
+}
+
+function stopActiveCard(exceptState) {
+    if (activeCardState && activeCardState !== exceptState) {
+        activeCardState.dryAudio.pause();
+        activeCardState.wetAudio.pause();
+        activeCardState.playBtn.textContent = "▶ PLAY";
+        activeCardState.playBtn.classList.remove("playing");
+        activeCardState.cardEl.classList.remove("is-playing");
+        activeCardState = null;
+    }
+}
+
+document.querySelectorAll("audio.native-audio").forEach(a => {
+    a.addEventListener("play", () => {
+        stopActiveCard(null);
+        pauseAllNativeAudios(a);
+    });
+});
+
+function renderCards() {
+    const grid = document.getElementById("soundGrid");
+    grid.innerHTML = "";
+    const q = searchQuery.trim().toLowerCase();
+
+    const filtered = SOUNDS.filter(s => {
+        const catOk = activeCat === "ALL" || s.cats.includes(activeCat);
+        if (!catOk) return false;
+        if (!q) return true;
+        const hay = `${s.num} ${s.id} ${s.name} ${s.mode} ${s.lineage} ${s.tip} ${s.cats.join(" ")}`.toLowerCase();
+        return hay.includes(q);
+    });
+
+    document.getElementById("resultCount").textContent = `${filtered.length} / ${SOUNDS.length}`;
+
+    filtered.forEach(s => {
+        const t = calcTimbre(s);
+        const card = document.createElement("div");
+        card.className = "sound-card";
+        card.innerHTML = `
+            <div class="card-head">
+                <div>
+                    <div class="card-title">${s.num}: ${s.name}</div>
+                    <div class="card-id">id: <code>${s.id}</code> | ${s.mode}</div>
+                </div>
+                <span class="badge ${s.badgeClass}">${s.cats[0]}</span>
+            </div>
+            <div class="badges-row">
+                <span class="badge badge-lineage">${s.lineage}</span>
+                ${s.cats.includes("MIDI") ? '<span class="badge badge-modern">MIDI</span>' : ""}
+            </div>
+            <div class="timbre-grid">
+                <div class="timbre-item">
+                    <div class="timbre-label"><span>ROBOT</span><span>${t.robot}%</span></div>
+                    <div class="timbre-track"><div class="timbre-fill fill-robot" style="width:${t.robot}%"></div></div>
+                </div>
+                <div class="timbre-item">
+                    <div class="timbre-label"><span>EDGE</span><span>${t.edge}%</span></div>
+                    <div class="timbre-track"><div class="timbre-fill fill-edge" style="width:${t.edge}%"></div></div>
+                </div>
+                <div class="timbre-item">
+                    <div class="timbre-label"><span>VOICE SIZE</span><span>${s.formant >= 0 ? "+" : ""}${s.formant} st</span></div>
+                    <div class="timbre-track"><div class="timbre-fill fill-size" style="width:${t.size}%"></div></div>
+                </div>
+                <div class="timbre-item">
+                    <div class="timbre-label"><span>SPACE</span><span>${t.space}%</span></div>
+                    <div class="timbre-track"><div class="timbre-fill fill-space" style="width:${t.space}%"></div></div>
+                </div>
+            </div>
+            <div class="ab-player">
+                <div class="ab-controls">
+                    <button class="play-btn" type="button">▶ PLAY</button>
+                    <div class="ab-switch">
+                        <button class="ab-btn" data-ab="dry" type="button">A: DRY</button>
+                        <button class="ab-btn active-wet" data-ab="wet" type="button">B: WET</button>
+                    </div>
+                    <span class="time-readout">0:00 / 0:00</span>
+                </div>
+                <input class="scrub-bar" type="range" min="0" max="1000" value="0">
+            </div>
+            <div class="param-line">Q ${s.q} | Rate ${s.datarate} Hz | Cons ${s.cons}% | Crush ${s.crush}% | Out ${s.out}</div>
+            <div class="tip-box">${s.tip}</div>
+        `;
+
+        const dryAudio = new Audio(DRY_SRC);
+        const wetAudio = new Audio(s.wet);
+        dryAudio.preload = "metadata";
+        wetAudio.preload = "metadata";
+
+        const playBtn = card.querySelector(".play-btn");
+        const dryBtn = card.querySelector('[data-ab="dry"]');
+        const wetBtn = card.querySelector('[data-ab="wet"]');
+        const scrub = card.querySelector(".scrub-bar");
+        const timeEl = card.querySelector(".time-readout");
+
+        const state = {
+            cardEl: card,
+            dryAudio,
+            wetAudio,
+            playBtn,
+            mode: "wet",
+            get current() { return this.mode === "dry" ? this.dryAudio : this.wetAudio; },
+            get other() { return this.mode === "dry" ? this.wetAudio : this.dryAudio; }
+        };
+
+        function updateUI() {
+            const cur = state.current;
+            const dur = cur.duration || 0;
+            const pos = cur.currentTime || 0;
+            timeEl.textContent = `${formatTime(pos)} / ${formatTime(dur)}`;
+            if (dur > 0) scrub.value = Math.round((pos / dur) * 1000);
+        }
+
+        [dryAudio, wetAudio].forEach(aud => {
+            aud.addEventListener("loadedmetadata", () => {
+                if (aud === state.current) updateUI();
+            });
+            aud.addEventListener("timeupdate", () => {
+                if (aud === state.current) updateUI();
+            });
+            aud.addEventListener("ended", () => {
+                if (aud === state.current) {
+                    playBtn.textContent = "▶ PLAY";
+                    playBtn.classList.remove("playing");
+                    card.classList.remove("is-playing");
+                    if (activeCardState === state) activeCardState = null;
+                }
+            });
+        });
+
+        playBtn.addEventListener("click", () => {
+            const cur = state.current;
+            if (cur.paused) {
+                pauseAllNativeAudios(null);
+                stopActiveCard(state);
+                activeCardState = state;
+                cur.play();
+                playBtn.textContent = "❚❚ PAUSE";
+                playBtn.classList.add("playing");
+                card.classList.add("is-playing");
+            } else {
+                cur.pause();
+                playBtn.textContent = "▶ PLAY";
+                playBtn.classList.remove("playing");
+                card.classList.remove("is-playing");
+                if (activeCardState === state) activeCardState = null;
+            }
+        });
+
+        function switchAB(targetMode) {
+            if (state.mode === targetMode) return;
+            const prev = state.current;
+            const wasPlaying = !prev.paused;
+            const pos = prev.currentTime || 0;
+            prev.pause();
+
+            state.mode = targetMode;
+            dryBtn.classList.toggle("active-dry", targetMode === "dry");
+            wetBtn.classList.toggle("active-wet", targetMode === "wet");
+
+            const next = state.current;
+            const seekTo = next.duration ? Math.min(pos, next.duration) : pos;
+            next.currentTime = seekTo;
+            updateUI();
+            if (wasPlaying) {
+                next.play();
+            }
+        }
+
+        dryBtn.addEventListener("click", () => switchAB("dry"));
+        wetBtn.addEventListener("click", () => switchAB("wet"));
+
+        scrub.addEventListener("input", () => {
+            const cur = state.current;
+            if (cur.duration > 0) {
+                cur.currentTime = (scrub.value / 1000) * cur.duration;
+                updateUI();
+            }
+        });
+
+        grid.appendChild(card);
+    });
+}
+
+document.getElementById("filterPills").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill-btn");
+    if (!btn) return;
+    document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCat = btn.dataset.cat;
+    renderCards();
+});
+
+document.getElementById("searchBox").addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderCards();
+});
+
+renderCards();
+</script>
+</body>
+</html>

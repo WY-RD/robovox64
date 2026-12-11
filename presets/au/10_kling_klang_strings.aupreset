@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIXkCAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSI5IiBwcmVzZXRJZD0ia2xpbmdfa2xhbmciIHByZXNldE5hbWU9IjEwOiBLTElORyBLTEFORyBTVFJJTkdTIj48UEFSQU0gaWQ9ImNhcnJpZXIiIHZhbHVlPSIwLjAiLz48UEFSQU0gaWQ9ImNoYXJhY3RlciIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0iY2hvcnVzIiB2YWx1ZT0iMC41Nzk5OTk5ODMzMTA2OTk1Ii8+PFBBUkFNIGlkPSJjb25zb25hbnQiIHZhbHVlPSIwLjMxOTk5OTk5Mjg0NzQ0MjYiLz48UEFSQU0gaWQ9ImNydXNoIiB2YWx1ZT0iMC4xNDAwMDAwMDA1OTYwNDY0Ii8+PFBBUkFNIGlkPSJkYXRhcmF0ZSIgdmFsdWU9IjE0NS4wIi8+PFBBUkFNIGlkPSJmb3JtYW50IiB2YWx1ZT0iMC4xOTk5OTk4MDkyNjUxMzY3Ii8+PFBBUkFNIGlkPSJtaXgiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9Im1vZGUiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9Im91dHB1dCIgdmFsdWU9IjAuNjAwMDAwMTQzMDUxMTQ3NSIvPjxQQVJBTSBpZD0icmVzb25hbmNlIiB2YWx1ZT0iNy41OTk5OTk5MDQ2MzI1NjgiLz48UEFSQU0gaWQ9InJvYm90IiB2YWx1ZT0iMC44MDAwMDAwMTE5MjA5MjkiLz48L1JPQk9WT1g2ND4A</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>10: KLING KLANG STRINGS</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

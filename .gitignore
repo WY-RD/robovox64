@@ -1,0 +1,73 @@
+# ==============================================================================
+# ROBOVOX-64 (Model RV-64) Standard .gitignore
+# Archetype: ARCHETYPE_D (Heavy ML & Media / Audio DSP Plugin)
+# ==============================================================================
+
+# Build directories & outputs
+build/
+build-plugin/
+cmake-build-*/
+out/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Dependencies
+external/JUCE/
+
+# Python cache & test artifacts
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Agent teamwork internal working state
+.agents/
+
+# Large binaries & release distributions (distribute via GitHub Releases)
+dist/
+*.dmg
+*.zip
+*.sha256
+*.onnx
+models/*.onnx
+
+# Heavy audio files (exclude large demo/rendered audio, preserve test fixtures & factory presets)
+*.wav
+*.aiff
+*.mp3
+*.flac
+demo_audio/*.wav
+demo_audio/japanese_demo/
+
+# Allow essential test fixtures only
+!tests/fixtures/*.wav
+!tests/fixtures/*.json
+
+# Allow factory preset golden reference WAVs (16MB total, required for bit-exact verification & packaging)
+!demo_audio/presets/*.wav
+!demo_audio/presets_v2_showcase/*.wav
+!presets/audition/*.wav
+
+# Allow documentation markdown inside demo_audio
+!demo_audio/*.md
+
+# Analysis / ephemeral test plots
+reports/spectrogram_*.png
+reports/e2e_hello_*.png
+reports/mplconfig/
+reports/ui_snapshot/
+
+# Internal workspace / development session artifacts
+GEMINI.md
+graphify-out/
+docs/handovers/
+plans/
+reports/
+demo_audio/poc_hbfs/

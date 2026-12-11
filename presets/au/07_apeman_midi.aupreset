@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIYgCAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSI2IiBwcmVzZXRJZD0iYXBlbWFuX21pZGkiIHByZXNldE5hbWU9IjA3OiBBUEVNQU4gVk9DT0RFUiAoTUlESSkiPjxQQVJBTSBpZD0iY2FycmllciIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0iY2hhcmFjdGVyIiB2YWx1ZT0iMS4wIi8+PFBBUkFNIGlkPSJjaG9ydXMiIHZhbHVlPSIwLjM2MDAwMDAxNDMwNTExNDciLz48UEFSQU0gaWQ9ImNvbnNvbmFudCIgdmFsdWU9IjAuMzc5OTk5OTk1MjMxNjI4NCIvPjxQQVJBTSBpZD0iY3J1c2giIHZhbHVlPSIwLjQwMDAwMDAwNTk2MDQ2NDUiLz48UEFSQU0gaWQ9ImRhdGFyYXRlIiB2YWx1ZT0iNDIuMDAwMDAzODE0Njk3MjciLz48UEFSQU0gaWQ9ImZvcm1hbnQiIHZhbHVlPSItMC42MDAwMDAxNDMwNTExNDc1Ii8+PFBBUkFNIGlkPSJtaXgiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9Im1vZGUiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9Im91dHB1dCIgdmFsdWU9IjEuNDAwMDAwMDk1MzY3NDMyIi8+PFBBUkFNIGlkPSJyZXNvbmFuY2UiIHZhbHVlPSIxMC44MDAwMDAxOTA3MzQ4NiIvPjxQQVJBTSBpZD0icm9ib3QiIHZhbHVlPSIwLjg5OTk5OTk3NjE1ODE0MjEiLz48L1JPQk9WT1g2ND4A</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>07: APEMAN VOCODER (MIDI)</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

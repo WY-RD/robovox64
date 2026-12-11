@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "18_metallic_droid_ring",
+  "name": "USER: 18 METALLIC DROID",
+  "shortName": "METALLIC DROID",
+  "source_ref": {
+    "title": "ROBOVOX-64 v2.0 Carrier-less Showcase",
+    "duration_sec": 2.0
+  },
+  "selected_variant": 0,
+  "variants": [
+    {
+      "label": "CLOSEST",
+      "engine_id": "MetallicDroid",
+      "scale_id": "FixedMonotone",
+      "root_pc": 0,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 0,
+        "robot": 0.88,
+        "resonance": 14.5,
+        "datarate": 48.0,
+        "formant": -1.5,
+        "consonant": 0.34,
+        "crush": 0.40,
+        "chorus": 0.15,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Diode ring-mod + tuned comb resonator + intercom band",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "BALANCED",
+      "engine_id": "MetallicDroid",
+      "scale_id": "MinorPentatonic",
+      "root_pc": 2,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 0,
+        "robot": 0.72,
+        "resonance": 11.2,
+        "datarate": 150.0,
+        "formant": 0.5,
+        "consonant": 0.38,
+        "crush": 0.25,
+        "chorus": 0.28,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Smooth melodic droid comb without telemetry jitter",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "HARDWARE-PURE",
+      "engine_id": "SpeechLsi",
+      "scale_id": "FixedMonotone",
+      "root_pc": 0,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 1,
+        "carrier": 2,
+        "robot": 0.96,
+        "resonance": 13.0,
+        "datarate": 28.0,
+        "formant": 0.7,
+        "consonant": 0.38,
+        "crush": 0.55,
+        "chorus": 0.0,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Vintage hardware TMS/SC-01 LSI comparison",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "CREATIVE",
+      "engine_id": "SamplingGlitch",
+      "scale_id": "NaturalMinor",
+      "root_pc": 9,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 0,
+        "robot": 0.82,
+        "resonance": 15.0,
+        "datarate": 95.0,
+        "formant": 3.5,
+        "consonant": 0.35,
+        "crush": 0.35,
+        "chorus": 0.40,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "High-formant rhythmic micro-loop reinterpretation",
+        "gap_flags": []
+      }
+    }
+  ]
+}

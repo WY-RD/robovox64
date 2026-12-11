@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIWkCAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSI0IiBwcmVzZXRJZD0iYXBlbWFuX2dyaXQiIHByZXNldE5hbWU9IjA1OiBBUEVNQU4gR1JJVCAoQ0hJUCkiPjxQQVJBTSBpZD0iY2FycmllciIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0iY2hhcmFjdGVyIiB2YWx1ZT0iMS4wIi8+PFBBUkFNIGlkPSJjaG9ydXMiIHZhbHVlPSIwLjAiLz48UEFSQU0gaWQ9ImNvbnNvbmFudCIgdmFsdWU9IjAuMzc5OTk5OTk1MjMxNjI4NCIvPjxQQVJBTSBpZD0iY3J1c2giIHZhbHVlPSIwLjYyMDAwMDAwNDc2ODM3MTYiLz48UEFSQU0gaWQ9ImRhdGFyYXRlIiB2YWx1ZT0iMjguMCIvPjxQQVJBTSBpZD0iZm9ybWFudCIgdmFsdWU9IjAuNjk5OTk5MzMyNDI3OTc4NSIvPjxQQVJBTSBpZD0ibWl4IiB2YWx1ZT0iMS4wIi8+PFBBUkFNIGlkPSJtb2RlIiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJvdXRwdXQiIHZhbHVlPSIwLjg5OTk5OTg1Njk0ODg1MjUiLz48UEFSQU0gaWQ9InJlc29uYW5jZSIgdmFsdWU9IjE0LjM5OTk5OTYxODUzMDI3Ii8+PFBBUkFNIGlkPSJyb2JvdCIgdmFsdWU9IjAuOTU5OTk5OTc4NTQyMzI3OSIvPjwvUk9CT1ZPWDY0PgA=</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>05: APEMAN GRIT (CHIP)</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

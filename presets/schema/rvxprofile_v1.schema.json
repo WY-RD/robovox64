@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robovox64.local/schemas/rvxprofile_v1.schema.json",
+  "title": "ROBOVOX-64 User Voice Profile (v1)",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "shortName", "selected_variant", "variants"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "shortName": { "type": "string", "minLength": 1, "maxLength": 24 },
+    "source_ref": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "duration_sec": { "type": "number", "minimum": 0 }
+      }
+    },
+    "selected_variant": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "variants": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["label", "engine_id", "scale_id", "root_pc", "loudness_trim_db", "params"],
+        "properties": {
+          "label": { "type": "string", "enum": ["CLOSEST", "BALANCED", "HARDWARE-PURE", "CREATIVE"] },
+          "engine_id": {
+            "type": "string",
+            "enum": ["Auto", "Osc3x", "SpeechLsi", "MoogTalk", "Dx100Fm", "KorgFormant", "DigitechTalker", "EuroVocalist", "EuroVocalistDirect", "SamplingGlitch", "MetallicDroid"]
+          },
+          "scale_id": {
+            "type": "string",
+            "enum": ["AutoLegacy", "Chromatic", "Major", "NaturalMinor", "MinorPentatonic", "FixedMonotone"]
+          },
+          "root_pc": { "type": "integer", "minimum": 0, "maximum": 11 },
+          "loudness_trim_db": { "type": "number", "minimum": -18.0, "maximum": 18.0 },
+          "params": {
+            "type": "object",
+            "required": ["mode", "character", "carrier", "robot", "resonance", "datarate", "formant", "consonant", "crush", "chorus", "mix", "output"],
+            "properties": {
+              "mode": { "type": "integer", "minimum": 0, "maximum": 1 },
+              "character": { "type": "integer", "minimum": 0, "maximum": 1 },
+              "carrier": { "type": "integer", "minimum": 0, "maximum": 7 },
+              "robot": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "resonance": { "type": "number", "minimum": 3.0, "maximum": 18.0 },
+              "datarate": { "type": "number", "minimum": 10.0, "maximum": 200.0 },
+              "formant": { "type": "number", "minimum": -12.0, "maximum": 12.0 },
+              "consonant": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "crush": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "chorus": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "mix": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "output": { "type": "number", "minimum": -24.0, "maximum": 12.0 }
+            }
+          },
+          "rationale": {
+            "type": "object",
+            "properties": {
+              "summary": { "type": "string" },
+              "gap_flags": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

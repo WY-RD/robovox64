@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIYcCAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSI3IiBwcmVzZXRJZD0iZWxlY3RyaWNfY2FmZSIgcHJlc2V0TmFtZT0iMDg6IEVMRUNUUklDIENBRkUgMTk4NiI+PFBBUkFNIGlkPSJjYXJyaWVyIiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJjaGFyYWN0ZXIiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9ImNob3J1cyIgdmFsdWU9IjAuMzQwMDAwMDAzNTc2Mjc4NyIvPjxQQVJBTSBpZD0iY29uc29uYW50IiB2YWx1ZT0iMC40Mzk5OTk5OTc2MTU4MTQyIi8+PFBBUkFNIGlkPSJjcnVzaCIgdmFsdWU9IjAuMzYwMDAwMDE0MzA1MTE0NyIvPjxQQVJBTSBpZD0iZGF0YXJhdGUiIHZhbHVlPSI0Ny45OTk5OTYxODUzMDI3MyIvPjxQQVJBTSBpZD0iZm9ybWFudCIgdmFsdWU9Ii0wLjM5OTk5OTYxODUzMDI3MzQiLz48UEFSQU0gaWQ9Im1peCIgdmFsdWU9IjEuMCIvPjxQQVJBTSBpZD0ibW9kZSIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0ib3V0cHV0IiB2YWx1ZT0iMS40MDAwMDAwOTUzNjc0MzIiLz48UEFSQU0gaWQ9InJlc29uYW5jZSIgdmFsdWU9IjEwLjYwMDAwMDM4MTQ2OTczIi8+PFBBUkFNIGlkPSJyb2JvdCIgdmFsdWU9IjAuODYwMDAwMDE0MzA1MTE0NyIvPjwvUk9CT1ZPWDY0PgA=</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>08: ELECTRIC CAFE 1986</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

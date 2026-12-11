@@ -1,0 +1,43 @@
+{
+  "voice": "Samantha",
+  "phrase": "Hello. Hello.",
+  "sample_rate": 48000,
+  "duration": 1.9595833333333332,
+  "peak_dbfs": -12.0,
+  "frame_s": 0.01,
+  "active_threshold_db": -62.07369251375914,
+  "words": [
+    {
+      "start": 0.31,
+      "end": 0.8200000000000001,
+      "syllable_split": 0.45
+    },
+    {
+      "start": 1.06,
+      "end": 1.57,
+      "syllable_split": 1.2
+    }
+  ],
+  "gap": {
+    "start": 0.8200000000000001,
+    "end": 1.06
+  },
+  "syllables": [
+    [
+      0.31,
+      0.45
+    ],
+    [
+      0.45,
+      0.8200000000000001
+    ],
+    [
+      1.06,
+      1.2
+    ],
+    [
+      1.2,
+      1.57
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+MIT License
+
+Copyright (c) 2026 WY-RD
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Third-Party Dependency & Trademark Notices:
+
+1. JUCE 8 (Optional Plugin GUI Targets):
+   All source code, presets, Python profiler tools, and scripts in this
+   repository are released under the MIT License above. Building the optional
+   VST3, AU, and Standalone plugin targets (`-DROBOVOX_BUILD_PLUGIN=ON`) links
+   against JUCE 8 (`external/JUCE`, fetched separately by
+   `./scripts/bootstrap_deps.sh` and not distributed in this repository), which
+   is governed by Raw Material Software Limited's JUCE 8 license (GNU AGPLv3
+   or a JUCE Personal/Indie/Pro license). The header-only C++20 DSP core
+   (`src/dsp/`) and `robovox_cli` (`-DROBOVOX_BUILD_PLUGIN=OFF`) have zero JUCE
+   or copyleft dependencies.
+
+2. Trademarks & Audio Fixtures:
+   All artist, song, and hardware synthesizer/vocoder product names mentioned in
+   documentation or preset homages belong to their respective owners and are
+   referenced solely for descriptive and educational sound-design purposes.
+   No copyrighted commercial audio recordings are included in this repository.
