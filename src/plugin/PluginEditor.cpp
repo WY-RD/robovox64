@@ -767,7 +767,7 @@ void CarrierSelector::setActiveEngineWeights(float osc3x, float chip, float moog
 }
 
 void CarrierSelector::setDirectModeBadge(int directMode) {
-    const int clamped = std::clamp(directMode, 0, 4);
+    const int clamped = std::clamp(directMode, 0, 5);
     if (directMode_ == clamped) return;
     directMode_ = clamped;
     repaint();
@@ -815,6 +815,7 @@ void CarrierSelector::mouseDown(const juce::MouseEvent& e) {
         menu.addItem(10, "SAMPLING GLITCH (CARRIER-LESS)", true, directMode_ == 2);
         menu.addItem(11, "METALLIC DROID (RING + COMB)", true, directMode_ == 3);
         menu.addItem(12, "DUAL HYBRID (CARRIER + PSOLA)", true, directMode_ == 4);
+        menu.addItem(13, "KEROTUNE 97 (EARLY AUTOTUNE)", true, directMode_ == 5);
     }
 
     juce::Component::SafePointer<CarrierSelector> safeThis(this);
@@ -822,7 +823,7 @@ void CarrierSelector::mouseDown(const juce::MouseEvent& e) {
         if (safeThis == nullptr) return;
         if (result >= 1 && result <= 8) {
             safeThis->selectModel(result - 1);
-        } else if (result >= 9 && result <= 12 && safeThis->onDirectEngineSelected) {
+        } else if (result >= 9 && result <= 13 && safeThis->onDirectEngineSelected) {
             safeThis->setDirectModeBadge(result - 8);
             safeThis->onDirectEngineSelected(result - 8);
         }
@@ -850,6 +851,7 @@ void CarrierSelector::paint(Graphics& g) {
     else if (directMode_ == 2) { ledCol = colours::cyan;   modelStr = "GLITCH SHRED"; }
     else if (directMode_ == 3) { ledCol = colours::amber;  modelStr = "METAL DROID"; }
     else if (directMode_ == 4) { ledCol = colours::talkerGreen; modelStr = "DUAL HYBRID"; }
+    else if (directMode_ == 5) { ledCol = colours::ruby;   modelStr = "KEROTUNE 97"; }
 
     drawLed(g, {screen.getX() + 7.5f, screen.getY() + 8.5f}, 2.8f, ledCol, 1.0f);
     g.setFont(labelFont(9.5f, 0.08f));
@@ -2862,6 +2864,8 @@ RobovoxAudioProcessorEditor::RobovoxAudioProcessorEditor(RobovoxAudioProcessor& 
             dc.secondaryCarrier = robovox::CarrierModel::EuroVocalist;
             dc.blend = 0.45f;
             processor_.setDualEngineConfig(dc);
+        } else if (directMode == 5) {
+            processor_.setVoiceEngine(robovox::VoiceEngineId::KeroTune97);
         }
         pollTelemetry();
     };
@@ -3402,6 +3406,7 @@ void RobovoxAudioProcessorEditor::fillCandidates(robovox::ui::TelemetryDisplay::
         if (v.voiceEngine == robovox::VoiceEngineId::SamplingGlitch) card.engineName = "GLITCH SHRED";
         else if (v.voiceEngine == robovox::VoiceEngineId::MetallicDroid) card.engineName = "METAL DROID";
         else if (v.voiceEngine == robovox::VoiceEngineId::EuroVocalistDirect) card.engineName = "EURO DIRECT";
+        else if (v.voiceEngine == robovox::VoiceEngineId::KeroTune97) card.engineName = "KEROTUNE 97";
         else card.engineName = robovox::UserPresetManager::carrierModelToString(v.engine).toUpperCase();
         card.scaleName = juce::String(kRoots[robovox::ScaleQuantizer::normalizePc(v.rootPc)]) + " " +
                          robovox::UserPresetManager::scaleIdToString(v.scale).toUpperCase();
@@ -3451,6 +3456,12 @@ void RobovoxAudioProcessorEditor::fillExplain(robovox::ui::TelemetryDisplay::Sta
     s.explainValue = knob.getTextFromValue(plain);
     s.explainFactory = knob.getTextFromValue(factory);
     s.cliffBadge = cliffWarning(knobIndex);
+    if (s.cliffBadge.isEmpty() && processor_.voiceEngine() == robovox::VoiceEngineId::KeroTune97) {
+        if (knobIndex == 0) s.cliffBadge = "KERO: RETUNE SPEED";
+        else if (knobIndex == 1) s.cliffBadge = "KERO: SPLICE BITE";
+        else if (knobIndex == 2) s.cliffBadge = "KERO: TRACKING SLOP";
+        else if (knobIndex == 4) s.cliffBadge = "KERO: CONS PROTECT";
+    }
 }
 
 void RobovoxAudioProcessorEditor::updateOverlay(robovox::ui::TelemetryDisplay::State& s, bool audioActive) {
@@ -3720,6 +3731,10 @@ void RobovoxAudioProcessorEditor::updateReadout(robovox::ui::TelemetryDisplay::S
         s.engineBadge = "[EURO DIRECT]";
         s.pathBadge = "DIRECT TD-PSOLA";
         s.engineColour = robovox::ui::colours::eiffelBlue;
+    } else if (voiceEng == robovox::VoiceEngineId::KeroTune97) {
+        s.engineBadge = "[KEROTUNE 97]";
+        s.pathBadge = "RAW AC + 0MS SNAP";
+        s.engineColour = robovox::ui::colours::ruby;
     } else if (vocalistActive) {
         s.engineBadge = "[EURO VOCALIST]";
         s.pathBadge = "TD-PSOLA + MIDI";
@@ -3879,6 +3894,7 @@ void RobovoxAudioProcessorEditor::pollTelemetry() {
     else if (ve == robovox::VoiceEngineId::EuroVocalistDirect) carrierSelector_.setDirectModeBadge(1);
     else if (ve == robovox::VoiceEngineId::SamplingGlitch) carrierSelector_.setDirectModeBadge(2);
     else if (ve == robovox::VoiceEngineId::MetallicDroid) carrierSelector_.setDirectModeBadge(3);
+    else if (ve == robovox::VoiceEngineId::KeroTune97) carrierSelector_.setDirectModeBadge(5);
     else carrierSelector_.setDirectModeBadge(0);
 
     // Auto-complete 10s live capture or 3s My Voice capture when ring fills.

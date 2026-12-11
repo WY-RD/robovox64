@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "id": "21_kero_glitch_flip_max",
+  "name": "USER: 21 KERO GLITCH MAX",
+  "shortName": "KERO GLITCH MAX",
+  "source_ref": {
+    "title": "ROBOVOX-64 v3.1 Extreme Sloppy Autocorrelation Glitch Flip",
+    "duration_sec": 3.0
+  },
+  "selected_variant": 0,
+  "variants": [
+    {
+      "label": "CLOSEST",
+      "engine_id": "KeroTune97",
+      "scale_id": "Chromatic",
+      "root_pc": 0,
+      "retune_speed_ms": 0.0,
+      "formant_preserve": false,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 0,
+        "robot": 1.0,
+        "resonance": 17.5,
+        "datarate": 198.0,
+        "formant": 0.0,
+        "consonant": 0.0,
+        "crush": 0.18,
+        "chorus": 0.0,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Maximum sloppy autocorrelation sensitivity + aggressive splice flips on every transient",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "BALANCED",
+      "engine_id": "KeroTune97",
+      "scale_id": "HarmonicMinor",
+      "root_pc": 2,
+      "retune_speed_ms": 0.0,
+      "formant_preserve": false,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 0,
+        "robot": 1.0,
+        "resonance": 16.5,
+        "datarate": 190.0,
+        "formant": 1.5,
+        "consonant": 0.08,
+        "crush": 0.15,
+        "chorus": 0.08,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Wide HarmonicMinor staircase jumps with nasal lift",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "HARDWARE-PURE",
+      "engine_id": "KeroTune97",
+      "scale_id": "MinorPentatonic",
+      "root_pc": 4,
+      "retune_speed_ms": 0.0,
+      "formant_preserve": false,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 1,
+        "carrier": 0,
+        "robot": 1.0,
+        "resonance": 18.0,
+        "datarate": 200.0,
+        "formant": 0.0,
+        "consonant": 0.0,
+        "crush": 0.32,
+        "chorus": 0.0,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Full Pentatonic wild leaps + 12-bit DAC crunch",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "CREATIVE",
+      "engine_id": "SamplingGlitch",
+      "scale_id": "Chromatic",
+      "root_pc": 0,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 0,
+        "robot": 0.94,
+        "resonance": 16.0,
+        "datarate": 145.0,
+        "formant": -1.5,
+        "consonant": 0.35,
+        "crush": 0.35,
+        "chorus": 0.30,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Euclidean micro-loop shred hybrid",
+        "gap_flags": []
+      }
+    }
+  ]
+}

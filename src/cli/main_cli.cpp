@@ -145,7 +145,7 @@ void printUsage() {
     std::puts("  --mode <auto|manual>       Pitch tracking mode (default: auto)");
     std::puts("  --character <modern|retro> Modern clean vs 1980s vintage lo-fi character");
     std::puts("  --carrier <auto|3xosc|lsi|moog|fm|korg|talker|vocalist> Force carrier engine (default: auto)");
-    std::puts("  --engine <legacy|euro_direct|glitch|droid> Select v2.0 Carrier-Optional engine");
+    std::puts("  --engine <legacy|euro_direct|glitch|droid|kerotune97> Select Carrier-Optional engine");
     std::puts("  --retro                    Shortcut for '--character retro'");
     std::puts("\nManual / Pitch Control Options:");
     std::puts("  --chord <Fm|Cm|C|notes=..> Chord triad or explicit MIDI notes for manual carrier");
@@ -290,8 +290,11 @@ ParseResult parseArgs(int argc, char** argv, CliOptions& o) {
             else if (eng == "euro_direct" || eng == "euro") o.voiceEngine = robovox::VoiceEngineId::EuroVocalistDirect;
             else if (eng == "glitch" || eng == "sampling_glitch") o.voiceEngine = robovox::VoiceEngineId::SamplingGlitch;
             else if (eng == "droid" || eng == "metallic_droid") o.voiceEngine = robovox::VoiceEngineId::MetallicDroid;
+            else if (eng == "kerotune97" || eng == "kerotune" || eng == "kero" || eng == "autotune" || eng == "at97") {
+                o.voiceEngine = robovox::VoiceEngineId::KeroTune97;
+            }
             else {
-                std::fprintf(stderr, "error: unknown engine '%s' (expected legacy|euro_direct|glitch|droid)\n", eng.c_str());
+                std::fprintf(stderr, "error: unknown engine '%s' (expected legacy|euro_direct|glitch|droid|kerotune97)\n", eng.c_str());
                 return ParseResult::Error;
             }
         }

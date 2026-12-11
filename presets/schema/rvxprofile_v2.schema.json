@@ -31,7 +31,7 @@
           "label": { "type": "string", "enum": ["CLOSEST", "BALANCED", "HARDWARE-PURE", "CREATIVE"] },
           "engine_id": {
             "type": "string",
-            "enum": ["Auto", "Osc3x", "SpeechLsi", "MoogTalk", "Dx100Fm", "KorgFormant", "DigitechTalker", "EuroVocalist", "EuroVocalistDirect", "SamplingGlitch", "MetallicDroid", "DualHybrid"]
+            "enum": ["Auto", "Osc3x", "SpeechLsi", "MoogTalk", "Dx100Fm", "KorgFormant", "DigitechTalker", "EuroVocalist", "EuroVocalistDirect", "SamplingGlitch", "MetallicDroid", "KeroTune97", "DualHybrid"]
           },
           "scale_id": {
             "type": "string",

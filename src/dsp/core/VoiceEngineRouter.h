@@ -9,6 +9,7 @@
 #include <variant>
 
 #include "../engines/EuroVocalistEngine.h"
+#include "../engines/KeroTune97Engine.h"
 #include "../engines/LegacyVintageEngine.h"
 #include "../engines/MetallicDroidEngine.h"
 #include "../engines/SamplingGlitchEngine.h"
@@ -17,7 +18,8 @@
 
 namespace robovox {
 
-using VoiceEngineVariant = std::variant<LegacyVintageEngine, EuroVocalistEngine, SamplingGlitchEngine, MetallicDroidEngine>;
+using VoiceEngineVariant =
+    std::variant<LegacyVintageEngine, EuroVocalistEngine, SamplingGlitchEngine, MetallicDroidEngine, KeroTune97Engine>;
 
 class VoiceEngineRouter {
 public:
@@ -194,6 +196,7 @@ private:
             case VoiceEngineId::EuroVocalistDirect: slot.emplace<EuroVocalistEngine>(); break;
             case VoiceEngineId::SamplingGlitch: slot.emplace<SamplingGlitchEngine>(); break;
             case VoiceEngineId::MetallicDroid: slot.emplace<MetallicDroidEngine>(); break;
+            case VoiceEngineId::KeroTune97: slot.emplace<KeroTune97Engine>(); break;
             case VoiceEngineId::LegacyAuto:
             default: slot.emplace<LegacyVintageEngine>(); break;
         }
@@ -214,6 +217,8 @@ private:
             using T = std::decay_t<decltype(eng)>;
             if constexpr (std::is_same_v<T, LegacyVintageEngine> || std::is_same_v<T, EuroVocalistEngine>) {
                 eng.setAutoChordConfig(chordCfg_);
+                eng.setHardTuneOptions(retuneSpeedMs_, formantPreserve_);
+            } else if constexpr (std::is_same_v<T, KeroTune97Engine>) {
                 eng.setHardTuneOptions(retuneSpeedMs_, formantPreserve_);
             }
         }, slot);

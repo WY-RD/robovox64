@@ -72,7 +72,7 @@ public:
     void setCarrierModel(int modelIndex);  // 0: AUTO, 1: 3xOSC, 2: CHIP LSI, 3: MOOG TB, 4: DX100 FM, 5: KORG RES, 6: TALKER, 7: VOCALIST
     int carrierModel() const noexcept { return modelIndex_; }
     void setActiveEngineWeights(float osc3x, float chip, float moog, float dx100, float korg = 0.0f, float talker = 0.0f, float vocalist = 0.0f);
-    void setDirectModeBadge(int directMode);  // 0: LegacyCarrier, 1: EuroDirect, 2: SamplingGlitch, 3: MetallicDroid, 4: DualHybrid
+    void setDirectModeBadge(int directMode);  // 0: LegacyCarrier, 1: EuroDirect, 2: SamplingGlitch, 3: MetallicDroid, 4: DualHybrid, 5: KeroTune97
     void stepPrevious();
     void stepNext();
     void paint(juce::Graphics& g) override;

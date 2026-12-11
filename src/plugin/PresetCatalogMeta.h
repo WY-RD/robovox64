@@ -213,6 +213,13 @@ inline PresetMeta userPresetMeta(const robovox::UserPresetProfile& profile) {
                         : juce::String("Ring-mod + comb resonator metallic droid");
         m.lineage = "MetallicDroid Engine";
         m.tip = juce::String::fromUTF8("RESONANCE と VOICE SIZE で金属的なコム共鳴とラジオ帯域を調整できます。");
+    } else if (v.voiceEngine == robovox::VoiceEngineId::KeroTune97) {
+        m.category = SoundCategory::TuneAndFx;
+        m.tagline = v.rationaleSummary.isNotEmpty()
+                        ? v.rationaleSummary
+                        : juce::String("1997 raw auto-tune zero-hysteresis kero voice");
+        m.lineage = juce::String::fromUTF8("Antares 1997 \xe2\x80\xa2 KeroTune97");
+        m.tip = juce::String::fromUTF8("ROBOT=Retune速度 / STEP RATE=Tracking雑さ / EDGE=裏返り質感 / KEYボタンで音階ロック。");
     } else {
         m.tagline = v.rationaleSummary.isNotEmpty()
                         ? v.rationaleSummary

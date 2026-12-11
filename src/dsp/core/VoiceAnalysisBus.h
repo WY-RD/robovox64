@@ -23,7 +23,8 @@ enum class VoiceEngineId : int {
     LegacyAuto = 0,
     EuroVocalistDirect = 1,
     SamplingGlitch = 2,
-    MetallicDroid = 3
+    MetallicDroid = 3,
+    KeroTune97 = 4
 };
 
 // Optional hardware-circuit refinements grounded in public vintage schematics

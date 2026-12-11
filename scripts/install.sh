@@ -48,9 +48,10 @@ find_artifact() {
 VST3_SRC="$(find_artifact "VST3/ROBOVOX-64.vst3" || true)"
 AU_SRC="$(find_artifact "AU/ROBOVOX-64.component" || true)"
 APP_SRC="$(find_artifact "Standalone/ROBOVOX-64.app" || true)"
-PRESETS_SRC="$(find_artifact "presets" || true)"
-if [ -z "$PRESETS_SRC" ] && [ -d "$SCRIPT_DIR/../presets" ]; then
+if [ -d "$SCRIPT_DIR/../presets" ]; then
     PRESETS_SRC="$SCRIPT_DIR/../presets"
+else
+    PRESETS_SRC="$(find_artifact "presets" || true)"
 fi
 
 echo "[1/5] Installing VST3 plugin..."

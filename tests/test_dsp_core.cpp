@@ -1926,6 +1926,152 @@ void testV3AnySongExtensions() {
     }
 }
 
+void testKeroTune97Engine() {
+    constexpr float fs = 48000.0f;
+
+    // 1. Zero-hysteresis +-50 cent boundary flip (specifically inside the 0.50..0.60 st zone masked by legacy 0.6 st hysteresis)
+    {
+        RobovoxEngine eng;
+        eng.prepare(fs, 256);
+        eng.setVoiceEngine(VoiceEngineId::KeroTune97);
+        RobovoxParams p = kPresets[0].params;
+        p.mode = Mode::Auto;
+        p.robot = 1.0f;
+        p.resonance = 15.0f;
+        p.datarate = 160.0f;
+        p.consonant = 0.0f;
+        p.crush = 0.0f;
+        p.chorus = 0.0f;
+        eng.setParams(p);
+        eng.setScaleOverride({ScaleId::Chromatic, 0, 0u, 0.0f, 0.0f});
+
+        // C4 + 35 cents (~266.98 Hz -> quantizes to 60.0), then C4 + 55 cents (~270.07 Hz -> flips IMMEDIATELY to 61.0)
+        const auto segA = tone(Wave::Sine, 266.98f, fs, 0.12f, 0.35f);
+        std::vector<float> outL(segA.size()), outR(segA.size());
+        eng.process(segA.data(), outL.data(), outR.data(), static_cast<int>(segA.size()));
+        const float noteA = eng.getCarrierPitchNote();
+
+        const auto segB = tone(Wave::Sine, 270.07f, fs, 0.12f, 0.35f);
+        eng.process(segB.data(), outL.data(), outR.data(), static_cast<int>(segB.size()));
+        const float noteB = eng.getCarrierPitchNote();
+        check(std::fabs(noteA - 60.0f) < 0.05f && std::fabs(noteB - 61.0f) < 0.05f,
+              "KeroTune97 flips cleanly at +55 cents without legacy 0.6-st hysteresis lag (A=" +
+                  std::to_string(noteA) + ", B=" + std::to_string(noteB) + ")");
+    }
+
+    // 2. Formant coupling (ratio^1.0 when preserve_formant=false vs ratio^0 when true)
+    {
+        auto measureCentroid = [&](bool preserveFormant) {
+            RobovoxEngine eng;
+            eng.prepare(fs, 256);
+            eng.setVoiceEngine(VoiceEngineId::KeroTune97);
+            RobovoxParams p = kPresets[0].params;
+            p.mode = Mode::Auto;
+            p.robot = 1.0f;
+            p.resonance = 16.0f;
+            p.datarate = 160.0f;
+            p.consonant = 0.0f;
+            p.crush = 0.0f;
+            p.chorus = 0.0f;
+            eng.setParams(p);
+            // Fifth mask {C, G} = 0x0081: E4 (329.63 Hz, MIDI 64) snaps up +3.0 semitones to G4 (67)
+            eng.setScaleOverride({ScaleId::CustomMask, 0, 0x0081u, 0.0f, 0.0f});
+            eng.setHardTuneOptions(0.0f, preserveFormant);
+
+            const int total = static_cast<int>(0.35f * fs);
+            std::vector<float> in(static_cast<std::size_t>(total)), outL(static_cast<std::size_t>(total)),
+                outR(static_cast<std::size_t>(total));
+            for (int i = 0; i < total; ++i) {
+                const float t = static_cast<float>(i) / fs;
+                const float f0 = 329.63f;
+                in[static_cast<std::size_t>(i)] =
+                    0.20f * std::sin(2.0f * kPi * f0 * t) +
+                    0.18f * std::sin(2.0f * kPi * 3.0f * f0 * t) +
+                    0.14f * std::sin(2.0f * kPi * 6.0f * f0 * t);
+            }
+            eng.process(in.data(), outL.data(), outR.data(), total);
+
+            // Estimate high-to-low zero-crossing / spectral brightness proxy in steady window
+            double num = 0.0, den = 0.0;
+            for (int i = total / 2 + 1; i < total; ++i) {
+                const float d = outL[static_cast<std::size_t>(i)] - outL[static_cast<std::size_t>(i - 1)];
+                const float v = outL[static_cast<std::size_t>(i)];
+                num += static_cast<double>(d) * d;
+                den += static_cast<double>(v) * v;
+            }
+            return std::sqrt(num / (den + 1.0e-12));
+        };
+
+        const double brightCoupled = measureCentroid(false);
+        const double brightPreserved = measureCentroid(true);
+        check(brightCoupled > brightPreserved * 1.08,
+              "KeroTune97 ratio^1.0 formant coupling boosts upward brightness more than formantPreserve=true (" +
+                  std::to_string(brightCoupled) + " vs " + std::to_string(brightPreserved) + ")");
+    }
+
+    // 3. No forced octave folding on high soprano pitch + Manual MIDI lock + 8kHz..384kHz & block invariance
+    {
+        RobovoxEngine engHigh;
+        engHigh.prepare(fs, 256);
+        engHigh.setVoiceEngine(VoiceEngineId::KeroTune97);
+        RobovoxParams p = kPresets[0].params;
+        p.robot = 1.0f;
+        p.resonance = 14.5f;
+        p.datarate = 160.0f;
+        p.consonant = 0.0f;
+        p.crush = 0.0f;
+        p.chorus = 0.0f;
+        engHigh.setParams(p);
+        engHigh.setScaleOverride({ScaleId::Major, 4, 0u, 0.0f, 0.0f});  // E Major
+
+        // E5 (659.25 Hz, MIDI 76.0) must NOT be folded down to D#3..A4!
+        const auto sop = tone(Wave::Sine, 659.25f, fs, 0.15f, 0.35f);
+        std::vector<float> sL(sop.size()), sR(sop.size());
+        engHigh.process(sop.data(), sL.data(), sR.data(), static_cast<int>(sop.size()));
+        check(std::fabs(engHigh.getCarrierPitchNote() - 76.0f) < 0.25f,
+              "KeroTune97 preserves natural high soprano octave without forced D#3..A4 folding");
+
+        for (float sr : {8000.0f, 44100.0f, 48000.0f, 96000.0f, 192000.0f, 384000.0f}) {
+            const auto v = pseudoVoice(sr, 0.25f);
+            RobovoxEngine eSr;
+            eSr.prepare(sr, 256);
+            eSr.setVoiceEngine(VoiceEngineId::KeroTune97);
+            eSr.setParams(p);
+            std::vector<float> oL(v.size()), oR(v.size());
+            eSr.process(v.data(), oL.data(), oR.data(), static_cast<int>(v.size()));
+            bool finite = true;
+            float pk = 0.0f;
+            for (std::size_t i = 0; i < oL.size(); ++i) {
+                if (!std::isfinite(oL[i]) || !std::isfinite(oR[i])) { finite = false; break; }
+                pk = std::max(pk, std::fabs(oL[i]));
+            }
+            check(finite && pk > 0.01f && pk <= 1.0f,
+                  "KeroTune97 finite & bounded across sample rates (sr=" + std::to_string(static_cast<int>(sr)) + ")");
+        }
+
+        // Block-size invariance (1 vs 512) & router 0 idle ticks & sizeof invariant
+        const auto v48 = pseudoVoice(fs, 0.3f);
+        RobovoxEngine e1, e512;
+        e1.prepare(fs, 1);
+        e512.prepare(fs, 512);
+        e1.setVoiceEngine(VoiceEngineId::KeroTune97);
+        e512.setVoiceEngine(VoiceEngineId::KeroTune97);
+        e1.setParams(p);
+        e512.setParams(p);
+        std::vector<float> o1L(v48.size()), o1R(v48.size()), o512L(v48.size()), o512R(v48.size());
+        for (std::size_t i = 0; i < v48.size(); ++i) e1.process(&v48[i], &o1L[i], &o1R[i], 1);
+        for (std::size_t off = 0; off < v48.size(); off += 512) {
+            const int n = static_cast<int>(std::min<std::size_t>(512, v48.size() - off));
+            e512.process(v48.data() + off, o512L.data() + off, o512R.data() + off, n);
+        }
+        float maxDiff = 0.0f;
+        for (std::size_t i = 0; i < v48.size(); ++i) maxDiff = std::max(maxDiff, std::fabs(o1L[i] - o512L[i]));
+        check(maxDiff < 1.0e-5f, "KeroTune97 block-size invariance (1 vs 512) < 1e-5");
+        check(e512.routerInactiveTicks() == 0, "KeroTune97 executes with 0 router idle ticks");
+        check(sizeof(RobovoxEngine) < 512 * 1024, "RobovoxEngine stays under 512 KB with KeroTune97Engine included");
+    }
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -1948,6 +2094,7 @@ int main(int argc, char** argv) {
         {"track2_features", testTrack2Features},
         {"v2_router_and_engines", testV2RouterAndEngines},
         {"v3_any_song_extensions", testV3AnySongExtensions},
+        {"kerotune97_engine", testKeroTune97Engine},
     };
     bool ran = false;
     for (const auto& [name, fn] : cases) {

@@ -35,7 +35,7 @@ enable_testing()
 foreach(test_case svf_stability band_gain pitch_accuracy voicing block_invariance manual_silence no_nan
         latency fricative tonal_onset retro_character digital_love physical_modeling lpc_vocal_tract
         hardware_circuit_quasi_physical euro_vocalist scale_quantizer track2_features v2_router_and_engines
-        v3_any_song_extensions)
+        v3_any_song_extensions kerotune97_engine)
     add_test(NAME dsp_${test_case} COMMAND robovox_tests ${test_case})
 endforeach()
 

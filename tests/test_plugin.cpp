@@ -1352,6 +1352,76 @@ void testPresetBrowserAndLiveAudition() {
     pUi.setAuditioningPreset(false, false);
 }
 
+void testKeroTune97ProfileAndState() {
+    const auto tmpDir =
+        juce::File::getSpecialLocation(juce::File::tempDirectory).getChildFile("robovox_test_kerotune97");
+    tmpDir.deleteRecursively();
+    tmpDir.createDirectory();
+    robovox::UserPresetManager::setDirectoryOverride(tmpDir);
+
+    const auto srcFile = tmpDir.getChildFile("19_kero_tune_1997_cher.rvxprofile.json");
+    const char* kKeroJson = R"JSON({
+      "schema_version": 2,
+      "id": "19_kero_tune_1997_cher",
+      "name": "USER: 19 KERO TUNE 97",
+      "shortName": "KERO 97 CHER",
+      "source_ref": { "title": "Cher 1998 Reference", "duration_sec": 3.0 },
+      "selected_variant": 0,
+      "variants": [
+        {
+          "label": "CLOSEST",
+          "engine_id": "KeroTune97",
+          "scale_id": "Major",
+          "root_pc": 6,
+          "retune_speed_ms": 0.0,
+          "formant_preserve": false,
+          "loudness_trim_db": 0.0,
+          "params": { "mode": 0, "character": 0, "carrier": 0, "robot": 1.0, "resonance": 14.5, "datarate": 160.0, "formant": 0.0, "consonant": 0.15, "crush": 0.10, "chorus": 0.0, "mix": 1.0, "output": 0.0 },
+          "rationale": { "summary": "Early Auto-Tune 0ms snap", "gap_flags": [] }
+        }
+      ]
+    })JSON";
+    srcFile.replaceWithText(kKeroJson);
+
+    RobovoxAudioProcessor p;
+    p.prepareToPlay(48000.0, 512);
+    auto ed = makeEditor(p);
+    check(ed != nullptr && ed->handleDroppedProfileFile(srcFile), "kero97: imports KeroTune97 .rvxprofile.json");
+    check(p.voiceEngine() == robovox::VoiceEngineId::KeroTune97,
+          "kero97: activates VoiceEngineId::KeroTune97 (not clamped to 3)");
+    check(robovox::ui::userPresetMeta(*p.activeUserProfile()).category == robovox::ui::SoundCategory::TuneAndFx,
+          "kero97: PresetCatalogMeta classifies under TuneAndFx");
+
+    juce::AudioBuffer<float> buf(2, 512);
+    juce::MidiBuffer midi;
+    float maxOut = 0.0f;
+    for (int blk = 0; blk < 12; ++blk) {
+        fillSaw(buf, 240.0f, 48000.0);
+        p.processBlock(buf, midi);
+        maxOut = std::max(maxOut, buf.getMagnitude(0, 0, 512));
+    }
+    check(allFinite(buf) && maxOut > 1e-3f, "kero97: processes finite audible audio through PluginProcessor");
+    ed->pollTelemetry();
+    check(ed->display().state().engineBadge == "[KEROTUNE 97]", "kero97: UI displays [KEROTUNE 97] badge");
+
+    // Verify DAW getStateInformation / setStateInformation preserves VoiceEngineId::KeroTune97 (= 4)
+    juce::MemoryBlock blob;
+    p.getStateInformation(blob);
+    RobovoxAudioProcessor restored;
+    restored.prepareToPlay(48000.0, 512);
+    restored.setStateInformation(blob.getData(), static_cast<int>(blob.getSize()));
+    check(restored.voiceEngine() == robovox::VoiceEngineId::KeroTune97,
+          "kero97: DAW state round-trip preserves VoiceEngineId::KeroTune97");
+
+    // Verify CarrierSelector 0..7 stepping remains completely intact
+    ed->carrierSelector().setCarrierModel(7);
+    ed->carrierSelector().stepNext();
+    check(ed->carrierSelector().carrierModel() == 0,
+          "kero97: CarrierSelector::stepNext still wraps 7 -> 0");
+
+    tmpDir.deleteRecursively();
+}
+
 }  // namespace
 
 int main(int argc, char* argv[]) {
@@ -1387,6 +1457,7 @@ int main(int argc, char* argv[]) {
     testV31EarFirstFeatures();
     testV32VoiceCalWizard();
     testPresetBrowserAndLiveAudition();
+    testKeroTune97ProfileAndState();
     emptyUserDir.deleteRecursively();
     settings.deleteFile();
     std::printf("%d failure(s)\n", failures);

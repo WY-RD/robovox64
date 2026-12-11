@@ -193,7 +193,7 @@ void RobovoxAudioProcessor::setDualEngineConfig(robovox::DualEngineConfig cfg) n
 robovox::DualEngineConfig RobovoxAudioProcessor::dualEngineConfig() const noexcept {
     robovox::DualEngineConfig cfg;
     cfg.enabled = activeDualEnabled_.load(std::memory_order_relaxed);
-    cfg.secondaryEngine = static_cast<robovox::VoiceEngineId>(std::clamp(activeDualEngine_.load(std::memory_order_relaxed), 0, 3));
+    cfg.secondaryEngine = static_cast<robovox::VoiceEngineId>(std::clamp(activeDualEngine_.load(std::memory_order_relaxed), 0, 4));
     cfg.secondaryCarrier = static_cast<robovox::CarrierModel>(std::clamp(activeDualCarrier_.load(std::memory_order_relaxed), 0, 7));
     cfg.blend = activeDualBlend_.load(std::memory_order_relaxed);
     return cfg;
@@ -931,7 +931,7 @@ void RobovoxAudioProcessor::syncEngineExtras() noexcept {
 
     robovox::DualEngineConfig dCfg;
     dCfg.enabled = activeDualEnabled_.load(std::memory_order_relaxed);
-    dCfg.secondaryEngine = static_cast<robovox::VoiceEngineId>(std::clamp(activeDualEngine_.load(std::memory_order_relaxed), 0, 3));
+    dCfg.secondaryEngine = static_cast<robovox::VoiceEngineId>(std::clamp(activeDualEngine_.load(std::memory_order_relaxed), 0, 4));
     dCfg.secondaryCarrier = static_cast<robovox::CarrierModel>(std::clamp(activeDualCarrier_.load(std::memory_order_relaxed), 0, 7));
     dCfg.blend = activeDualBlend_.load(std::memory_order_relaxed);
     engine_.setDualEngineConfig(dCfg);
@@ -947,7 +947,7 @@ void RobovoxAudioProcessor::syncEngineExtras() noexcept {
 
     engine_.setLoudnessTrimDb(activeLoudnessTrimDb_.load(std::memory_order_relaxed));
     engine_.setLowLatencyMode(lowLatencyMode_.load(std::memory_order_relaxed));
-    const int rawEng = std::clamp(activeVoiceEngine_.load(std::memory_order_relaxed), 0, 3);
+    const int rawEng = std::clamp(activeVoiceEngine_.load(std::memory_order_relaxed), 0, 4);
     engine_.setVoiceEngine(static_cast<robovox::VoiceEngineId>(rawEng));
     engine_.setHardwareCircuitOptions({
         hwVsmPauseGate_.load(std::memory_order_relaxed),
@@ -1083,7 +1083,7 @@ int RobovoxAudioProcessor::saveCurrentAsUserPreset(const juce::String& name, juc
         v.chordIntervals[static_cast<std::size_t>(k)] = activeChordIntervals_[static_cast<std::size_t>(k)].load(std::memory_order_relaxed);
     }
     v.dualEngine.enabled = activeDualEnabled_.load(std::memory_order_relaxed);
-    v.dualEngine.secondaryEngine = static_cast<robovox::VoiceEngineId>(std::clamp(activeDualEngine_.load(std::memory_order_relaxed), 0, 3));
+    v.dualEngine.secondaryEngine = static_cast<robovox::VoiceEngineId>(std::clamp(activeDualEngine_.load(std::memory_order_relaxed), 0, 4));
     v.dualEngine.secondaryCarrier = static_cast<robovox::CarrierModel>(std::clamp(activeDualCarrier_.load(std::memory_order_relaxed), 0, 7));
     v.dualEngine.blend = activeDualBlend_.load(std::memory_order_relaxed);
     for (int k = 0; k < 16; ++k) {
@@ -1234,7 +1234,7 @@ void RobovoxAudioProcessor::setStateInformation(const void* data, int sizeInByte
     const bool restoredLowLat = static_cast<bool>(tree.getProperty("lowLatencyMode", false));
     lowLatencyMode_.store(restoredLowLat, std::memory_order_relaxed);
     if (tree.hasProperty("voiceEngineId")) {
-        activeVoiceEngine_.store(std::clamp(static_cast<int>(tree.getProperty("voiceEngineId", 0)), 0, 3),
+        activeVoiceEngine_.store(std::clamp(static_cast<int>(tree.getProperty("voiceEngineId", 0)), 0, 4),
                                  std::memory_order_relaxed);
     }
     engine_.setParams(restored);

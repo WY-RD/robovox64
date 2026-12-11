@@ -195,6 +195,9 @@ VoiceEngineId UserPresetManager::parseVoiceEngineId(const juce::String& name) no
     if (u == "EUROVOCALISTDIRECT" || u == "EURODIRECT") return VoiceEngineId::EuroVocalistDirect;
     if (u == "SAMPLINGGLITCH" || u == "GLITCH" || u == "SHRED") return VoiceEngineId::SamplingGlitch;
     if (u == "METALLICDROID" || u == "DROID" || u == "RINGMOD") return VoiceEngineId::MetallicDroid;
+    if (u == "KEROTUNE97" || u == "KEROTUNE" || u == "KERO" || u == "AUTOTUNE" || u == "AUTOTUNE97" || u == "AT97") {
+        return VoiceEngineId::KeroTune97;
+    }
     return VoiceEngineId::LegacyAuto;
 }
 
@@ -203,6 +206,7 @@ juce::String UserPresetManager::voiceEngineToString(VoiceEngineId id, CarrierMod
         case VoiceEngineId::EuroVocalistDirect: return "EuroVocalistDirect";
         case VoiceEngineId::SamplingGlitch: return "SamplingGlitch";
         case VoiceEngineId::MetallicDroid: return "MetallicDroid";
+        case VoiceEngineId::KeroTune97: return "KeroTune97";
         case VoiceEngineId::LegacyAuto:
         default: return carrierModelToString(fallbackModel);
     }

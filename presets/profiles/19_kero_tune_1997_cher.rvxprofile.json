@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "id": "19_kero_tune_1997_cher",
+  "name": "USER: 19 KERO TUNE 97",
+  "shortName": "KERO 97 CHER",
+  "source_ref": {
+    "title": "ROBOVOX-64 v3.1 Early Auto-Tune (Cher 1998 Reference)",
+    "duration_sec": 3.0
+  },
+  "selected_variant": 0,
+  "variants": [
+    {
+      "label": "CLOSEST",
+      "engine_id": "KeroTune97",
+      "scale_id": "Major",
+      "root_pc": 6,
+      "retune_speed_ms": 0.0,
+      "formant_preserve": false,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 0,
+        "robot": 1.0,
+        "resonance": 14.5,
+        "datarate": 160.0,
+        "formant": 0.0,
+        "consonant": 0.15,
+        "crush": 0.10,
+        "chorus": 0.0,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "1997-98 Antares ATR-1 / Believe F# Major 0ms instant staircase snap with ratio^1.0 formant flip",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "BALANCED",
+      "engine_id": "KeroTune97",
+      "scale_id": "Chromatic",
+      "root_pc": 0,
+      "retune_speed_ms": 0.0,
+      "formant_preserve": false,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 0,
+        "robot": 1.0,
+        "resonance": 14.0,
+        "datarate": 140.0,
+        "formant": 0.0,
+        "consonant": 0.25,
+        "crush": 0.08,
+        "chorus": 0.10,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Chromatic zero-hysteresis kero flip works in any musical key",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "HARDWARE-PURE",
+      "engine_id": "KeroTune97",
+      "scale_id": "Major",
+      "root_pc": 6,
+      "retune_speed_ms": 0.0,
+      "formant_preserve": false,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 1,
+        "carrier": 0,
+        "robot": 1.0,
+        "resonance": 16.5,
+        "datarate": 175.0,
+        "formant": 0.0,
+        "consonant": 0.05,
+        "crush": 0.22,
+        "chorus": 0.0,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Raw 97 DSP edge with minimal consonant protection and sharp splice bite",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "CREATIVE",
+      "engine_id": "KeroTune97",
+      "scale_id": "NaturalMinor",
+      "root_pc": 9,
+      "retune_speed_ms": 12.0,
+      "formant_preserve": true,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 0,
+        "robot": 0.85,
+        "resonance": 11.0,
+        "datarate": 120.0,
+        "formant": 0.0,
+        "consonant": 0.35,
+        "crush": 0.05,
+        "chorus": 0.22,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Slightly softer T-Pain style glide with optional stereo widening",
+        "gap_flags": []
+      }
+    }
+  ]
+}

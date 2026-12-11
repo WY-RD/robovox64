@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "id": "20_kero_pop_2000_snap",
+  "name": "USER: 20 KERO POP 2000",
+  "shortName": "KERO POP 2000",
+  "source_ref": {
+    "title": "ROBOVOX-64 v3.1 Early 2000s Electro-Pop Sharp Snap",
+    "duration_sec": 3.0
+  },
+  "selected_variant": 0,
+  "variants": [
+    {
+      "label": "CLOSEST",
+      "engine_id": "KeroTune97",
+      "scale_id": "Major",
+      "root_pc": 0,
+      "retune_speed_ms": 0.0,
+      "formant_preserve": false,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 0,
+        "robot": 1.0,
+        "resonance": 13.5,
+        "datarate": 135.0,
+        "formant": 0.4,
+        "consonant": 0.42,
+        "crush": 0.08,
+        "chorus": 0.12,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Crisp consonant-protected C Major 0ms electro-pop step snap",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "BALANCED",
+      "engine_id": "KeroTune97",
+      "scale_id": "MinorPentatonic",
+      "root_pc": 9,
+      "retune_speed_ms": 0.0,
+      "formant_preserve": false,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 0,
+        "robot": 1.0,
+        "resonance": 13.0,
+        "datarate": 145.0,
+        "formant": 0.0,
+        "consonant": 0.38,
+        "crush": 0.05,
+        "chorus": 0.18,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "A Minor Pentatonic hard step jumps for catchy pop melodies",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "HARDWARE-PURE",
+      "engine_id": "KeroTune97",
+      "scale_id": "Chromatic",
+      "root_pc": 0,
+      "retune_speed_ms": 0.0,
+      "formant_preserve": false,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 0,
+        "robot": 1.0,
+        "resonance": 15.0,
+        "datarate": 150.0,
+        "formant": 0.0,
+        "consonant": 0.30,
+        "crush": 0.10,
+        "chorus": 0.0,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "Dry Chromatic electro-pop snap",
+        "gap_flags": []
+      }
+    },
+    {
+      "label": "CREATIVE",
+      "engine_id": "EuroVocalistDirect",
+      "scale_id": "Major",
+      "root_pc": 0,
+      "retune_speed_ms": 0.0,
+      "formant_preserve": false,
+      "loudness_trim_db": 0.0,
+      "params": {
+        "mode": 0,
+        "character": 0,
+        "carrier": 7,
+        "robot": 0.92,
+        "resonance": 11.0,
+        "datarate": 165.0,
+        "formant": 0.8,
+        "consonant": 0.35,
+        "crush": 0.15,
+        "chorus": 0.35,
+        "mix": 1.0,
+        "output": 0.0
+      },
+      "rationale": {
+        "summary": "EuroVocalist TD-PSOLA alternative with lush chorus",
+        "gap_flags": []
+      }
+    }
+  ]
+}
