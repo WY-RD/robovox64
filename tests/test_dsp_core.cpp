@@ -3,6 +3,7 @@
 #include <cstdio>
 #include <functional>
 #include <memory>
+#include <numbers>
 #include <random>
 #include <string>
 #include <vector>
@@ -31,7 +32,7 @@ std::vector<float> tone(Wave w, float hz, float fs, float seconds, float amp) {
     double phase = 0.0;
     for (float& s : x) {
         const double t = phase;
-        if (w == Wave::Sine) s = static_cast<float>(std::sin(2.0 * M_PI * t));
+        if (w == Wave::Sine) s = static_cast<float>(std::sin(2.0 * std::numbers::pi * t));
         if (w == Wave::Pulse) s = t < 0.15 ? 1.0f : -0.176f;
         if (w == Wave::Saw) s = static_cast<float>(2.0 * t - 1.0);
         s *= amp;
@@ -310,8 +311,8 @@ void testTonalOnset() {
     for (double f = 100.0; f <= 2300.0; f += 5.0) {
         double re = 0.0, im = 0.0;
         for (std::size_t i = 0; i < len; ++i) {
-            const double hann = 0.5 - 0.5 * std::cos(2.0 * M_PI * static_cast<double>(i) / static_cast<double>(len));
-            const double w = 2.0 * M_PI * f * static_cast<double>(i) / fs;
+            const double hann = 0.5 - 0.5 * std::cos(2.0 * std::numbers::pi * static_cast<double>(i) / static_cast<double>(len));
+            const double w = 2.0 * std::numbers::pi * f * static_cast<double>(i) / fs;
             re += hann * l[from + i] * std::cos(w);
             im += hann * l[from + i] * std::sin(w);
         }
@@ -967,9 +968,9 @@ void testKorgRydeenFormant() {
             // Probe DFT bins from 120 Hz to 6000 Hz in 40 Hz steps
             for (int hz = 120; hz <= 6000; hz += 40) {
                 double re = 0.0, im = 0.0;
-                const double w = 2.0 * M_PI * static_cast<double>(hz) / static_cast<double>(fs);
+                const double w = 2.0 * std::numbers::pi * static_cast<double>(hz) / static_cast<double>(fs);
                 for (int n = 0; n < N; ++n) {
-                    const double win = 0.5 - 0.5 * std::cos(2.0 * M_PI * static_cast<double>(n) / static_cast<double>(N));
+                    const double win = 0.5 - 0.5 * std::cos(2.0 * std::numbers::pi * static_cast<double>(n) / static_cast<double>(N));
                     const double x = 0.5 * static_cast<double>(outL[static_cast<std::size_t>(s0 + n)] +
                                                                outR[static_cast<std::size_t>(s0 + n)]) * win;
                     re += x * std::cos(w * n);

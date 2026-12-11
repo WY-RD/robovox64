@@ -21,6 +21,11 @@ set_source_files_properties(${ROBOVOX_PLUGIN_SOURCES}
     ${CMAKE_CURRENT_SOURCE_DIR}/src/plugin/UiSnapshotMain.cpp
     PROPERTIES COMPILE_OPTIONS "${ROBOVOX_WARNINGS}")
 
+set(ROBOVOX_PLUGIN_FORMATS VST3 Standalone)
+if(APPLE)
+    list(PREPEND ROBOVOX_PLUGIN_FORMATS AU)
+endif()
+
 juce_add_plugin(Robovox64
     VERSION ${PROJECT_VERSION}
     COMPANY_NAME "Jarvis Lab"
@@ -28,7 +33,7 @@ juce_add_plugin(Robovox64
     PRODUCT_NAME "ROBOVOX-64"
     DESCRIPTION "Voice-input robot vocoder"
     BUNDLE_ID com.jarvislab.robovox64
-    FORMATS AU VST3 Standalone
+    FORMATS ${ROBOVOX_PLUGIN_FORMATS}
     PLUGIN_MANUFACTURER_CODE Jrvs
     PLUGIN_CODE Rv64
     IS_SYNTH FALSE
@@ -95,7 +100,7 @@ set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/tests/e2e_host_main.cpp
 target_sources(robovox_e2e_host PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests/e2e_host_main.cpp)
 target_compile_definitions(robovox_e2e_host PRIVATE
     JUCE_PLUGINHOST_VST3=1
-    JUCE_PLUGINHOST_AU=1
+    JUCE_PLUGINHOST_AU=$<BOOL:${APPLE}>
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0)
 target_link_libraries(robovox_e2e_host
@@ -103,6 +108,8 @@ target_link_libraries(robovox_e2e_host
         juce::juce_audio_processors
         juce::juce_audio_formats
         juce::juce_recommended_config_flags
-        juce::juce_recommended_warning_flags
-        "-framework CoreAudioKit")  # AU hosting references AUGenericView
+        juce::juce_recommended_warning_flags)
+if(APPLE)
+    target_link_libraries(robovox_e2e_host PRIVATE "-framework CoreAudioKit")  # AU hosting references AUGenericView
+endif()
 add_dependencies(robovox_e2e_host Robovox64_VST3)

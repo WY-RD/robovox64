@@ -3,9 +3,11 @@ cmake_minimum_required(VERSION 3.22)
 option(ROBOVOX_BUILD_PLUGIN "Build the JUCE VST3/AU/Standalone plugin (Phase 2)" ON)
 
 # macOS settings must precede project(). Plugin builds default to a universal binary.
-set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum macOS version")
-if(ROBOVOX_BUILD_PLUGIN)
-    set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "macOS architectures")
+if(APPLE)
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum macOS version")
+    if(ROBOVOX_BUILD_PLUGIN)
+        set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "macOS architectures")
+    endif()
 endif()
 
 project(Robovox64 VERSION 3.4.0 LANGUAGES C CXX)
@@ -19,7 +21,12 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_library(robovox_dsp INTERFACE)
 target_include_directories(robovox_dsp INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/src/dsp)
 
-set(ROBOVOX_WARNINGS -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wno-sign-conversion)
+if(MSVC)
+    set(ROBOVOX_WARNINGS /W4 /utf-8 /wd4244 /wd4267 /wd4305 /wd4996)
+    add_compile_definitions(_CRT_SECURE_NO_WARNINGS NOMINMAX)
+else()
+    set(ROBOVOX_WARNINGS -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wno-sign-conversion)
+endif()
 
 add_executable(robovox_cli src/cli/main_cli.cpp)
 target_link_libraries(robovox_cli PRIVATE robovox_dsp)

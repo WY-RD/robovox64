@@ -217,8 +217,16 @@ juce::File RobovoxAudioProcessor::refCacheDirectory() {
     if (const char* envDir = std::getenv("ROBOVOX_REF_CACHE_DIR"); envDir != nullptr && envDir[0] != '\0') {
         return juce::File(juce::String::fromUTF8(envDir));
     }
+#if JUCE_MAC
     return juce::File::getSpecialLocation(juce::File::userHomeDirectory)
         .getChildFile("Library/Caches/ROBOVOX-64/RefSlices");
+#elif JUCE_WINDOWS
+    return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory)
+        .getChildFile("Jarvis Lab/ROBOVOX-64/Cache/RefSlices");
+#else
+    return juce::File::getSpecialLocation(juce::File::userHomeDirectory)
+        .getChildFile(".cache/ROBOVOX-64/RefSlices");
+#endif
 }
 
 void RobovoxAudioProcessor::startReferenceCapture(float maxSeconds) noexcept {
@@ -399,11 +407,27 @@ constexpr std::array<std::array<int, 5>, 4> kAuditionChords{{
 }};
 constexpr std::array<int, 4> kAuditionChordSizes{{5, 4, 5, 4}};
 
+juce::File defaultProfilerDirectory() {
+    const auto appData = juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory);
+#if JUCE_MAC
+    return appData.getChildFile("Application Support/Jarvis Lab/ROBOVOX-64/profiler");
+#else
+    return appData.getChildFile("Jarvis Lab/ROBOVOX-64/profiler");
+#endif
+}
+
 juce::File findAuditionAssetFile(const juce::String& relativeSubpath) {
-    const auto appSup = juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory)
-                            .getChildFile("Application Support/Jarvis Lab/ROBOVOX-64/profiler/audition");
+    const auto appSup = defaultProfilerDirectory().getChildFile("audition");
+#if JUCE_MAC
     const auto userPresets = juce::File::getSpecialLocation(juce::File::userHomeDirectory)
                                  .getChildFile("Library/Audio/Presets/Jarvis Lab/ROBOVOX-64/audition");
+#elif JUCE_WINDOWS
+    const auto userPresets = juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory)
+                                 .getChildFile("Jarvis Lab/ROBOVOX-64/Presets/audition");
+#else
+    const auto userPresets = juce::File::getSpecialLocation(juce::File::userHomeDirectory)
+                                 .getChildFile(".local/share/ROBOVOX-64/audition");
+#endif
     for (const auto& dir : {appSup, userPresets}) {
         const auto cand = dir.getChildFile(relativeSubpath);
         if (cand.existsAsFile()) return cand;
@@ -490,8 +514,7 @@ void RobovoxAudioProcessor::synthesizeAuditionFallback(double sampleRate) {
 bool RobovoxAudioProcessor::hasMyVoiceCalibrationWav() const {
     const auto calInCache = refCacheDirectory().getChildFile("_my_voice_calibration.wav");
     if (calInCache.existsAsFile()) return true;
-    const auto calInProf = juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory)
-                               .getChildFile("Application Support/Jarvis Lab/ROBOVOX-64/profiler/_my_voice_calibration.wav");
+    const auto calInProf = defaultProfilerDirectory().getChildFile("_my_voice_calibration.wav");
     return calInProf.existsAsFile();
 }
 
@@ -499,8 +522,7 @@ bool RobovoxAudioProcessor::loadAuditionPhraseOnMessageThread(AuditionPhrase phr
     juce::File wavFile;
     if (phrase == AuditionPhrase::MyVoice3s) {
         const auto calInCache = refCacheDirectory().getChildFile("_my_voice_calibration.wav");
-        const auto calInProf = juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory)
-                                   .getChildFile("Application Support/Jarvis Lab/ROBOVOX-64/profiler/_my_voice_calibration.wav");
+        const auto calInProf = defaultProfilerDirectory().getChildFile("_my_voice_calibration.wav");
         if (calInCache.existsAsFile()) wavFile = calInCache;
         else if (calInProf.existsAsFile()) wavFile = calInProf;
     } else if (phrase == AuditionPhrase::JapaneseTalk) {

@@ -2,6 +2,9 @@
 
 #include <algorithm>
 #include <cstdlib>
+#if JUCE_WINDOWS
+#include <stdlib.h>
+#endif
 
 #include "UserPresetManager.h"
 
@@ -68,8 +71,12 @@ SongProfilerClient::~SongProfilerClient() {
 }
 
 juce::File SongProfilerClient::resolveAppSupportProfilerDirectory() {
-    return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory)
-        .getChildFile("Application Support/Jarvis Lab/ROBOVOX-64/profiler");
+    const auto appData = juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory);
+#if JUCE_MAC
+    return appData.getChildFile("Application Support/Jarvis Lab/ROBOVOX-64/profiler");
+#else
+    return appData.getChildFile("Jarvis Lab/ROBOVOX-64/profiler");
+#endif
 }
 
 juce::File SongProfilerClient::resolveCliBinary() {
@@ -77,6 +84,18 @@ juce::File SongProfilerClient::resolveCliBinary() {
         const juce::File f(juce::String::fromUTF8(envCli));
         if (f.existsAsFile()) return f;
     }
+#if JUCE_WINDOWS
+    const auto appCli = resolveAppSupportProfilerDirectory().getChildFile("robovox_cli.exe");
+    if (appCli.existsAsFile()) return appCli;
+
+    const auto root = resolveProjectRoot();
+    if (root.exists()) {
+        const auto relCli = root.getChildFile("build/Release/robovox_cli.exe");
+        if (relCli.existsAsFile()) return relCli;
+        const auto buildCli = root.getChildFile("build/robovox_cli.exe");
+        if (buildCli.existsAsFile()) return buildCli;
+    }
+#else
     const auto appCli = resolveAppSupportProfilerDirectory().getChildFile("robovox_cli");
     if (appCli.existsAsFile()) return appCli;
 
@@ -85,6 +104,7 @@ juce::File SongProfilerClient::resolveCliBinary() {
         const auto buildCli = root.getChildFile("build/robovox_cli");
         if (buildCli.existsAsFile()) return buildCli;
     }
+#endif
     return {};
 }
 
@@ -93,6 +113,26 @@ juce::File SongProfilerClient::resolvePythonExecutable() {
         const juce::File f(juce::String::fromUTF8(envPy));
         if (f.existsAsFile()) return f;
     }
+#if JUCE_WINDOWS
+    const auto appVenvPy = resolveAppSupportProfilerDirectory().getChildFile(".venv/Scripts/python.exe");
+    if (appVenvPy.existsAsFile()) return appVenvPy;
+
+    const auto root = resolveProjectRoot();
+    if (root.exists()) {
+        const auto venvPy = root.getChildFile(".venv/Scripts/python.exe");
+        if (venvPy.existsAsFile()) return venvPy;
+    }
+    if (const char* pathEnv = std::getenv("PATH"); pathEnv != nullptr && pathEnv[0] != '\0') {
+        const auto dirs = juce::StringArray::fromTokens(juce::String::fromUTF8(pathEnv), ";", "\"");
+        for (const auto& d : dirs) {
+            const auto trimmed = d.trim();
+            if (trimmed.isEmpty()) continue;
+            const auto cand = juce::File(trimmed).getChildFile("python.exe");
+            if (cand.existsAsFile()) return cand;
+        }
+    }
+    return {};
+#else
     const auto appVenvPy = resolveAppSupportProfilerDirectory().getChildFile(".venv/bin/python");
     if (appVenvPy.existsAsFile()) return appVenvPy;
 
@@ -102,6 +142,7 @@ juce::File SongProfilerClient::resolvePythonExecutable() {
         if (venvPy.existsAsFile()) return venvPy;
     }
     return juce::File("/usr/bin/python3");
+#endif
 }
 
 juce::File SongProfilerClient::resolveDaemonScript() {
@@ -307,11 +348,16 @@ void SongProfilerClient::run() {
         ".rvxprofile.json");
 
     juce::StringArray args;
+#if !JUCE_WINDOWS
     if (cliBin.existsAsFile() || onnxModel.existsAsFile()) {
         args.add("/usr/bin/env");
         if (cliBin.existsAsFile()) args.add("ROBOVOX_CLI_BIN=" + cliBin.getFullPathName());
         if (onnxModel.existsAsFile()) args.add("ROBOVOX_ONNX_MODEL_PATH=" + onnxModel.getFullPathName());
     }
+#else
+    if (cliBin.existsAsFile()) _putenv_s("ROBOVOX_CLI_BIN", cliBin.getFullPathName().toRawUTF8());
+    if (onnxModel.existsAsFile()) _putenv_s("ROBOVOX_ONNX_MODEL_PATH", onnxModel.getFullPathName().toRawUTF8());
+#endif
     args.add(pyExe.getFullPathName());
     args.add("-m");
     args.add("tools.robovox_profiler.ipc_daemon");

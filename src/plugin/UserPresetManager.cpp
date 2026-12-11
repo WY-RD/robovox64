@@ -114,8 +114,16 @@ juce::File UserPresetManager::userPresetsDirectory() {
     if (const char* envDir = std::getenv("ROBOVOX_USER_PRESETS_DIR"); envDir != nullptr && envDir[0] != '\0') {
         return juce::File(juce::String::fromUTF8(envDir));
     }
+#if JUCE_MAC
     return juce::File::getSpecialLocation(juce::File::userHomeDirectory)
         .getChildFile("Library/Audio/Presets/ROBOVOX-64/User");
+#elif JUCE_WINDOWS
+    return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory)
+        .getChildFile("Jarvis Lab/ROBOVOX-64/Presets/User");
+#else
+    return juce::File::getSpecialLocation(juce::File::userHomeDirectory)
+        .getChildFile(".local/share/ROBOVOX-64/User");
+#endif
 }
 
 ScaleId UserPresetManager::parseScaleId(const juce::String& name) noexcept {
