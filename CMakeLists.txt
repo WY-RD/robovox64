@@ -37,6 +37,10 @@ add_executable(robovox_tests tests/test_dsp_core.cpp)
 target_link_libraries(robovox_tests PRIVATE robovox_dsp)
 target_compile_options(robovox_tests PRIVATE ${ROBOVOX_WARNINGS})
 target_compile_definitions(robovox_tests PRIVATE ROBOVOX_VERSION_STRING="${PROJECT_VERSION}")
+if(MSVC)
+    target_link_options(robovox_cli PRIVATE /STACK:8388608)
+    target_link_options(robovox_tests PRIVATE /STACK:8388608)
+endif()
 
 enable_testing()
 foreach(test_case svf_stability band_gain pitch_accuracy voicing block_invariance manual_silence no_nan

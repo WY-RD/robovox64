@@ -112,4 +112,9 @@ target_link_libraries(robovox_e2e_host
 if(APPLE)
     target_link_libraries(robovox_e2e_host PRIVATE "-framework CoreAudioKit")  # AU hosting references AUGenericView
 endif()
+if(MSVC)
+    target_link_options(robovox_ui_snapshot PRIVATE /STACK:8388608)
+    target_link_options(robovox_plugin_tests PRIVATE /STACK:8388608)
+    target_link_options(robovox_e2e_host PRIVATE /STACK:8388608)
+endif()
 add_dependencies(robovox_e2e_host Robovox64_VST3)
