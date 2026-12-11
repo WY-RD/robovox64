@@ -1,0 +1,272 @@
+name: Release Cross-Platform Packages (Windows & Linux)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Target GitHub Release tag (e.g. v3.4.0)"
+        required: true
+        type: string
+        default: "v3.4.0"
+      platforms:
+        description: "Target platforms to build and deploy"
+        required: true
+        type: choice
+        default: "windows-linux"
+        options:
+          - windows-linux
+          - windows
+          - linux
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build & Deploy Windows x64
+    runs-on: windows-latest
+    if: github.event_name == 'push' || inputs.platforms != 'linux'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Clone JUCE 8.0.10
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path external -Force | Out-Null
+          if (-not (Test-Path external/JUCE/CMakeLists.txt)) {
+            git -c advice.detachedHead=false clone --branch 8.0.10 --depth 1 https://github.com/juce-framework/JUCE.git external/JUCE
+          }
+
+      - name: Resolve version and release tag
+        id: meta
+        shell: pwsh
+        run: |
+          $match = Select-String -Path CMakeLists.txt -Pattern 'project\(Robovox64 VERSION ([0-9]+\.[0-9]+\.[0-9]+)'
+          $ver = $match.Matches[0].Groups[1].Value
+          "version=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          if ("${{ github.event_name }}" -eq "push" -and "${{ github.ref_type }}" -eq "tag") {
+            $tag = "${{ github.ref_name }}"
+          } else {
+            $tag = "${{ inputs.release_tag }}"
+            if ([string]::IsNullOrWhiteSpace($tag)) { $tag = "v$ver" }
+          }
+          "release_tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Build & test DSP core and CLI
+        shell: pwsh
+        run: |
+          cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DROBOVOX_BUILD_PLUGIN=OFF
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build --config Release --parallel
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --test-dir build -C Release --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build & test JUCE VST3 and Standalone plugin
+        shell: pwsh
+        run: |
+          cmake -S . -B build-plugin -G "Visual Studio 17 2022" -A x64 -DROBOVOX_BUILD_PLUGIN=ON
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build-plugin --config Release --parallel
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --test-dir build-plugin -C Release --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Stage and archive Windows package
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.meta.outputs.version }}"
+          $pkgName = "ROBOVOX-64-v$ver-Windows-x64"
+          $stage = Join-Path "dist" $pkgName
+          $zipName = "$pkgName.zip"
+          $zipPath = Join-Path "dist" $zipName
+
+          New-Item -ItemType Directory -Path $stage, "$stage\presets", "$stage\profiler\tools" -Force | Out-Null
+
+          Copy-Item -Path "build-plugin\Robovox64_artefacts\Release\VST3\ROBOVOX-64.vst3" -Destination $stage -Recurse -Force
+          Copy-Item -Path "build-plugin\Robovox64_artefacts\Release\Standalone\ROBOVOX-64.exe" -Destination $stage -Force
+          Copy-Item -Path "build\Release\robovox_cli.exe" -Destination $stage -Force
+
+          Copy-Item -Path "presets\vst3" -Destination "$stage\presets\vst3" -Recurse -Force
+          Copy-Item -Path "presets\profiles" -Destination "$stage\presets\profiles" -Recurse -Force
+          Copy-Item -Path "presets\factory_presets.json" -Destination "$stage\presets\factory_presets.json" -Force
+          Copy-Item -Path "presets\audition" -Destination "$stage\presets\audition" -Recurse -Force
+
+          Copy-Item -Path "tools\robovox_profiler" -Destination "$stage\profiler\tools\robovox_profiler" -Recurse -Force
+          Copy-Item -Path "requirements.txt" -Destination "$stage\profiler\requirements.txt" -Force
+          Copy-Item -Path "scripts\install_windows.ps1" -Destination "$stage\install_windows.ps1" -Force
+          Copy-Item -Path "README.md", "README.ja.md", "LICENSE" -Destination $stage -Force
+
+          @"
+          ROBOVOX-64 v$ver (Windows x64)
+          ==============================
+
+          Quick Install (PowerShell):
+            Set-ExecutionPolicy -Scope Process Bypass
+            .\install_windows.ps1
+
+          User-Only Install (no Administrator prompt):
+            .\install_windows.ps1 -PerUser
+
+          Contents:
+            - ROBOVOX-64.vst3       -> C:\Program Files\Common Files\VST3\ (or %LOCALAPPDATA%\Programs\Common\VST3\)
+            - ROBOVOX-64.exe        -> %LOCALAPPDATA%\Programs\ROBOVOX-64\
+            - robovox_cli.exe       -> %LOCALAPPDATA%\Programs\ROBOVOX-64\
+            - presets & profiles    -> %APPDATA%\Jarvis Lab\ROBOVOX-64\Presets\
+            - profiler worker       -> %APPDATA%\Jarvis Lab\ROBOVOX-64\profiler\
+          "@ | Set-Content -Path "$stage\README.txt" -Encoding utf8
+
+          if (Test-Path $zipPath) { [System.IO.File]::Delete((Resolve-Path $zipPath).Path) }
+          Compress-Archive -Path $stage -DestinationPath $zipPath -Force
+          $hash = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          $absSha = Join-Path (Resolve-Path "dist").Path "$zipName.sha256"
+          [System.IO.File]::WriteAllText($absSha, "$hash  $zipName`n")
+
+      - name: Upload Windows workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ROBOVOX-64-Windows-x64
+          path: |
+            dist/ROBOVOX-64-v*-Windows-x64.zip
+            dist/ROBOVOX-64-v*-Windows-x64.zip.sha256
+
+      - name: Upload Windows assets to GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ steps.meta.outputs.release_tag }}"
+          $zip = "dist/ROBOVOX-64-v${{ steps.meta.outputs.version }}-Windows-x64.zip"
+          $sha = "$zip.sha256"
+          $ErrorActionPreference = "Continue"
+          gh release view $tag --repo "${{ github.repository }}" >$null 2>$null
+          $exists = ($LASTEXITCODE -eq 0)
+          $ErrorActionPreference = "Stop"
+          if (-not $exists) {
+            $ErrorActionPreference = "Continue"
+            gh release create $tag --repo "${{ github.repository }}" --title "ROBOVOX-64 $tag" --generate-notes
+            $ErrorActionPreference = "Stop"
+            gh release view $tag --repo "${{ github.repository }}" >$null
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          gh release upload $tag $zip $sha --repo "${{ github.repository }}" --clobber
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  build-linux:
+    name: Build & Deploy Linux x86_64
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'push' || inputs.platforms != 'windows'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            ninja-build cmake pkg-config \
+            libasound2-dev libfreetype-dev libfontconfig1-dev \
+            libx11-dev libxcomposite-dev libxcursor-dev libxext-dev \
+            libxinerama-dev libxrandr-dev libxrender-dev \
+            libgl1-mesa-dev libglu1-mesa-dev \
+            libjack-jackd2-dev ladspa-sdk xvfb
+
+      - name: Clone JUCE 8.0.10
+        run: |
+          mkdir -p external
+          if [ ! -f external/JUCE/CMakeLists.txt ]; then
+            git -c advice.detachedHead=false clone --branch 8.0.10 --depth 1 https://github.com/juce-framework/JUCE.git external/JUCE
+          fi
+
+      - name: Resolve version and release tag
+        id: meta
+        run: |
+          VER="$(sed -n 's/^project(Robovox64 VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt | head -n1)"
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref_type }}" = "tag" ]; then
+            TAG="${{ github.ref_name }}"
+          else
+            TAG="${{ inputs.release_tag }}"
+            TAG="${TAG:-v${VER}}"
+          fi
+          echo "release_tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Build & test DSP core and CLI
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DROBOVOX_BUILD_PLUGIN=OFF
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure
+
+      - name: Build & test JUCE VST3 and Standalone plugin
+        run: |
+          cmake -S . -B build-plugin -G Ninja -DCMAKE_BUILD_TYPE=Release -DROBOVOX_BUILD_PLUGIN=ON
+          cmake --build build-plugin --parallel
+          xvfb-run -a ctest --test-dir build-plugin --output-on-failure
+
+      - name: Stage and archive Linux package
+        run: |
+          VER="${{ steps.meta.outputs.version }}"
+          PKG_NAME="ROBOVOX-64-v${VER}-Linux-x86_64"
+          STAGE="dist/${PKG_NAME}"
+          ARCHIVE_NAME="${PKG_NAME}.tar.gz"
+
+          mkdir -p "${STAGE}/presets" "${STAGE}/profiler/tools"
+          cp -a "build-plugin/Robovox64_artefacts/Release/VST3/ROBOVOX-64.vst3" "${STAGE}/"
+          install -m 755 "build-plugin/Robovox64_artefacts/Release/Standalone/ROBOVOX-64" "${STAGE}/ROBOVOX-64"
+          install -m 755 "build/robovox_cli" "${STAGE}/robovox_cli"
+
+          cp -a "presets/vst3" "${STAGE}/presets/"
+          cp -a "presets/profiles" "${STAGE}/presets/"
+          cp -f "presets/factory_presets.json" "${STAGE}/presets/factory_presets.json"
+          cp -a "presets/audition" "${STAGE}/presets/"
+
+          cp -a "tools/robovox_profiler" "${STAGE}/profiler/tools/"
+          cp -f "requirements.txt" "${STAGE}/profiler/requirements.txt"
+          install -m 755 "scripts/install_linux.sh" "${STAGE}/install_linux.sh"
+          cp -f README.md README.ja.md LICENSE "${STAGE}/"
+
+          cat > "${STAGE}/README.txt" <<EOF
+          ROBOVOX-64 v${VER} (Linux x86_64)
+          ===================================
+
+          Quick Install:
+            ./install_linux.sh
+
+          Install Paths:
+            - VST3:          ~/.vst3/ROBOVOX-64.vst3
+            - Standalone:    ~/.local/bin/ROBOVOX-64
+            - CLI:           ~/.local/bin/robovox_cli
+            - Presets:       ~/.local/share/ROBOVOX-64/
+            - Profiler Dir:  \${XDG_CONFIG_HOME:-~/.config}/Jarvis Lab/ROBOVOX-64/profiler/
+          EOF
+
+          (
+            cd dist
+            tar -czf "${ARCHIVE_NAME}" "${PKG_NAME}"
+            sha256sum "${ARCHIVE_NAME}" > "${ARCHIVE_NAME}.sha256"
+          )
+
+      - name: Upload Linux workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ROBOVOX-64-Linux-x86_64
+          path: |
+            dist/ROBOVOX-64-v*-Linux-x86_64.tar.gz
+            dist/ROBOVOX-64-v*-Linux-x86_64.tar.gz.sha256
+
+      - name: Upload Linux assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.release_tag }}"
+          TAR="dist/ROBOVOX-64-v${{ steps.meta.outputs.version }}-Linux-x86_64.tar.gz"
+          SHA="${TAR}.sha256"
+          if ! gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "${{ github.repository }}" --title "ROBOVOX-64 $TAG" --generate-notes \
+              || gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null
+          fi
+          gh release upload "$TAG" "$TAR" "$SHA" --repo "${{ github.repository }}" --clobber
