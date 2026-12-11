@@ -2,8 +2,8 @@
 
 - **文書種別**: Master Product Specification & Foundational Architecture Baseline
 - **対象プロダクト**: **ROBOVOX-64** (Vintage Voice-Input Robot Vocoder & Multi-Engine Voice Suite — VST3 / AU / Standalone / CLI)
-- **確定バージョン**: **`v3.3.0` Production Locked**（18+ Sound Preset Browser Drawer + Live Engine Preset Audition + Auto-MIDI Chord Injector + Interactive `CATALOG.html` + Bundled ONNX MDX-Net + Guided 3s My Voice Calibration Wizard + Ear-First Song-to-Robot + Carrier-Optional 4層 DSP + 16ファクトリープリセット + 3 Carrier-less Direct エンジン + `.rvxprofile.json` v2 + 4スキン統合UI + ポータブル App-Support バンドル）
-- **実装・検証済み構成**: `v1.1.0` ベースライン → `v1.2.0` → `v2.0.0` → `v3.0.0` → `v3.1.0` → `v3.2.0`（同梱 `UVR-MDX-NET-Voc_FT.onnx` + 3s My-Voice Calibration Wizard）→ `v3.3.0`（`PresetCatalogMeta.h` + `PresetBrowserDrawer` `760×640` + Live Engine Preset Audition + Auto-MIDI Chord Injector `Fm9 -> DbMaj7 -> AbMaj7 -> Eb6` + `[PREVIEW]`/`[SOUNDS]` ヘッダーボタン + インタラクティブ `CATALOG.html`）
+- **確定バージョン**: **`v3.4.0` Production Locked**（`KeroTune97Engine` + 18+ Sound Preset Browser Drawer + Live Engine Preset Audition + Auto-MIDI Chord Injector + Interactive `CATALOG.html` + Bundled ONNX MDX-Net + Guided 3s My Voice Calibration Wizard + Ear-First Song-to-Robot + Carrier-Optional 4層 DSP + 16ファクトリープリセット + 4 Carrier-less Direct エンジン + `.rvxprofile.json` v2 + 4スキン統合UI + ポータブル App-Support バンドル）
+- **実装・検証済み構成**: `v1.1.0` ベースライン → `v1.2.0` → `v2.0.0` → `v3.0.0` → `v3.1.0` → `v3.2.0` → `v3.3.0` → **`v3.4.0`**（`KeroTune97Engine` / `KeroAutoCorrTracker` / `KeroPitchShifter` + `19..21` 初期 Auto-Tune 系プロファイル 3 種）
 - **確定日**: 2026-12-11
 
 ---
@@ -215,6 +215,7 @@ flowchart LR
 | **`v3.1.0`** | **Ear-First Song-to-Robot（確定）** | Pre-Gen Slice Audition、`[MIX]`/`[STEM]` デュアル参照、`960-bin` `1X/4X/16X` ズーム＆左右独立トリムハンドル、韻律同期プローブ（`_build_prosody_matched_probe`）、4バリアント個別 CMA-ES＆16バンド残差EQ、非整数倍音（`±3.5%`）和音判定、`[EVOLVE]`（`sigma=0.08`）＋7種 Ear Nudges、`saveCurrentAsUserPreset` 全 v3 フィールド保存、ポータブル App-Support バンドル（`ROBOVOX_SOURCE_DIR` 撤廃） | DSP CTest **`20/20`**・Plugin CTest **`22/22`**・`test_any_song_profiler.py` **`7 passed`**・ソース＆VST3バイナリ内 `/Users/<username>` リーク **0 件** |
 | **`v3.2.0`** | **Bundled ONNX + 3s My-Voice Wizard（確定）** | 同梱 `UVR-MDX-NET-Voc_FT.onnx`、`--mode calibrate-voice`、`VoiceCalWizard`、`CaptureTarget` 分離、`install.sh` ポータブル `.venv` | DSP CTest **`20/20`**・Plugin CTest **`22/22`**・`test_any_song_profiler.py` **`10 passed`** |
 | **`v3.3.0`** | **18+ Sound Browser & Live Audition（確定）** | `PresetCatalogMeta.h`、`PresetBrowserDrawer`（`760×640`、7カテゴリ、`★`お気に入り、4軸Timbre）、Live Engine Preset Audition + Auto-MIDI Chord Injector、ヘッダー `[PREVIEW]`/`[SOUNDS]`、`CATALOG.html` | DSP CTest **`20/20`**・Plugin CTest **`22/22`**・`testPresetBrowserAndLiveAudition` 合格・SHA256 **`16/16`** 完全一致 |
+| **`v3.4.0`** | **`KeroTune97Engine` 初期 Auto-Tune（確定）** | `src/dsp/KeroTune97.h`（Raw 正規化自己相関 + Hermite `ratio^alpha` 直接リサンプリング + ショートスプライス）、`KeroTune97Engine`（`VoiceEngineId::KeroTune97 = 4`）、`19..21` ショーケース 3 種、`CARRIER` 第 13 項目 | DSP CTest **`21/21`**・Plugin CTest **`23/23`**・E2E **`68 passed`**・Pytest **`20 passed`**・SHA256 **`16/16`** 完全一致・`auval` 合格 |
 
 ---
 

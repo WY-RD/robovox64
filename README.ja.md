@@ -91,7 +91,7 @@
 | `15` | `HARDER BETTER TALKER` | `AUTO` | `DigitechTalker` (24次 LPC NuVo) | 極めて明瞭な 2000s 広帯域トーカー |
 | `16` | `BLUE DA BA DEE` | `AUTO` | `EuroVocalist` (4ボイス TD-PSOLA) | 90s 後半ユーロダンス系・階段ピッチロボ声 |
 
-> さらに CLI（`--engine`）や `[SONG LEARN]` からは **Carrier-Optional 直結エンジン 3 種**（`EuroVocalist` / `SamplingGlitch` / `MetallicDroid`）も選択可能です。
+> さらに `CARRIER` メニュー・CLI（`--engine`）・`[SONG LEARN]` からは **Carrier-Optional 直結エンジン 4 種**（`EuroVocalist` / `SamplingGlitch` / `MetallicDroid` / **`KeroTune97`（1997年式・初期オートチューン風ケロボイス）**）を選択でき、`USER TWIN` / `TUNE & FX` カテゴリには 3 種のショーケース（`19_kero_tune_1997_cher` / `20_kero_pop_2000_snap` / `21_kero_glitch_flip_max`）が同梱されています。
 
 ---
 
@@ -122,7 +122,7 @@ flowchart LR
 ```
 
 - **Mode 1 (`tools/robovox_profiler/`)**: ONNX ボーカル分離、ホットスポット検出、MDL スケール・オクターブ重力推定、$\mathcal{W}_2^2$ CMA-ES 逆推定をオフライン実行。
-- **Mode 2 (`src/dsp/`)**: ヘッダオンリーの Pure C++20 DSP コア（`Andy Simper TPT-SVF` 16 バンド、`YIN` ピッチ追従、7 キャリアモデル、3 直結エンジン、`ResidualMatchFilter16`、`PostCharacterChain`）により、VST3 / AU / Standalone / CLI のすべてで完全に同一の出力を保証。
+- **Mode 2 (`src/dsp/`)**: ヘッダオンリーの Pure C++20 DSP コア（`Andy Simper TPT-SVF` 16 バンド、`YIN` ピッチ追従、7 キャリアモデル、`KeroTune97` を含む 4 直結エンジン、`ResidualMatchFilter16`、`PostCharacterChain`）により、VST3 / AU / Standalone / CLI のすべてで完全に同一の出力を保証。
 
 ---
 
@@ -133,7 +133,7 @@ flowchart LR
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DROBOVOX_BUILD_PLUGIN=OFF
 cmake --build build
-ctest --test-dir build --output-on-failure   # 20/20 Passed
+ctest --test-dir build --output-on-failure   # 21/21 Passed
 ```
 
 ### B. プラグイン一式（VST3 / AU / Standalone + Song Profiler）
@@ -149,7 +149,7 @@ ctest --test-dir build --output-on-failure   # 20/20 Passed
 ```bash
 cmake -S . -B build-plugin -G Ninja -DCMAKE_BUILD_TYPE=Release -DROBOVOX_BUILD_PLUGIN=ON
 cmake --build build-plugin
-ctest --test-dir build-plugin --output-on-failure   # 22/22 Passed
+ctest --test-dir build-plugin --output-on-failure   # 23/23 Passed
 
 ./scripts/install.sh
 auval -v aumf Rv64 Jrvs

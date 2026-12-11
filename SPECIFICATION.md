@@ -1,7 +1,7 @@
-# ROBOVOX-64 製品技術仕様書 (Technical Specification v3.3.0)
+# ROBOVOX-64 製品技術仕様書 (Technical Specification v3.4.0)
 
 - **プロダクト名**: ROBOVOX-64 (Model RV-64)
-- **確定バージョン**: **v3.3.0**（18+ Sound Preset Browser Drawer + Live Engine Preset Audition + Auto-MIDI Chord Injector + Interactive `CATALOG.html` + Bundled ONNX MDX-Net + Guided 3s My Voice Calibration Wizard + Ear-First Song-to-Robot + Carrier-Optional 4層 DSP + 16ファクトリープリセット + `.rvxprofile.json` v2 + 4スキン統合UI）
+- **確定バージョン**: **v3.4.0**（`KeroTune97Engine` 1997年式初期 Auto-Tune 風ケロボイス + 18+ Sound Preset Browser Drawer + Live Engine Preset Audition + Auto-MIDI Chord Injector + Interactive `CATALOG.html` + Bundled ONNX MDX-Net + Guided 3s My Voice Calibration Wizard + Ear-First Song-to-Robot + Carrier-Optional 4層 DSP + 16ファクトリープリセット + `.rvxprofile.json` v2 + 4スキン統合UI）
 - **開発元**: Jarvis Lab (`Manufacturer: Jrvs` / `Plugin Code: Rv64` / `AU Type: aumf`)
 - **対応フォーマット**: VST3 / Audio Unit (`aumf`) / Standalone App / CLI (`robovox_cli`)
 - **対応環境**: macOS 12.0+ Universal Binary（Apple Silicon `arm64` + Intel `x86_64`）、サンプルレート 44.1–192 kHz、任意ブロック長（1サンプル含む）
@@ -41,7 +41,8 @@ Audio Input (+ Optional Sidechain + MIDI)
   └──► [Layer 3B: Carrier-less Direct Engines] (Zero CarrierSynth Dependency)
          ├─ EuroVocalistEngine    (4-Voice TD-PSOLA Pitch Shift + Scale Quantizer)
          ├─ SamplingGlitchEngine  (Granular / Stutter / Micro-Loop Pitch Shifter)
-         └─ MetallicDroidEngine   (Comb Resonator / Ring Modulator / AM Transceiver)
+         ├─ MetallicDroidEngine   (Comb Resonator / Ring Modulator / AM Transceiver)
+         └─ KeroTune97Engine      (Raw Autocorrelation + Zero-Hysteresis Quantizer + ratio^1.0 Resampling)
   │
   ▼ [Layer 4: PostCharacterChain]  (src/dsp/core/PostCharacterChain.h)
      └─ Consonant HPF Bleed (>2.5 kHz) ─► 12-bit DAC Crusher ─► MN3009 BBD Stereo Chorus
@@ -68,7 +69,7 @@ Audio Input (+ Optional Sidechain + MIDI)
 | `output` | Output | `-24.0 .. +12.0` (`dB`) | `0.0` | **OUTPUT**（最終出力ゲイン） |
 
 ### プロファイル／セッション拡張属性（`.rvxprofile.json` v2 & Plugin State）
-- `VoiceEngineId`: `LegacyAuto` / `EuroVocalistDirect` / `SamplingGlitchDirect` / `MetallicDroidDirect` / `DualHybrid`
+- `VoiceEngineId`: `LegacyAuto` / `EuroVocalistDirect` / `SamplingGlitchDirect` / `MetallicDroidDirect` / `KeroTune97` / `DualHybrid`
 - `ScaleId` + `rootPc`: `AutoLegacy` / `Chromatic` / `Major` / `NaturalMinor` / `MinorPentatonic` / `FixedMonotone` / `HarmonicMinor` / `CustomMask`（0..7、12-bit `scaleMask12` + `targetMedianMidi` + 3半音ヒステリシス `octaveGravity`）
 - `retuneSpeedMs` / `formantPreserve` / `autoChordMode`（`Off` / `DiatonicTriad` / `Lush7th` + `chordIntervals` / `chordIntervalCount`）
 - `dualEngine` / `residualEq16Db`（16バンド `±4.5 dB` バリアント別残差EQ） / `targetBandEnv16Db` / `hasTargetBandEnv` / `localRefCacheSha256`
@@ -81,7 +82,7 @@ Audio Input (+ Optional Sidechain + MIDI)
 ## 4. ファクトリープリセット（全16種・SHA256 Bit-Exact）＆ ユーザーバンク
 
 - **Factory Presets (`01`〜`16`)**: `src/dsp/RobovoxPresets.h`、`presets/factory_presets.json`、`presets/au/*.aupreset`、`presets/vst3/*.vstpreset` に格納。全 16 種の基準 WAV 出力（`demo_audio/presets/01_studio_default.wav` 〜 `16_blue_da_ba_dee.wav`）は SHA256 ハッシュ完全一致で回帰保護。
-- **User Profiles (`U01..`)**: プライマリ格納先は `~/Library/Audio/Presets/ROBOVOX-64/User/`（環境変数 `ROBOVOX_USER_PRESETS_DIR` で上書き可）。`saveCurrentAsUserPreset` は全 v3 拡張フィールドを欠落なく永続化。初期同梱ショーケースとして `17_sampling_glitch_shred.rvxprofile.json` および `18_metallic_droid_ring.rvxprofile.json` を提供。
+- **User Profiles (`U01..`)**: プライマリ格納先は `~/Library/Audio/Presets/ROBOVOX-64/User/`（環境変数 `ROBOVOX_USER_PRESETS_DIR` で上書き可）。`saveCurrentAsUserPreset` は全 v3 拡張フィールドを欠落なく永続化。初期同梱ショーケースとして `17_sampling_glitch_shred`、`18_metallic_droid_ring`、および初期オートチューン系 3 種（`19_kero_tune_1997_cher`、`20_kero_pop_2000_snap`、`21_kero_glitch_flip_max`）の `.rvxprofile.json` を提供。
 
 ---
 

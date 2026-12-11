@@ -92,7 +92,7 @@
 | `15` | `HARDER BETTER TALKER` | `AUTO` | `DigitechTalker` (24-order LPC) | Ultra-intelligible wideband talker |
 | `16` | `BLUE DA BA DEE` | `AUTO` | `EuroVocalist` (4-Voice TD-PSOLA) | Stepped late-90s Euro-cyber vocal |
 
-> Plus **3 Carrier-Optional Direct Engines** selectable in CLI (`--engine`) or `[SONG LEARN]`: `EuroVocalist` (TD-PSOLA), `SamplingGlitch` (granular/stutter micro-loop), and `MetallicDroid` (comb resonator + ring modulator).
+> Plus **4 Carrier-Optional Direct Engines** selectable live in the `CARRIER` menu, CLI (`--engine`), or `[SONG LEARN]`: `EuroVocalist` (TD-PSOLA), `SamplingGlitch` (granular/stutter micro-loop), `MetallicDroid` (comb resonator + ring modulator), and **`KeroTune97`** (1997 early Antares Auto-Tune raw autocorrelation, zero-hysteresis 0ms staircase snap & `ratio^1.0` formant flip, with 3 `.rvxprofile.json` showcases: `19_kero_tune_1997_cher`, `20_kero_pop_2000_snap`, `21_kero_glitch_flip_max`).
 
 ---
 
@@ -123,7 +123,7 @@ flowchart LR
 ```
 
 - **Mode 1 (`tools/robovox_profiler/`)**: Offline Python worker running ONNX vocal isolation, hotspot scoring, MDL scale/octave-gravity estimation, and $\mathcal{W}_2^2$ CMA-ES optimization.
-- **Mode 2 (`src/dsp/`)**: Header-only, zero-allocation C++20 DSP core (`Andy Simper TPT-SVF` 16-band bank, `YIN` F0 tracker, 7 carrier models, 3 carrier-less engines, `ResidualMatchFilter16`, and `PostCharacterChain`) guaranteeing sample-identical output across VST3, AU, Standalone, and CLI.
+- **Mode 2 (`src/dsp/`)**: Header-only, zero-allocation C++20 DSP core (`Andy Simper TPT-SVF` 16-band bank, `YIN` F0 tracker, 7 carrier models, 4 carrier-less engines incl. `KeroTune97`, `ResidualMatchFilter16`, and `PostCharacterChain`) guaranteeing sample-identical output across VST3, AU, Standalone, and CLI.
 
 ---
 
@@ -134,7 +134,7 @@ flowchart LR
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DROBOVOX_BUILD_PLUGIN=OFF
 cmake --build build
-ctest --test-dir build --output-on-failure   # 20/20 Passed
+ctest --test-dir build --output-on-failure   # 21/21 Passed
 ```
 
 ### Option B: Full Plugin Suite (VST3 / AU / Standalone + Song Profiler)
@@ -150,7 +150,7 @@ ctest --test-dir build --output-on-failure   # 20/20 Passed
 ```bash
 cmake -S . -B build-plugin -G Ninja -DCMAKE_BUILD_TYPE=Release -DROBOVOX_BUILD_PLUGIN=ON
 cmake --build build-plugin
-ctest --test-dir build-plugin --output-on-failure   # 22/22 Passed
+ctest --test-dir build-plugin --output-on-failure   # 23/23 Passed
 
 ./scripts/install.sh
 auval -v aumf Rv64 Jrvs
