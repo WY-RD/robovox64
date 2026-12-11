@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIUoCAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSI4IiBwcmVzZXRJZD0icGhvbmVtZV9yYXciIHByZXNldE5hbWU9IjA5OiBQSE9ORU1FIElDLTAxIFJBVyI+PFBBUkFNIGlkPSJjYXJyaWVyIiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJjaGFyYWN0ZXIiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9ImNob3J1cyIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0iY29uc29uYW50IiB2YWx1ZT0iMC4zNjAwMDAwMTQzMDUxMTQ3Ii8+PFBBUkFNIGlkPSJjcnVzaCIgdmFsdWU9IjAuNjk5OTk5OTg4MDc5MDcxIi8+PFBBUkFNIGlkPSJkYXRhcmF0ZSIgdmFsdWU9IjI2LjAiLz48UEFSQU0gaWQ9ImZvcm1hbnQiIHZhbHVlPSIxLjc5OTk5OTcxMzg5NzcwNSIvPjxQQVJBTSBpZD0ibWl4IiB2YWx1ZT0iMS4wIi8+PFBBUkFNIGlkPSJtb2RlIiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJvdXRwdXQiIHZhbHVlPSIwLjYwMDAwMDE0MzA1MTE0NzUiLz48UEFSQU0gaWQ9InJlc29uYW5jZSIgdmFsdWU9IjE0LjAiLz48UEFSQU0gaWQ9InJvYm90IiB2YWx1ZT0iMS4wIi8+PC9ST0JPVk9YNjQ+AA==</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>09: PHONEME IC-01 RAW</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

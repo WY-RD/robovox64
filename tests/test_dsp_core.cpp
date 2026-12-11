@@ -361,16 +361,24 @@ void testRetroCharacter() {
     check(peakR > 0.05f && peakR < 1.5f, "retro peak well bounded (" + std::to_string(peakR) + " vs modern " + std::to_string(peakM) + ")");
 
     // 4. Factory presets lookup, Deep-Bass Cool Electronic Apeman, Preserved Apeman Open, Tube, Grit, and Ambient
-    check(findPresetIndex("apeman") == 1, "findPresetIndex('apeman') == 1");
-    check(findPresetIndex("Electronic Apeman") == 1, "findPresetIndex('Electronic Apeman') == 1");
-    check(findPresetIndex("apeman_open") == 2, "findPresetIndex('apeman_open') == 2 (preserved classic open chip preset)");
-    check(findPresetIndex("apeman_direct") == 2, "findPresetIndex('apeman_direct') == 2 (alias for preserved classic open chip)");
-    check(findPresetIndex("apeman_tube") == 3, "findPresetIndex('apeman_tube') == 3 (preserved clean tube chip preset)");
-    check(findPresetIndex("apeman_clean") == 3, "findPresetIndex('apeman_clean') == 3 (alias for preserved clean tube chip)");
-    check(findPresetIndex("apeman_grit") == 4, "findPresetIndex('apeman_grit') == 4 (preserved gritty chip preset)");
-    check(findPresetIndex("apeman_ambient") == 5, "findPresetIndex('apeman_ambient') == 5 (preserved 3xOsc preset)");
-    check(findPresetIndex("electric_cafe") == 7, "findPresetIndex('electric_cafe') == 7");
-    check(findPresetIndex("votrax_raw") == 8, "findPresetIndex('votrax_raw') == 8");
+    check(findPresetIndex("cyber_primate") == 1, "findPresetIndex('cyber_primate') == 1");
+    check(findPresetIndex("apeman") == 1, "findPresetIndex('apeman') == 1 (legacy alias)");
+    check(findPresetIndex("Electronic Apeman") == 1, "findPresetIndex('Electronic Apeman') == 1 (legacy alias)");
+    check(findPresetIndex("primate_open") == 2, "findPresetIndex('primate_open') == 2");
+    check(findPresetIndex("apeman_open") == 2, "findPresetIndex('apeman_open') == 2 (legacy alias)");
+    check(findPresetIndex("apeman_direct") == 2, "findPresetIndex('apeman_direct') == 2 (legacy alias)");
+    check(findPresetIndex("primate_tube") == 3, "findPresetIndex('primate_tube') == 3");
+    check(findPresetIndex("apeman_tube") == 3, "findPresetIndex('apeman_tube') == 3 (legacy alias)");
+    check(findPresetIndex("apeman_clean") == 3, "findPresetIndex('apeman_clean') == 3 (legacy alias)");
+    check(findPresetIndex("primate_grit") == 4, "findPresetIndex('primate_grit') == 4");
+    check(findPresetIndex("apeman_grit") == 4, "findPresetIndex('apeman_grit') == 4 (legacy alias)");
+    check(findPresetIndex("primate_ambient") == 5, "findPresetIndex('primate_ambient') == 5");
+    check(findPresetIndex("apeman_ambient") == 5, "findPresetIndex('apeman_ambient') == 5 (legacy alias)");
+    check(findPresetIndex("techno_bistro") == 7, "findPresetIndex('techno_bistro') == 7");
+    check(findPresetIndex("electric_cafe") == 7, "findPresetIndex('electric_cafe') == 7 (legacy alias)");
+    check(findPresetIndex("phoneme_raw") == 8, "findPresetIndex('phoneme_raw') == 8");
+    check(findPresetIndex("votrax_raw") == 8, "findPresetIndex('votrax_raw') == 8 (legacy alias)");
+    check(findPresetIndex("dusseldorf_strings") == 9, "findPresetIndex('dusseldorf_strings') == 9");
     check(findPresetIndex("10") == 9, "findPresetIndex('10') == 9 (1-based last preset)");
 
     std::vector<float> outApemanR;
@@ -603,7 +611,9 @@ void testDigitalLove() {
     const auto voice = pseudoVoice(fs, 1.0f);
 
     // 1. Preset lookup & aliases
-    check(findPresetIndex("digital_love") == 10, "findPresetIndex('digital_love') == 10");
+    check(findPresetIndex("love_digital") == 10, "findPresetIndex('love_digital') == 10");
+    check(findPresetIndex("11: LOVE DIGITAL") == 10, "findPresetIndex('11: LOVE DIGITAL') == 10");
+    check(findPresetIndex("digital_love") == 10, "findPresetIndex('digital_love') == 10 (legacy alias)");
     check(findPresetIndex("11") == 10, "findPresetIndex('11') == 10 (1-based preset 11)");
     check(findPresetIndex("daft_punk") == 10, "findPresetIndex('daft_punk') == 10");
     check(findPresetIndex("discovery") == 10, "findPresetIndex('discovery') == 10");
@@ -874,12 +884,14 @@ void testKorgRydeenFormant() {
 
     // 1. Preset 14 metadata & alias resolution
     check(kNumPresets == 16, "kNumPresets == 16");
-    check(std::string_view(kPresets[13].id) == "rydeen_joa", "kPresets[13].id == 'rydeen_joa'");
-    check(std::string_view(kPresets[13].name) == "14: RYDEEN JOA", "kPresets[13].name == '14: RYDEEN JOA'");
-    check(std::string_view(kPresets[13].shortName) == "RYDEEN JOA", "kPresets[13].shortName == 'RYDEEN JOA'");
+    check(std::string_view(kPresets[13].id) == "thunder_cry", "kPresets[13].id == 'thunder_cry'");
+    check(std::string_view(kPresets[13].name) == "14: THUNDER GOD CRY", "kPresets[13].name == '14: THUNDER GOD CRY'");
+    check(std::string_view(kPresets[13].shortName) == "THUNDER CRY", "kPresets[13].shortName == 'THUNDER CRY'");
     check(kPresets[13].params.carrier == CarrierModel::KorgFormant,
           "kPresets[13].params.carrier == CarrierModel::KorgFormant");
     check(findPresetIndex("14") == 13, "findPresetIndex('14') == 13");
+    check(findPresetIndex("thunder_cry") == 13, "findPresetIndex('thunder_cry') == 13");
+    check(findPresetIndex("14: THUNDER GOD CRY") == 13, "findPresetIndex('14: THUNDER GOD CRY') == 13");
     check(findPresetIndex("rydeen_joa") == 13, "findPresetIndex('rydeen_joa') == 13");
     check(findPresetIndex("rydeen") == 13, "findPresetIndex('rydeen') == 13");
     check(findPresetIndex("ymo") == 13, "findPresetIndex('ymo') == 13");
@@ -1140,13 +1152,13 @@ void testLpcVocalTractAndReferenceTwins() {
 void testHardwareCircuitQuasiPhysical() {
     constexpr float fs = 48000.0f;
 
-    // 1. Preset 15 (HARDER BETTER TALKER) metadata, aliases, and orthogonal talker target isolation
-    check(std::string_view(kPresets[14].id) == "harder_better", "kPresets[14].id == 'harder_better'");
-    check(std::string_view(kPresets[14].name) == "15: HARDER BETTER TALKER", "kPresets[14].name == '15: HARDER BETTER TALKER'");
-    check(std::string_view(kPresets[14].shortName) == "HBFS TALKER", "kPresets[14].shortName == 'HBFS TALKER'");
+    // 1. Preset 15 (FASTER STRONGER LPC) metadata, aliases, and orthogonal talker target isolation
+    check(std::string_view(kPresets[14].id) == "faster_stronger", "kPresets[14].id == 'faster_stronger'");
+    check(std::string_view(kPresets[14].name) == "15: FASTER STRONGER LPC", "kPresets[14].name == '15: FASTER STRONGER LPC'");
+    check(std::string_view(kPresets[14].shortName) == "FAST LPC", "kPresets[14].shortName == 'FAST LPC'");
     check(kPresets[14].params.carrier == CarrierModel::DigitechTalker,
           "kPresets[14].params.carrier == CarrierModel::DigitechTalker");
-    for (const char* alias : {"15", "harder_better", "hbfs", "talker", "digitech", "nuvo", "lpc24", "15: HARDER BETTER TALKER"}) {
+    for (const char* alias : {"15", "faster_stronger", "15: FASTER STRONGER LPC", "harder_better", "hbfs", "talker", "digitech", "nuvo", "lpc24", "15: HARDER BETTER TALKER"}) {
         check(findPresetIndex(alias) == 14, std::string("findPresetIndex('") + alias + "') == 14");
     }
     {
@@ -1465,12 +1477,12 @@ void testEuroVocalist() {
     constexpr float fs = 48000.0f;
 
     // 1. Preset 16 metadata, aliases, and orthogonal targets.vocalist isolation
-    check(std::string_view(kPresets[15].id) == "blue_da_ba_dee", "kPresets[15].id == 'blue_da_ba_dee'");
-    check(std::string_view(kPresets[15].name) == "16: BLUE DA BA DEE", "kPresets[15].name == '16: BLUE DA BA DEE'");
-    check(std::string_view(kPresets[15].shortName) == "BLUE 65", "kPresets[15].shortName == 'BLUE 65'");
+    check(std::string_view(kPresets[15].id) == "euro_blue", "kPresets[15].id == 'euro_blue'");
+    check(std::string_view(kPresets[15].name) == "16: EURO BLUE 98", "kPresets[15].name == '16: EURO BLUE 98'");
+    check(std::string_view(kPresets[15].shortName) == "EURO BLUE", "kPresets[15].shortName == 'EURO BLUE'");
     check(kPresets[15].params.carrier == CarrierModel::EuroVocalist,
           "kPresets[15].params.carrier == CarrierModel::EuroVocalist");
-    for (const char* alias : {"16", "blue_da_ba_dee", "blue", "blue65", "im_blue", "eiffel", "eiffel65", "vocalist"}) {
+    for (const char* alias : {"16", "euro_blue", "16: EURO BLUE 98", "blue_da_ba_dee", "blue", "blue65", "im_blue", "eiffel", "eiffel65", "vocalist"}) {
         check(findPresetIndex(alias) == 15, std::string("findPresetIndex('") + alias + "') == 15");
     }
     {

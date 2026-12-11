@@ -7,7 +7,7 @@
 **Vintage-to-Modern Robot Voice Synthesizer, Multi-Engine Effector & Any-Song Robot Voice Forge**  
 **VST3 · AU · Standalone App · Pure C++20 CLI**
 
-**English** | [日本語 (README.ja.md)](./README.ja.md) | [Preset Sound Catalog](./CATALOG.md) | [Technical Specification](./SPECIFICATION.md) | [Docs Hub](./docs/README.md)
+**English** | [日本語 (README.ja.md)](./README.ja.md) | [Changelog](./CHANGELOG.md) | [Preset Sound Catalog](./CATALOG.md) | [Technical Specification](./SPECIFICATION.md) | [Docs Hub](./docs/README.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![C++20 Zero-Alloc DSP](https://img.shields.io/badge/DSP-Pure%20C%2B%2B20%20Zero--Alloc-00b894.svg)](#architecture-offline-intelligence--zero-allocation-real-time-dsp)
@@ -34,7 +34,7 @@
 **ROBOVOX-64** turns that obsession into two instant workflows on a single vocal track:
 
 1. **Extract & Forge from Any Song (`[SONG LEARN]`)** — Drop in a track (or capture 10 seconds from your DAW), highlight the exact robot phrase you love, and let the 6-stage acoustic profiler forge playable variants (`CLOSEST` / `BALANCED` / `HARDWARE` / `CREATIVE`) plus a 16-band residual EQ match.
-2. **Call Up Iconic Era Voices in One Click (`[BROWSE]`)** — Audition 16 hardware-modeled factory presets (from YMO's KORG PS-3100 and Kraftwerk's Votrax/Robovox to Zapp's Minimoog Talkbox, Daft Punk's DigiTech Talker, and Eiffel 65's Euro Vocalist) — even without plugging in a mic or MIDI keyboard.
+2. **Call Up Iconic Era Voices in One Click (`[BROWSE]`)** — Audition 16 hardware-modeled factory presets (from 1979 3-band vactrol resonators and 80s Dusseldorf speech chips to analog tube talkboxes, 24-order wideband talkers, and 90s Euro-cyber TD-PSOLA) — even without plugging in a mic or MIDI keyboard.
 
 ---
 
@@ -76,23 +76,23 @@
 | # | Preset | Mode | Modeled Hardware / Engine | Sonic Character |
 | :-: | :--- | :---: | :--- | :--- |
 | `01` | `STUDIO DEFAULT` | `AUTO` | PolyBLEP `3xOsc` 16-Band | Clean studio vocoder baseline |
-| `02` | `ELECTRONIC APEMAN` | `AUTO` | `SpeechLsi` (TMS5100 / Votrax) | Classic dry 80s mechanical speech |
-| `03` | `APEMAN OPEN` | `AUTO` | `SpeechLsi` + Wide Formant | Open, articulate retro robot |
-| `04` | `APEMAN TUBE` | `AUTO` | `SpeechLsi` + Tube Saturation | Warm analog-driven speech chip |
-| `05` | `APEMAN GRIT` | `AUTO` | `SpeechLsi` + 12-Bit DAC Crush | Crunchy vintage lo-fi chip grit |
-| `06` | `APEMAN AMBIENT` | `AUTO` | `Osc3x` + BBD Stereo Chorus | Wide, lush 80s stereo shimmer |
-| `07` | `APEMAN VOCODER (MIDI)` | `MANUAL` | `Osc3x` Polyphonic | Playable chord vocoder via MIDI |
-| `08` | `ELECTRIC CAFE 1986` | `AUTO` | `Osc3x` 1986 Studio Matrix | Crisp, glassy Düsseldorf electro |
-| `09` | `VOTRAX SC-01 RAW` | `AUTO` | `SpeechLsi` Raw Formant Pulse | Nasal, buzzing early speech IC |
-| `10` | `KLING KLANG STRINGS` | `MANUAL` | `Osc3x` (Roland VP-330 style) | Lush choir-string vocoder pad |
-| `11` | `DIGITAL LOVE` | `MANUAL` | `Osc3x` Tenor Harmonies | Warm A-major French-house lead |
-| `12` | `DANCE FLOOR` | `AUTO` | `MoogTalk` (Minimoog + 1.6m Tube) | Syrupy funk talkbox vowel bite |
-| `13` | `COMPUTER LOVE FM` | `MANUAL` | `Dx100Fm` (Yamaha DX100 Alg.2) | Percussive FM electro talkbox |
-| `14` | `RYDEEN JOA` | `AUTO` | `KorgFormant` (KORG PS-3100 KLM-62) | Resonant 70s vactrol synth voice |
-| `15` | `HARDER BETTER TALKER` | `AUTO` | `DigitechTalker` (24-order LPC) | Ultra-intelligible wideband talker |
-| `16` | `BLUE DA BA DEE` | `AUTO` | `EuroVocalist` (4-Voice TD-PSOLA) | Stepped late-90s Euro-cyber vocal |
+| `02` | `CYBER PRIMATE` | `AUTO` | `SpeechLsi` (80s Sub-Chest LPC) | Classic dry 80s mechanical speech |
+| `03` | `PRIMATE OPEN` | `AUTO` | `SpeechLsi` + Wide Formant | Open, articulate retro robot |
+| `04` | `PRIMATE TUBE` | `AUTO` | `SpeechLsi` + Tube Resonance | Warm analog-driven speech chip |
+| `05` | `PRIMATE GRIT` | `AUTO` | `SpeechLsi` + 12-Bit DAC Crush | Crunchy vintage lo-fi chip grit |
+| `06` | `PRIMATE AMBIENT` | `AUTO` | `Osc3x` + BBD Stereo Chorus | Wide, lush 80s stereo shimmer |
+| `07` | `PRIMATE VOCODER (MIDI)` | `MANUAL` | `Osc3x` Polyphonic | Playable chord vocoder via MIDI |
+| `08` | `TECHNO BISTRO 86` | `AUTO` | `Osc3x` 1986 Studio Matrix | Crisp, glassy Dusseldorf electro |
+| `09` | `PHONEME IC-01 RAW` | `AUTO` | `SpeechLsi` Raw Formant Pulse | Nasal, buzzing early speech IC |
+| `10` | `DUSSELDORF STRINGS` | `MANUAL` | `Osc3x` (1979 Divide-Down Choir) | Lush choir-string vocoder pad |
+| `11` | `LOVE DIGITAL` | `MANUAL` | `Osc3x` Tenor Harmonies | Warm A-major French-house lead |
+| `12` | `FUNK FLOOR TB` | `AUTO` | `ANALOG TB` (3-VCO + 1.6m Tube) | Syrupy funk talkbox vowel bite |
+| `13` | `MAINFRAME LOVE FM` | `MANUAL` | `4-OP FM` (Glassy 4-Op Tube) | Percussive FM electro talkbox |
+| `14` | `THUNDER GOD CRY` | `AUTO` | `3-BAND RES` (1979 3-Band Vactrol) | Resonant 70s vactrol synth voice |
+| `15` | `FASTER STRONGER LPC` | `AUTO` | `LPC-24 TALK` (24-Order LPC) | Ultra-intelligible wideband talker |
+| `16` | `EURO BLUE 98` | `AUTO` | `EURO VOCALIST` (4-Voice TD-PSOLA) | Stepped late-90s Euro-cyber vocal |
 
-> Plus **4 Carrier-Optional Direct Engines** selectable live in the `CARRIER` menu, CLI (`--engine`), or `[SONG LEARN]`: `EuroVocalist` (TD-PSOLA), `SamplingGlitch` (granular/stutter micro-loop), `MetallicDroid` (comb resonator + ring modulator), and **`KeroTune97`** (1997 early Antares Auto-Tune raw autocorrelation, zero-hysteresis 0ms staircase snap & `ratio^1.0` formant flip, with 3 `.rvxprofile.json` showcases: `19_kero_tune_1997_cher`, `20_kero_pop_2000_snap`, `21_kero_glitch_flip_max`).
+> Plus **4 Carrier-Optional Direct Engines** selectable live in the `CARRIER` menu, CLI (`--engine`), or `[SONG LEARN]`: `EuroVocalist` (TD-PSOLA), `SamplingGlitch` (granular/stutter micro-loop), `MetallicDroid` (comb resonator + ring modulator), and **`KeroTune97`** (1997-style raw autocorrelation, zero-hysteresis 0ms staircase snap & `ratio^1.0` formant flip, with 3 `.rvxprofile.json` showcases: `19_kero_tune_1997_hard`, `20_kero_pop_2000_snap`, `21_kero_glitch_flip_max`).
 
 ---
 
@@ -170,9 +170,9 @@ auval -v aumf Rv64 Jrvs
 build/robovox_cli --presets
 
 # Apply iconic era presets
-build/robovox_cli --in voice.wav --out rydeen.wav --preset rydeen_joa --normalize-input -12
-build/robovox_cli --in voice.wav --out harder_better.wav --preset harder_better --normalize-input -12
-build/robovox_cli --in voice.wav --out blue65.wav --preset blue_da_ba_dee --normalize-input -12
+build/robovox_cli --in voice.wav --out thunder.wav --preset thunder_cry --normalize-input -12
+build/robovox_cli --in voice.wav --out faster.wav --preset faster_stronger --normalize-input -12
+build/robovox_cli --in voice.wav --out euro_blue.wav --preset euro_blue --normalize-input -12
 
 # Carrier-Optional direct engines (auto | euro_direct | glitch | droid)
 build/robovox_cli --in voice.wav --out glitch.wav --engine glitch --datarate 18 --robot 1.0

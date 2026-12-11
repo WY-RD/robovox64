@@ -95,7 +95,7 @@ bool renderAudition(const juce::AudioBuffer<float>& voice, const juce::File& out
         ok = report(writePng(*editor, file), file) && ok;
     };
 
-    // 01: Skin 0, Preset 11 DIGITAL LOVE tweaked (VOICE SIZE +2.8 st, CHORUS 68%), voice active.
+    // 01: Skin 0, Preset 11 LOVE DIGITAL tweaked (VOICE SIZE +2.8 st, CHORUS 68%), voice active.
     editor->setSkin(0);
     proc.setCurrentProgram(10);
     setPlain(proc, robovox::param::kFormant, 2.8f);
@@ -124,7 +124,7 @@ bool renderAudition(const juce::AudioBuffer<float>& voice, const juce::File& out
     shoot("03_touch_to_explain_voice_size.png");
     editor->setTouchExplainPreview(-1);
 
-    // 04: Skin 1, Preset 07 APEMAN VOCODER (MIDI) fed the voice with NO MIDI notes -> MIDI WAIT rescue guide.
+    // 04: Skin 1, Preset 07 PRIMATE VOCODER (MIDI) fed the voice with NO MIDI notes -> MIDI WAIT rescue guide.
     proc.setCurrentProgram(6);
     run(proc, *editor, voice, readPos, 0.9, {});
     ok = editor->isMidiWaitActive() && ok;
@@ -154,12 +154,12 @@ bool renderAudition(const juce::AudioBuffer<float>& voice, const juce::File& out
         {
           "label": "HARDWARE-PURE", "engine_id": "SpeechLsi", "scale_id": "FixedMonotone", "root_pc": 0, "loudness_trim_db": 0.5,
           "params": { "mode": 0, "character": 1, "carrier": 2, "robot": 0.96, "resonance": 13.0, "datarate": 28.0, "formant": 0.7, "consonant": 0.38, "crush": 0.55, "chorus": 0.0, "mix": 1.0, "output": 0.0 },
-          "rationale": { "summary": "Dry vintage TMS/SC-01 chip", "gap_flags": [] }
+          "rationale": { "summary": "Dry vintage speech LSI chip", "gap_flags": [] }
         },
         {
           "label": "CREATIVE", "engine_id": "DigitechTalker", "scale_id": "NaturalMinor", "root_pc": 6, "loudness_trim_db": 0.8,
           "params": { "mode": 0, "character": 0, "carrier": 6, "robot": 0.88, "resonance": 10.5, "datarate": 170.0, "formant": 1.2, "consonant": 0.36, "crush": 0.18, "chorus": 0.2, "mix": 1.0, "output": 0.0 },
-          "rationale": { "summary": "Wideband LPC-24 NuVo clarity", "gap_flags": [] }
+          "rationale": { "summary": "Wideband LPC-24 talker clarity", "gap_flags": [] }
         }
       ]
     })JSON";
@@ -238,9 +238,9 @@ bool renderAudition(const juce::AudioBuffer<float>& voice, const juce::File& out
     editor->setProfilerDrawerOpen(false);
 
     // 10: Skin 3 (Forged Carbon Cyber), Preset Browser Drawer + Live Audition active.
-    proc.setCurrentProgram(10);  // 11: DIGITAL LOVE
-    editor->toggleFavoritePreset("digital_love");
-    editor->toggleFavoritePreset("apeman");
+    proc.setCurrentProgram(10);  // 11: LOVE DIGITAL
+    editor->toggleFavoritePreset("love_digital");
+    editor->toggleFavoritePreset("cyber_primate");
     editor->setPresetBrowserOpen(true);
     proc.setAuditioningPreset(true, false);
     run(proc, *editor, voice, readPos, 0.3, {});
@@ -343,24 +343,24 @@ int main(int argc, char* argv[]) {
     juce::File manualPng;
     const bool manualOk = saveToDirs(*editor, "ui_snapshot_manual.png", manualPng);
 
-    proc.setCurrentProgram(1);  // 02: ELECTRONIC APEMAN
+    proc.setCurrentProgram(1);  // 02: CYBER PRIMATE
     run(proc, *editor, voice, readPos, 0.9, {});
     juce::File retroPng;
     const bool retroOk = saveToDirs(*editor, "ui_snapshot_retro.png", retroPng);
 
-    proc.setCurrentProgram(10);  // 11: DIGITAL LOVE
+    proc.setCurrentProgram(10);  // 11: LOVE DIGITAL
     run(proc, *editor, voice, readPos, 0.9, {});
     juce::File dlPng;
     const bool dlOk = saveToDirs(*editor, "ui_snapshot_digital_love.png", dlPng);
 
-    proc.setCurrentProgram(11);  // 12: DANCE FLOOR
+    proc.setCurrentProgram(11);  // 12: FUNK FLOOR TB
     juce::MidiBuffer pbMidi;
     pbMidi.addEvent(juce::MidiMessage::pitchWheel(1, 8192 + 4096), 0);  // PitchBend +1.0 st
     run(proc, *editor, voice, readPos, 0.9, pbMidi);
     juce::File dfPng;
     const bool dfOk = saveToDirs(*editor, "ui_snapshot_dance_floor.png", dfPng);
 
-    proc.setCurrentProgram(12);  // 13: COMPUTER LOVE FM
+    proc.setCurrentProgram(12);  // 13: MAINFRAME LOVE FM
     juce::MidiBuffer fmMidi;
     fmMidi.addEvent(juce::MidiMessage::controllerEvent(1, 1, 64), 0);    // ModWheel 50%
     fmMidi.addEvent(juce::MidiMessage::controllerEvent(1, 64, 127), 0);  // Sustain / Freeze
@@ -368,7 +368,7 @@ int main(int argc, char* argv[]) {
     juce::File clPng;
     const bool clOk = saveToDirs(*editor, "ui_snapshot_computer_love.png", clPng);
 
-    proc.setCurrentProgram(13);  // 14: RYDEEN JOA (KORG PS-3100 KLM-62)
+    proc.setCurrentProgram(13);  // 14: THUNDER GOD CRY (3-Band Resonator)
     juce::MidiBuffer rydMidi;
     rydMidi.addEvent(juce::MidiMessage::pitchWheel(1, 8192), 0);         // Reset PitchBend 0 st
     rydMidi.addEvent(juce::MidiMessage::controllerEvent(1, 1, 0), 0);    // Reset ModWheel 0%
@@ -377,12 +377,12 @@ int main(int argc, char* argv[]) {
     juce::File rydPng;
     const bool rydOk = saveToDirs(*editor, "ui_snapshot_rydeen_joa.png", rydPng);
 
-    proc.setCurrentProgram(14);  // 15: HARDER BETTER TALKER (DigiTech Talker LPC-24 NuVo)
+    proc.setCurrentProgram(14);  // 15: FASTER STRONGER LPC (24-Order LPC)
     run(proc, *editor, voice, readPos, 0.9, {});
     juce::File hbPng;
     const bool hbOk = saveToDirs(*editor, "ui_snapshot_harder_better.png", hbPng);
 
-    proc.setCurrentProgram(15);  // 16: BLUE DA BA DEE (Eiffel 65 EuroVocalist TD-PSOLA)
+    proc.setCurrentProgram(15);  // 16: EURO BLUE 98 (EuroVocalist TD-PSOLA)
     run(proc, *editor, voice, readPos, 0.9, {});
     juce::File bluePng;
     const bool blueOk = saveToDirs(*editor, "ui_snapshot_blue_da_ba_dee.png", bluePng);

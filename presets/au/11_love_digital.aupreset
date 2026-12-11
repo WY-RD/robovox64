@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIX4CAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSIxMCIgcHJlc2V0SWQ9ImxvdmVfZGlnaXRhbCIgcHJlc2V0TmFtZT0iMTE6IExPVkUgRElHSVRBTCI+PFBBUkFNIGlkPSJjYXJyaWVyIiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJjaGFyYWN0ZXIiIHZhbHVlPSIwLjAiLz48UEFSQU0gaWQ9ImNob3J1cyIgdmFsdWU9IjAuNTE5OTk5OTgwOTI2NTEzNyIvPjxQQVJBTSBpZD0iY29uc29uYW50IiB2YWx1ZT0iMC4zMDAwMDAwMTE5MjA5MjkiLz48UEFSQU0gaWQ9ImNydXNoIiB2YWx1ZT0iMC4xNDAwMDAwMDA1OTYwNDY0Ii8+PFBBUkFNIGlkPSJkYXRhcmF0ZSIgdmFsdWU9IjE4NS4wMDAwMTUyNTg3ODkxIi8+PFBBUkFNIGlkPSJmb3JtYW50IiB2YWx1ZT0iMS4xMDAwMDAzODE0Njk3MjciLz48UEFSQU0gaWQ9Im1peCIgdmFsdWU9IjEuMCIvPjxQQVJBTSBpZD0ibW9kZSIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0ib3V0cHV0IiB2YWx1ZT0iMC45OTk5OTkwNDYzMjU2ODM2Ii8+PFBBUkFNIGlkPSJyZXNvbmFuY2UiIHZhbHVlPSI3LjQwMDAwMDA5NTM2NzQzMiIvPjxQQVJBTSBpZD0icm9ib3QiIHZhbHVlPSIwLjU1MDAwMDAxMTkyMDkyOSIvPjwvUk9CT1ZPWDY0PgA=</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>11: LOVE DIGITAL</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

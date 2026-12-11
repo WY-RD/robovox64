@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIXwCAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSIxMiIgcHJlc2V0SWQ9Im1haW5mcmFtZV9sb3ZlIiBwcmVzZXROYW1lPSIxMzogTUFJTkZSQU1FIExPVkUgRk0iPjxQQVJBTSBpZD0iY2FycmllciIgdmFsdWU9IjQuMCIvPjxQQVJBTSBpZD0iY2hhcmFjdGVyIiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJjaG9ydXMiIHZhbHVlPSIwLjIwMDAwMDAwMjk4MDIzMjIiLz48UEFSQU0gaWQ9ImNvbnNvbmFudCIgdmFsdWU9IjAuMzc5OTk5OTk1MjMxNjI4NCIvPjxQQVJBTSBpZD0iY3J1c2giIHZhbHVlPSIwLjIwMDAwMDAwMjk4MDIzMjIiLz48UEFSQU0gaWQ9ImRhdGFyYXRlIiB2YWx1ZT0iMTQ4LjAiLz48UEFSQU0gaWQ9ImZvcm1hbnQiIHZhbHVlPSIwLjI5OTk5OTcxMzg5NzcwNTEiLz48UEFSQU0gaWQ9Im1peCIgdmFsdWU9IjEuMCIvPjxQQVJBTSBpZD0ibW9kZSIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0ib3V0cHV0IiB2YWx1ZT0iMC42MDAwMDAxNDMwNTExNDc1Ii8+PFBBUkFNIGlkPSJyZXNvbmFuY2UiIHZhbHVlPSIxMy4zOTk5OTk2MTg1MzAyNyIvPjxQQVJBTSBpZD0icm9ib3QiIHZhbHVlPSIwLjg3OTk5OTk5NTIzMTYyODQiLz48L1JPQk9WT1g2ND4A</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>13: MAINFRAME LOVE FM</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIYUCAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSI3IiBwcmVzZXRJZD0idGVjaG5vX2Jpc3RybyIgcHJlc2V0TmFtZT0iMDg6IFRFQ0hOTyBCSVNUUk8gODYiPjxQQVJBTSBpZD0iY2FycmllciIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0iY2hhcmFjdGVyIiB2YWx1ZT0iMS4wIi8+PFBBUkFNIGlkPSJjaG9ydXMiIHZhbHVlPSIwLjM0MDAwMDAwMzU3NjI3ODciLz48UEFSQU0gaWQ9ImNvbnNvbmFudCIgdmFsdWU9IjAuNDM5OTk5OTk3NjE1ODE0MiIvPjxQQVJBTSBpZD0iY3J1c2giIHZhbHVlPSIwLjM2MDAwMDAxNDMwNTExNDciLz48UEFSQU0gaWQ9ImRhdGFyYXRlIiB2YWx1ZT0iNDcuOTk5OTk2MTg1MzAyNzMiLz48UEFSQU0gaWQ9ImZvcm1hbnQiIHZhbHVlPSItMC4zOTk5OTk2MTg1MzAyNzM0Ii8+PFBBUkFNIGlkPSJtaXgiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9Im1vZGUiIHZhbHVlPSIwLjAiLz48UEFSQU0gaWQ9Im91dHB1dCIgdmFsdWU9IjEuNDAwMDAwMDk1MzY3NDMyIi8+PFBBUkFNIGlkPSJyZXNvbmFuY2UiIHZhbHVlPSIxMC42MDAwMDAzODE0Njk3MyIvPjxQQVJBTSBpZD0icm9ib3QiIHZhbHVlPSIwLjg2MDAwMDAxNDMwNTExNDciLz48L1JPQk9WT1g2ND4A</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>08: TECHNO BISTRO 86</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

@@ -7,7 +7,7 @@
 **往年の名曲から現代的サイバーボイスまで呼び出し、任意の楽曲からも自動再現する**  
 **ロボットボイス特化型エフェクター / Any-Song Robot Voice Forge（VST3 · AU · Standalone · Pure C++20 CLI）**
 
-[English (README.md)](./README.md) | **日本語** | [プリセット音響カタログ](./CATALOG.md) | [技術仕様書](./SPECIFICATION.md) | [ドキュメント索引](./docs/README.md)
+[English (README.md)](./README.md) | **日本語** | [変更履歴 (CHANGELOG.md)](./CHANGELOG.md) | [プリセット音響カタログ](./CATALOG.md) | [技術仕様書](./SPECIFICATION.md) | [ドキュメント索引](./docs/README.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![C++20 Zero-Alloc DSP](https://img.shields.io/badge/DSP-Pure%20C%2B%2B20%20Zero--Alloc-00b894.svg)](#アーキテクチャmode-1-解析知能--mode-2-ゼロアロケーション-c20-dsp)
@@ -33,7 +33,7 @@
 **ROBOVOX-64** は、その想いをそのままボーカルトラック 1 本で叶えるために設計した **2つの最短ルート** を備えています。
 
 1. **好きな曲の“あの部分”から音を抽出して作る（`[SONG LEARN]`）** — 楽曲ファイルをドロップ（または DAW 入力を 10 秒録音）し、欲しいロボボイス箇所を波形ズームで指定するだけで、音響プロファイラが 4 つの再現候補（`CLOSEST` / `BALANCED` / `HARDWARE` / `CREATIVE`）と 16 バンド精密補正を自動生成します。
-2. **往年の名機・名曲ボイスをワンクリックで呼び出す（`[BROWSE]`）** — YMO の KORG PS-3100、クラフトワークの Votrax / Robovox、ザップの Minimoog Talkbox、ダフト・パンクの DigiTech Talker、Eiffel 65 の Euro Vocalist まで、全 16 種のハードウェア準拠プリセットをマイクなし・MIDI 鍵盤なしでも即試聴できます。
+2. **往年の名機・名曲スタイルボイスをワンクリックで呼び出す（`[BROWSE]`）** — 79 年式の 3 バンド・バクトロール共鳴や 80 年代のデュッセルドルフ系スピーチチップから、アナログ・チューブ・トークボックス、24 次広帯域トーカー、90 年代後半のユーロ・サイバー補正まで、全 16 種のハードウェア準拠プリセットをマイクなし・MIDI 鍵盤なしでも即試聴できます。
 
 ---
 
@@ -72,26 +72,26 @@
 
 #### 16 ファクトリープリセット（SHA256 Bit-Exact 保証）
 
-| # | プリセット名 | 入力モード | 再現対象・内部エンジン | キャラクター |
+| # | プリセット名 | 入力モード | 再現スタイル・内部エンジン | キャラクター |
 | :-: | :--- | :---: | :--- | :--- |
 | `01` | `STUDIO DEFAULT` | `AUTO` | PolyBLEP `3xOsc` 16バンド | クリーンで扱いやすい標準ボコーダー |
-| `02` | `ELECTRONIC APEMAN` | `AUTO` | `SpeechLsi` (TMS5100 / Votrax) | 80s 初期のドライで無機質な機械音声 |
-| `03` | `APEMAN OPEN` | `AUTO` | `SpeechLsi` + 広帯域フォルマント | 明瞭で抜けの良いレトロ・ロボボイス |
-| `04` | `APEMAN TUBE` | `AUTO` | `SpeechLsi` + 真空管サチュレーション | 温かいアナログドライブ感のあるスピーチチップ |
-| `05` | `APEMAN GRIT` | `AUTO` | `SpeechLsi` + 12-bit DAC クラッシュ | 粗削りなビンテージ Lo-Fi デジタル質感 |
-| `06` | `APEMAN AMBIENT` | `AUTO` | `Osc3x` + BBD ステレオコーラス | 広がりのある 80s ステレオ・アンビエント |
-| `07` | `APEMAN VOCODER (MIDI)` | `MANUAL` | `Osc3x` ポリフォニック | MIDI 和音で歌わせるクラシック・ボコーダー |
-| `08` | `ELECTRIC CAFE 1986` | `AUTO` | `Osc3x` 1986 スタジオ・マトリクス | 艶やかで硬質なデュッセルドルフ・エレクトロ |
-| `09` | `VOTRAX SC-01 RAW` | `AUTO` | `SpeechLsi` 生パルス共振 | 初期音声合成 IC 特有の鼻にかかった電子音 |
-| `10` | `KLING KLANG STRINGS` | `MANUAL` | `Osc3x` (Roland VP-330 系) | 荘厳なボコーダー・ストリングス合唱 |
-| `11` | `DIGITAL LOVE` | `MANUAL` | `Osc3x` テナー歌唱モデル | 温かみのあるフレンチ・ハウス風和音ボイス |
-| `12` | `DANCE FLOOR` | `AUTO` | `MoogTalk` (Minimoog + 1.6m チューブ) | 艶と粘りのあるファンク・トークボックス |
-| `13` | `COMPUTER LOVE FM` | `MANUAL` | `Dx100Fm` (Yamaha DX100 Alg.2) | 金属的でパーカッシブな FM トークボックス |
-| `14` | `RYDEEN JOA` | `AUTO` | `KorgFormant` (KORG PS-3100 KLM-62) | 70s バクトロール共振の象徴的フォルマント声 |
-| `15` | `HARDER BETTER TALKER` | `AUTO` | `DigitechTalker` (24次 LPC NuVo) | 極めて明瞭な 2000s 広帯域トーカー |
-| `16` | `BLUE DA BA DEE` | `AUTO` | `EuroVocalist` (4ボイス TD-PSOLA) | 90s 後半ユーロダンス系・階段ピッチロボ声 |
+| `02` | `CYBER PRIMATE` | `AUTO` | `SpeechLsi` (80s Sub-Chest LPC) | 80s 初期のドライで無機質な機械音声 |
+| `03` | `PRIMATE OPEN` | `AUTO` | `SpeechLsi` + 広帯域フォルマント | 明瞭で抜けの良いレトロ・ロボボイス |
+| `04` | `PRIMATE TUBE` | `AUTO` | `SpeechLsi` + 真空管風共鳴 | 温かいアナログドライブ感のあるスピーチチップ |
+| `05` | `PRIMATE GRIT` | `AUTO` | `SpeechLsi` + 12-bit DAC クラッシュ | 粗削りなビンテージ Lo-Fi デジタル質感 |
+| `06` | `PRIMATE AMBIENT` | `AUTO` | `Osc3x` + BBD ステレオコーラス | 広がりのある 80s ステレオ・アンビエント |
+| `07` | `PRIMATE VOCODER (MIDI)` | `MANUAL` | `Osc3x` ポリフォニック | MIDI 和音で歌わせるクラシック・ボコーダー |
+| `08` | `TECHNO BISTRO 86` | `AUTO` | `Osc3x` 1986 スタジオ・マトリクス | 艶やかで硬質なデュッセルドルフ・エレクトロ |
+| `09` | `PHONEME IC-01 RAW` | `AUTO` | `SpeechLsi` 生パルス共振 | 初期音声合成 IC 特有の鼻にかかった電子音 |
+| `10` | `DUSSELDORF STRINGS` | `MANUAL` | `Osc3x` (1979 分周ストリングス系) | 荘厳なボコーダー・ストリングス合唱 |
+| `11` | `LOVE DIGITAL` | `MANUAL` | `Osc3x` テナー歌唱モデル | 温かみのあるフレンチ・ハウス風和音ボイス |
+| `12` | `FUNK FLOOR TB` | `AUTO` | `ANALOG TB` (3-VCO + 1.6m チューブ) | 艶と粘りのあるファンク・トークボックス |
+| `13` | `MAINFRAME LOVE FM` | `MANUAL` | `4-OP FM` (金属的 4-Op チューブ) | 金属的でパーカッシブな FM トークボックス |
+| `14` | `THUNDER GOD CRY` | `AUTO` | `3-BAND RES` (1979 3バンド共鳴) | 70s バクトロール共振の象徴的フォルマント声 |
+| `15` | `FASTER STRONGER LPC` | `AUTO` | `LPC-24 TALK` (24次広帯域 LPC) | 極めて明瞭な 2000s 広帯域トーカー |
+| `16` | `EURO BLUE 98` | `AUTO` | `EURO VOCALIST` (4ボイス TD-PSOLA) | 90s 後半ユーロダンス系・階段ピッチロボ声 |
 
-> さらに `CARRIER` メニュー・CLI（`--engine`）・`[SONG LEARN]` からは **Carrier-Optional 直結エンジン 4 種**（`EuroVocalist` / `SamplingGlitch` / `MetallicDroid` / **`KeroTune97`（1997年式・初期オートチューン風ケロボイス）**）を選択でき、`USER TWIN` / `TUNE & FX` カテゴリには 3 種のショーケース（`19_kero_tune_1997_cher` / `20_kero_pop_2000_snap` / `21_kero_glitch_flip_max`）が同梱されています。
+> さらに `CARRIER` メニュー・CLI（`--engine`）・`[SONG LEARN]` からは **Carrier-Optional 直結エンジン 4 種**（`EuroVocalist` / `SamplingGlitch` / `MetallicDroid` / **`KeroTune97`（1997年式・初期ハードピッチ補正風ケロボイス）**）を選択でき、`USER TWIN` / `TUNE & FX` カテゴリには 3 種のショーケース（`19_kero_tune_1997_hard` / `20_kero_pop_2000_snap` / `21_kero_glitch_flip_max`）が同梱されています。
 
 ---
 
@@ -168,10 +168,10 @@ auval -v aumf Rv64 Jrvs
 # 全16ファクトリープリセット一覧
 build/robovox_cli --presets
 
-# 名曲オマージュ・プリセットの適用
-build/robovox_cli --in voice.wav --out rydeen.wav --preset rydeen_joa --normalize-input -12
-build/robovox_cli --in voice.wav --out harder_better.wav --preset harder_better --normalize-input -12
-build/robovox_cli --in voice.wav --out blue65.wav --preset blue_da_ba_dee --normalize-input -12
+# 名曲スタイル・プリセットの適用
+build/robovox_cli --in voice.wav --out thunder.wav --preset thunder_cry --normalize-input -12
+build/robovox_cli --in voice.wav --out faster.wav --preset faster_stronger --normalize-input -12
+build/robovox_cli --in voice.wav --out euro_blue.wav --preset euro_blue --normalize-input -12
 
 # Carrier-Optional 直結エンジン指定（auto | euro_direct | glitch | droid）
 build/robovox_cli --in voice.wav --out glitch.wav --engine glitch --datarate 18 --robot 1.0

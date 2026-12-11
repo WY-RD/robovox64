@@ -20,6 +20,26 @@ PRESETS_HEADER = PROJECT_ROOT / "src" / "dsp" / "RobovoxPresets.h"
 
 PRESET_SLUGS = [
     "01_studio_default",
+    "02_cyber_primate",
+    "03_primate_open",
+    "04_primate_tube",
+    "05_primate_grit",
+    "06_primate_ambient",
+    "07_primate_midi",
+    "08_techno_bistro",
+    "09_phoneme_raw",
+    "10_dusseldorf_strings",
+    "11_love_digital",
+    "12_funk_floor",
+    "13_mainframe_love",
+    "14_thunder_cry",
+    "15_faster_stronger",
+    "16_euro_blue",
+]
+
+# Keep historical golden WAV filenames unchanged for strict Bit-Exact SHA256 verification.
+DEMO_WAV_SLUGS = [
+    "01_studio_default",
     "02_electronic_apeman",
     "03_apeman_open",
     "04_apeman_tube",
@@ -41,10 +61,10 @@ CARRIER_MODEL_TO_CHOICE = {
     "Auto": "AUTO",
     "Osc3x": "3xOSC",
     "SpeechLsi": "CHIP LSI",
-    "MoogTalk": "MOOG TB",
-    "Dx100Fm": "DX100 FM",
-    "KorgFormant": "KORG RES",
-    "DigitechTalker": "DIGITECH TALKER",
+    "MoogTalk": "ANALOG TB",
+    "Dx100Fm": "4-OP FM",
+    "KorgFormant": "3-BAND RES",
+    "DigitechTalker": "LPC-24 TALK",
     "EuroVocalist": "EURO VOCALIST",
 }
 
@@ -166,13 +186,14 @@ def main() -> int:
 
     factory_presets = load_presets_from_cli()
     manifest_entries = []
-    for entry in factory_presets:
+    for idx, entry in enumerate(factory_presets):
         slug = entry["slug"]
+        wav_slug = DEMO_WAV_SLUGS[idx]
         au_file = AU_DIR / f"{slug}.aupreset"
         vst3_file = VST3_DIR / f"{slug}.vstpreset"
-        wav_file = DEMO_PRESETS_DIR / f"{slug}.wav"
+        wav_file = DEMO_PRESETS_DIR / f"{wav_slug}.wav"
         if not au_file.is_file() or not vst3_file.is_file() or not wav_file.is_file():
-            raise RuntimeError(f"Missing preset artifact for {slug}")
+            raise RuntimeError(f"Missing preset artifact for {slug} (wav={wav_slug})")
         manifest_entries.append(
             {
                 **entry,
@@ -180,7 +201,7 @@ def main() -> int:
                 "auPresetSha256": sha256_file(au_file),
                 "vstPreset": f"presets/vst3/{slug}.vstpreset",
                 "vstPresetSha256": sha256_file(vst3_file),
-                "demoWav": f"demo_audio/presets/{slug}.wav",
+                "demoWav": f"demo_audio/presets/{wav_slug}.wav",
                 "demoWavSha256": sha256_file(wav_file),
             }
         )

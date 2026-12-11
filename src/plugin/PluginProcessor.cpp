@@ -63,7 +63,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout RobovoxAudioProcessor::creat
                                                             juce::StringArray{"MODERN", "RETRO"}, 0));
     layout.add(std::make_unique<juce::AudioParameterChoice>(
         juce::ParameterID{p::kCarrier, 1}, "Carrier",
-        juce::StringArray{"AUTO", "3xOSC", "CHIP LSI", "MOOG TB", "DX100 FM", "KORG RES", "DIGITECH TALKER", "EURO VOCALIST"}, 0));
+        juce::StringArray{"AUTO", "3xOSC", "CHIP LSI", "ANALOG TB", "4-OP FM", "3-BAND RES", "LPC-24 TALK", "EURO VOCALIST"}, 0));
     layout.add(makeFloat(p::kRobot, "Robot", {0.0f, 1.0f}, 0.8f, percent));
     layout.add(makeFloat(p::kResonance, "Resonance", {3.0f, 18.0f}, 10.0f,
                          [](float v, int) { return "Q " + juce::String(v, 1); }));

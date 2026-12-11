@@ -86,7 +86,7 @@ void printPresets() {
                     p.name);
     }
     std::puts("-----------------------------------------------------------------------------------------");
-    std::puts("Tip: Use '--preset <id|#>' (e.g. '--preset digital_love' or '--preset 11') to apply.");
+    std::puts("Tip: Use '--preset <id|#>' (e.g. '--preset love_digital' or '--preset 11') to apply.");
 }
 
 const char* carrierModelName(robovox::CarrierModel m) {
@@ -141,10 +141,10 @@ void printUsage() {
     std::puts("  --presets, --list-presets  List all 16 factory presets with parameter summaries");
     std::puts("  --presets-json             Output all 16 factory presets as machine-readable JSON");
     std::puts("\nCore Processing Options:");
-    std::puts("  --preset <id|#>            Apply factory preset (default, apeman, dance_floor, rydeen_joa, blue_da_ba_dee...)");
+    std::puts("  --preset <id|#>            Apply factory preset (default, cyber_primate, funk_floor, thunder_cry, euro_blue...)");
     std::puts("  --mode <auto|manual>       Pitch tracking mode (default: auto)");
     std::puts("  --character <modern|retro> Modern clean vs 1980s vintage lo-fi character");
-    std::puts("  --carrier <auto|3xosc|lsi|moog|fm|korg|talker|vocalist> Force carrier engine (default: auto)");
+    std::puts("  --carrier <auto|3xosc|lsi|talkbox|fm|res3|talker|vocalist> Force carrier engine (default: auto)");
     std::puts("  --engine <legacy|euro_direct|glitch|droid|kerotune97> Select Carrier-Optional engine");
     std::puts("  --retro                    Shortcut for '--character retro'");
     std::puts("\nManual / Pitch Control Options:");
@@ -166,8 +166,8 @@ void printUsage() {
     std::puts("  --random-blocks [seed]     Stress test with randomized block sizes (1..1024)");
     std::puts("  --tail <seconds>           Zero-padded release tail duration (default: 0.25)");
     std::puts("\nExamples:");
-    std::puts("  robovox_cli --in voice.wav --out digital_love.wav --preset digital_love");
-    std::puts("  robovox_cli --in voice.wav --out apeman.wav --preset apeman --normalize-input -12");
+    std::puts("  robovox_cli --in voice.wav --out love_digital.wav --preset love_digital");
+    std::puts("  robovox_cli --in voice.wav --out cyber_primate.wav --preset cyber_primate --normalize-input -12");
     std::puts("  robovox_cli --in voice.wav --out robot_c3.wav --mode auto --robot 1.0");
     std::puts("  robovox_cli --in voice.wav --out chord_fm.wav --mode manual --chord Fm");
 }
@@ -268,19 +268,25 @@ ParseResult parseArgs(int argc, char** argv, CliOptions& o) {
             if (m == "auto") p.carrier = robovox::CarrierModel::Auto;
             else if (m == "3xosc" || m == "osc3x" || m == "saw") p.carrier = robovox::CarrierModel::Osc3x;
             else if (m == "lsi" || m == "chip" || m == "speech") p.carrier = robovox::CarrierModel::SpeechLsi;
-            else if (m == "moog" || m == "talkbox" || m == "moog_talk") p.carrier = robovox::CarrierModel::MoogTalk;
-            else if (m == "fm" || m == "dx100" || m == "dx100_fm") p.carrier = robovox::CarrierModel::Dx100Fm;
-            else if (m == "korg" || m == "ps3100" || m == "korg_formant" || m == "korgformant" || m == "rydeen") {
+            else if (m == "moog" || m == "talkbox" || m == "moog_talk" || m == "analog_tb" || m == "vco_tb") {
+                p.carrier = robovox::CarrierModel::MoogTalk;
+            }
+            else if (m == "fm" || m == "dx100" || m == "dx100_fm" || m == "4op" || m == "4op_fm") {
+                p.carrier = robovox::CarrierModel::Dx100Fm;
+            }
+            else if (m == "korg" || m == "ps3100" || m == "korg_formant" || m == "korgformant" || m == "rydeen" ||
+                     m == "res3" || m == "resonator") {
                 p.carrier = robovox::CarrierModel::KorgFormant;
             }
-            else if (m == "talker" || m == "digitech" || m == "digitech_talker" || m == "lpc24" || m == "nuvo" || m == "hbfs") {
+            else if (m == "talker" || m == "digitech" || m == "digitech_talker" || m == "lpc24" || m == "lpc" ||
+                     m == "nuvo" || m == "hbfs") {
                 p.carrier = robovox::CarrierModel::DigitechTalker;
             }
             else if (m == "vocalist" || m == "euro_vocalist" || m == "eurovocalist" || m == "blue" || m == "eiffel" || m == "eiffel65" || m == "psola") {
                 p.carrier = robovox::CarrierModel::EuroVocalist;
             }
             else {
-                std::fprintf(stderr, "error: unknown carrier model '%s' (expected auto|3xosc|lsi|moog|fm|korg|talker|vocalist)\n", m.c_str());
+                std::fprintf(stderr, "error: unknown carrier model '%s' (expected auto|3xosc|lsi|talkbox|fm|res3|talker|vocalist)\n", m.c_str());
                 return ParseResult::Error;
             }
         }
@@ -357,10 +363,10 @@ ParseResult parseArgs(int argc, char** argv, CliOptions& o) {
             o.dualCfg.enabled = (dc != "off" && dc != "none");
             if (dc == "3xosc") o.dualCfg.secondaryCarrier = robovox::CarrierModel::Osc3x;
             else if (dc == "lsi") o.dualCfg.secondaryCarrier = robovox::CarrierModel::SpeechLsi;
-            else if (dc == "moog") o.dualCfg.secondaryCarrier = robovox::CarrierModel::MoogTalk;
-            else if (dc == "fm") o.dualCfg.secondaryCarrier = robovox::CarrierModel::Dx100Fm;
-            else if (dc == "korg") o.dualCfg.secondaryCarrier = robovox::CarrierModel::KorgFormant;
-            else if (dc == "talker") o.dualCfg.secondaryCarrier = robovox::CarrierModel::DigitechTalker;
+            else if (dc == "moog" || dc == "talkbox" || dc == "analog_tb") o.dualCfg.secondaryCarrier = robovox::CarrierModel::MoogTalk;
+            else if (dc == "fm" || dc == "4op") o.dualCfg.secondaryCarrier = robovox::CarrierModel::Dx100Fm;
+            else if (dc == "korg" || dc == "res3" || dc == "resonator") o.dualCfg.secondaryCarrier = robovox::CarrierModel::KorgFormant;
+            else if (dc == "talker" || dc == "lpc" || dc == "lpc24") o.dualCfg.secondaryCarrier = robovox::CarrierModel::DigitechTalker;
             else if (dc == "vocalist") o.dualCfg.secondaryCarrier = robovox::CarrierModel::EuroVocalist;
         }
         else if (a == "--dual-blend") o.dualCfg.blend = std::clamp(num(), 0.0f, 1.0f);

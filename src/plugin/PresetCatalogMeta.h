@@ -81,110 +81,110 @@ inline PresetMeta factoryPresetMeta(int index) {
             m.tip = juce::String::fromUTF8("汎用的な基準サウンド。VOICE SIZE と CHORUS で質感を調整できます。");
             m.keywords = "studio default modern 3xosc auto balanced";
             break;
-        case 1:  // 02: ELECTRONIC APEMAN
+        case 1:  // 02: CYBER PRIMATE
             m.category = SoundCategory::Chip80s;
             m.tagline = "Deep sub-chest cold quartz speech chip";
-            m.lineage = juce::String::fromUTF8("Karl Bartos 1986 \xe2\x80\xa2 Speech LSI");
+            m.lineage = juce::String::fromUTF8("1986 Dusseldorf \xe2\x80\xa2 Speech LSI");
             m.tip = juce::String::fromUTF8("低めの声でハキハキ話すと、冷たいサブチェスト共鳴が際立ちます。");
-            m.keywords = "apeman bartos kraftwerk retro chip sub chest b2 c3";
+            m.keywords = "cyber primate retro chip sub chest b2 c3 80s";
             break;
-        case 2:  // 03: APEMAN OPEN (CLASSIC)
+        case 2:  // 03: PRIMATE OPEN (CLASSIC)
             m.category = SoundCategory::Chip80s;
             m.tagline = "Natural vocal-tract 80s speech synthesizer";
-            m.lineage = juce::String::fromUTF8("Votrax / Classic LPC \xe2\x80\xa2 Open");
+            m.lineage = juce::String::fromUTF8("Classic 80s LPC \xe2\x80\xa2 Open Tract");
             m.tip = juce::String::fromUTF8("クセのない自然な80年代ロボットボイス。ナレーションに最適です。");
-            m.keywords = "apeman open classic lpc speech chip natural";
+            m.keywords = "primate open classic lpc speech chip natural";
             break;
-        case 3:  // 04: APEMAN TUBE (CLEAN CHIP)
+        case 3:  // 04: PRIMATE TUBE (CLEAN CHIP)
             m.category = SoundCategory::Chip80s;
-            m.tagline = "Clean plastic-resonator Speak & Spell tone";
-            m.lineage = juce::String::fromUTF8("Speak & Spell / MacinTalk \xe2\x80\xa2 Clean");
+            m.tagline = "Clean plastic-resonator 80s toy speech tone";
+            m.lineage = juce::String::fromUTF8("80s Toy Chip \xe2\x80\xa2 Clean LPC");
             m.tip = juce::String::fromUTF8("鼻にかかった小型プラスチック筐体風のクリーンなチップサウンドです。");
-            m.keywords = "apeman tube clean chip speak spell macintalk nasal";
+            m.keywords = "primate tube clean chip toy plastic nasal lpc";
             break;
-        case 4:  // 05: APEMAN GRIT (CHIP)
+        case 4:  // 05: PRIMATE GRIT (CHIP)
             m.category = SoundCategory::Chip80s;
             m.tagline = "Driven 10-bit vintage speech LSI crunch";
             m.lineage = juce::String::fromUTF8("Vintage 10-bit DAC \xe2\x80\xa2 Bone-Dry");
             m.tip = juce::String::fromUTF8("CRUSH で10bit DAC特有のザラつきとエッジ感をさらに強められます。");
-            m.keywords = "apeman grit chip 10bit dac vintage dry crush";
+            m.keywords = "primate grit chip 10bit dac vintage dry crush";
             break;
-        case 5:  // 06: APEMAN AMBIENT (3xOSC)
+        case 5:  // 06: PRIMATE AMBIENT (3xOSC)
             m.category = SoundCategory::Chip80s;
-            m.tagline = "Studio U87 sibilance + short stereo BBD";
+            m.tagline = "Crisp studio condenser sibilance + short stereo BBD";
             m.lineage = juce::String::fromUTF8("3xOSC Sub-Saw \xe2\x80\xa2 Short BBD");
             m.tip = juce::String::fromUTF8("ドライなチップ感にスタジオ空気感と短いステレオ広がりを加えます。");
-            m.keywords = "apeman ambient 3xosc bbd stereo u87 sibilance";
+            m.keywords = "primate ambient 3xosc bbd stereo condenser sibilance";
             break;
-        case 6:  // 07: APEMAN VOCODER (MIDI)
+        case 6:  // 07: PRIMATE VOCODER (MIDI)
             m.category = SoundCategory::ChoirAndSyn;
             m.tagline = "Polyphonic MIDI chord vocoder with 3xOSC";
             m.lineage = juce::String::fromUTF8("3xOSC Poly \xe2\x80\xa2 MIDI Keys");
             m.tip = juce::String::fromUTF8("MIDI鍵盤で和音を弾きながら話すと、重厚なボコーダー和音になります。");
-            m.keywords = "apeman vocoder midi polyphonic chord 3xosc manual";
+            m.keywords = "primate vocoder midi polyphonic chord 3xosc manual";
             break;
-        case 7:  // 08: ELECTRIC CAFE 1986
+        case 7:  // 08: TECHNO BISTRO 86
             m.category = SoundCategory::Chip80s;
-            m.tagline = "Crisp 12-bit Fairlight-era electro staccato";
-            m.lineage = juce::String::fromUTF8("Kraftwerk 1986 \xe2\x80\xa2 Dimension-D");
+            m.tagline = "Crisp 12-bit 1986 electro staccato";
+            m.lineage = juce::String::fromUTF8("1986 Dusseldorf \xe2\x80\xa2 Stereo BBD");
             m.tip = juce::String::fromUTF8("T/K/Pなどの破裂音を強調すると86年エレクトロ特有のキレが出ます。");
-            m.keywords = "electric cafe 1986 kraftwerk musique non stop electro 12bit";
+            m.keywords = "techno bistro 1986 dusseldorf electro 12bit staccato";
             break;
-        case 8:  // 09: VOTRAX SC-01 RAW
+        case 8:  // 09: PHONEME IC-01 RAW
             m.category = SoundCategory::Chip80s;
             m.tagline = "100% monotone 70 bps hardware speech IC";
-            m.lineage = juce::String::fromUTF8("Votrax SC-01 \xe2\x80\xa2 Switched-Cap");
+            m.lineage = juce::String::fromUTF8("80s Phoneme IC \xe2\x80\xa2 Switched-Cap");
             m.tip = juce::String::fromUTF8("完全モノトーン発音。抑揚を付けずに平坦に話すとハード実機らしさが出ます。");
-            m.keywords = "votrax sc01 raw monotone hardware speech chip";
+            m.keywords = "phoneme ic01 raw monotone hardware speech chip";
             break;
-        case 9:  // 10: KLING KLANG STRINGS
+        case 9:  // 10: DUSSELDORF STRINGS
             m.category = SoundCategory::ChoirAndSyn;
             m.tagline = "Lush polyphonic singing choir & BBD strings";
-            m.lineage = juce::String::fromUTF8("Roland VP-330 \xe2\x80\xa2 MN3004 Ensemble");
+            m.lineage = juce::String::fromUTF8("1979 Poly Choir \xe2\x80\xa2 BBD Ensemble");
             m.tip = juce::String::fromUTF8("MIDI鍵盤で長い白玉和音を押さえながら歌うと美しいクワイアになります。");
-            m.keywords = "kling klang strings vp330 choir ensemble midi singing";
+            m.keywords = "dusseldorf strings choir ensemble bbd midi singing";
             break;
-        case 10:  // 11: DIGITAL LOVE
+        case 10:  // 11: LOVE DIGITAL
             m.category = SoundCategory::TuneAndFx;
             m.tagline = "Glossy French-Touch diatonic singing vocoder";
-            m.lineage = juce::String::fromUTF8("Daft Punk 2001 \xe2\x80\xa2 A-Major Discovery");
+            m.lineage = juce::String::fromUTF8("2001 French Touch \xe2\x80\xa2 A-Major Synth");
             m.tip = juce::String::fromUTF8("メロディを歌うとAメジャー音階へ滑らかに補正され、煌びやかに響きます。");
-            m.keywords = "digital love daft punk discovery french touch singing major";
+            m.keywords = "love digital french touch synth singing major vocoder";
             break;
-        case 11:  // 12: DANCE FLOOR
+        case 11:  // 12: FUNK FLOOR TB
             m.category = SoundCategory::TalkAndFunk;
-            m.tagline = "Punchy Minimoog + 1.6m vinyl tube talkbox";
-            m.lineage = juce::String::fromUTF8("Zapp & Roger 1982 \xe2\x80\xa2 Minimoog + EV");
+            m.tagline = "Punchy 3-VCO + 1.6m vinyl tube talkbox";
+            m.lineage = juce::String::fromUTF8("1982 Funk Talkbox \xe2\x80\xa2 Analog VCO + Tube");
             m.tip = juce::String::fromUTF8("母音をはっきり発音すると、トークボックス特有の唸るようなリードになります。");
-            m.keywords = "dance floor zapp roger troutman talkbox minimoog funk";
+            m.keywords = "funk floor talkbox analog vco tube 1982 groove";
             break;
-        case 12:  // 13: COMPUTER LOVE FM
+        case 12:  // 13: MAINFRAME LOVE FM
             m.category = SoundCategory::TalkAndFunk;
             m.tagline = "Glassy 4-op FM carrier through talkbox tube";
-            m.lineage = juce::String::fromUTF8("Yamaha DX100 \xe2\x80\xa2 4-Op FM Talkbox");
+            m.lineage = juce::String::fromUTF8("1985 4-Op FM \xe2\x80\xa2 Tube Talkbox");
             m.tip = juce::String::fromUTF8("倍音の鋭いFMキャリアにより、抜けの良いモダン・トークボックスが得られます。");
-            m.keywords = "computer love fm dx100 yamaha talkbox glassy";
+            m.keywords = "mainframe love fm 4op talkbox glassy tube";
             break;
-        case 13:  // 14: RYDEEN JOA
+        case 13:  // 14: THUNDER GOD CRY
             m.category = SoundCategory::ChoirAndSyn;
-            m.tagline = "1979 vactrol formant cry + QS-1 stereo swirl";
-            m.lineage = juce::String::fromUTF8("YMO 1979 \xe2\x80\xa2 KORG PS-3100 KLM-62");
-            m.tip = juce::String::fromUTF8("「ジョア！」のような短い母音変化でKLM-62特有のフォルマントが動きます。");
-            m.keywords = "rydeen joa ymo hosono korg ps3100 klm62 formant";
+            m.tagline = "1979 3-band vactrol formant cry + stereo swirl";
+            m.lineage = juce::String::fromUTF8("1979 Tokyo Synth \xe2\x80\xa2 3-Band Vactrol");
+            m.tip = juce::String::fromUTF8("「ジョア！」のような短い母音変化で3バンド共鳴フィルター特有のフォルマントが動きます。");
+            m.keywords = "thunder god cry 1979 tokyo vactrol formant resonator";
             break;
-        case 14:  // 15: HARDER BETTER TALKER
+        case 14:  // 15: FASTER STRONGER LPC
             m.category = SoundCategory::TalkAndFunk;
-            m.tagline = "24-order LPC NuVo robotic step articulation";
-            m.lineage = juce::String::fromUTF8("DigiTech Talker \xe2\x80\xa2 ADSP-2186 LPC");
+            m.tagline = "24-order wideband LPC robotic step articulation";
+            m.lineage = juce::String::fromUTF8("2001 Wideband \xe2\x80\xa2 24-Order LPC");
             m.tip = juce::String::fromUTF8("リズミカルに言葉を刻むと、F#m音階でキレのあるトーカーボイスになります。");
-            m.keywords = "harder better faster stronger hbfs digitech talker lpc24";
+            m.keywords = "faster stronger wideband lpc24 talker step french";
             break;
-        case 15:  // 16: BLUE DA BA DEE
+        case 15:  // 16: EURO BLUE 98
             m.category = SoundCategory::TuneAndFx;
             m.tagline = "Instant staircase Eurodance hard-tune & nasal lift";
-            m.lineage = juce::String::fromUTF8("Eiffel 65 1998 \xe2\x80\xa2 IVL TD-PSOLA");
+            m.lineage = juce::String::fromUTF8("1998 Eurodance \xe2\x80\xa2 TD-PSOLA");
             m.tip = juce::String::fromUTF8("音程を大きく上下させて歌うと、90sユーロダンスの階段ピッチ補正が掛かります。");
-            m.keywords = "blue da ba dee eiffel 65 eurodance hardtune psola";
+            m.keywords = "euro blue 98 eurodance hardtune psola staircase";
             break;
         default:
             break;
@@ -217,8 +217,8 @@ inline PresetMeta userPresetMeta(const robovox::UserPresetProfile& profile) {
         m.category = SoundCategory::TuneAndFx;
         m.tagline = v.rationaleSummary.isNotEmpty()
                         ? v.rationaleSummary
-                        : juce::String("1997 raw auto-tune zero-hysteresis kero voice");
-        m.lineage = juce::String::fromUTF8("Antares 1997 \xe2\x80\xa2 KeroTune97");
+                        : juce::String("1997 raw hard-snap zero-hysteresis kero voice");
+        m.lineage = juce::String::fromUTF8("1997 Hard Snap \xe2\x80\xa2 KeroTune97");
         m.tip = juce::String::fromUTF8("ROBOT=Retune速度 / STEP RATE=Tracking雑さ / EDGE=裏返り質感 / KEYボタンで音階ロック。");
     } else {
         m.tagline = v.rationaleSummary.isNotEmpty()

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIYACAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSI1IiBwcmVzZXRJZD0icHJpbWF0ZV9hbWJpZW50IiBwcmVzZXROYW1lPSIwNjogUFJJTUFURSBBTUJJRU5UICgzeE9TQykiPjxQQVJBTSBpZD0iY2FycmllciIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0iY2hhcmFjdGVyIiB2YWx1ZT0iMS4wIi8+PFBBUkFNIGlkPSJjaG9ydXMiIHZhbHVlPSIwLjI4MDAwMDAwMTE5MjA5MjkiLz48UEFSQU0gaWQ9ImNvbnNvbmFudCIgdmFsdWU9IjAuNDAwMDAwMDA1OTYwNDY0NSIvPjxQQVJBTSBpZD0iY3J1c2giIHZhbHVlPSIwLjQ3OTk5OTk4OTI3MTE2MzkiLz48UEFSQU0gaWQ9ImRhdGFyYXRlIiB2YWx1ZT0iMzQuMCIvPjxQQVJBTSBpZD0iZm9ybWFudCIgdmFsdWU9Ii0wLjk5OTk5OTc2MTU4MTQyMDkiLz48UEFSQU0gaWQ9Im1peCIgdmFsdWU9IjEuMCIvPjxQQVJBTSBpZD0ibW9kZSIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0ib3V0cHV0IiB2YWx1ZT0iMS40MDAwMDAwOTUzNjc0MzIiLz48UEFSQU0gaWQ9InJlc29uYW5jZSIgdmFsdWU9IjExLjgwMDAwMDE5MDczNDg2Ii8+PFBBUkFNIGlkPSJyb2JvdCIgdmFsdWU9IjAuOTQ5OTk5OTg4MDc5MDcxIi8+PC9ST0JPVk9YNjQ+AA==</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>06: PRIMATE AMBIENT (3xOSC)</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

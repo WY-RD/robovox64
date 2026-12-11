@@ -10,7 +10,7 @@ if(APPLE)
     endif()
 endif()
 
-project(Robovox64 VERSION 3.4.0 LANGUAGES C CXX)
+project(Robovox64 VERSION 3.4.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

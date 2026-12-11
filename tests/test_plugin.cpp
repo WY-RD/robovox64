@@ -138,24 +138,24 @@ void testPresets() {
     RobovoxAudioProcessor p;
     check(p.getNumPrograms() == robovox::kNumPresets && robovox::kNumPresets == 16, "preset count == 16");
     check(p.getCurrentProgram() == 0, "initial preset index == 0");
-    check(p.getProgramName(1) == "02: ELECTRONIC APEMAN", "preset 1 name == 02: ELECTRONIC APEMAN");
-    check(p.getProgramName(2) == "03: APEMAN OPEN (CLASSIC)", "preset 2 name == 03: APEMAN OPEN (CLASSIC)");
-    check(p.getProgramName(3) == "04: APEMAN TUBE (CLEAN CHIP)", "preset 3 name == 04: APEMAN TUBE (CLEAN CHIP)");
-    check(p.getProgramName(4) == "05: APEMAN GRIT (CHIP)", "preset 4 name == 05: APEMAN GRIT (CHIP)");
-    check(p.getProgramName(5) == "06: APEMAN AMBIENT (3xOSC)", "preset 5 name == 06: APEMAN AMBIENT (3xOSC)");
-    check(p.getProgramName(10) == "11: DIGITAL LOVE", "preset 10 name == 11: DIGITAL LOVE");
-    check(p.getProgramName(11) == "12: DANCE FLOOR", "preset 11 name == 12: DANCE FLOOR");
-    check(p.getProgramName(12) == "13: COMPUTER LOVE FM", "preset 12 name == 13: COMPUTER LOVE FM");
-    check(p.getProgramName(13) == "14: RYDEEN JOA", "preset 13 name == 14: RYDEEN JOA");
-    check(p.getProgramName(14) == "15: HARDER BETTER TALKER", "preset 14 name == 15: HARDER BETTER TALKER");
-    check(p.getProgramName(15) == "16: BLUE DA BA DEE", "preset 15 name == 16: BLUE DA BA DEE");
+    check(p.getProgramName(1) == "02: CYBER PRIMATE", "preset 1 name == 02: CYBER PRIMATE");
+    check(p.getProgramName(2) == "03: PRIMATE OPEN (CLASSIC)", "preset 2 name == 03: PRIMATE OPEN (CLASSIC)");
+    check(p.getProgramName(3) == "04: PRIMATE TUBE (CLEAN CHIP)", "preset 3 name == 04: PRIMATE TUBE (CLEAN CHIP)");
+    check(p.getProgramName(4) == "05: PRIMATE GRIT (CHIP)", "preset 4 name == 05: PRIMATE GRIT (CHIP)");
+    check(p.getProgramName(5) == "06: PRIMATE AMBIENT (3xOSC)", "preset 5 name == 06: PRIMATE AMBIENT (3xOSC)");
+    check(p.getProgramName(10) == "11: LOVE DIGITAL", "preset 10 name == 11: LOVE DIGITAL");
+    check(p.getProgramName(11) == "12: FUNK FLOOR TB", "preset 11 name == 12: FUNK FLOOR TB");
+    check(p.getProgramName(12) == "13: MAINFRAME LOVE FM", "preset 12 name == 13: MAINFRAME LOVE FM");
+    check(p.getProgramName(13) == "14: THUNDER GOD CRY", "preset 13 name == 14: THUNDER GOD CRY");
+    check(p.getProgramName(14) == "15: FASTER STRONGER LPC", "preset 14 name == 15: FASTER STRONGER LPC");
+    check(p.getProgramName(15) == "16: EURO BLUE 98", "preset 15 name == 16: EURO BLUE 98");
 
     auto* carrierParam = dynamic_cast<juce::AudioParameterChoice*>(p.state().getParameter(robovox::param::kCarrier));
     check(carrierParam != nullptr, "kCarrier AudioParameterChoice exists in APVTS layout");
     if (carrierParam != nullptr) {
-        check(carrierParam->choices.size() == 8 && carrierParam->choices[5] == "KORG RES" &&
-                  carrierParam->choices[6] == "DIGITECH TALKER" && carrierParam->choices[7] == "EURO VOCALIST",
-              "kCarrier has 8 choices with KORG RES [5], DIGITECH TALKER [6], EURO VOCALIST [7]");
+        check(carrierParam->choices.size() == 8 && carrierParam->choices[5] == "3-BAND RES" &&
+                  carrierParam->choices[6] == "LPC-24 TALK" && carrierParam->choices[7] == "EURO VOCALIST",
+              "kCarrier has 8 choices with 3-BAND RES [5], LPC-24 TALK [6], EURO VOCALIST [7]");
     }
 
     // Verify every factory preset [0..14] loads exact RobovoxPresets.h parameters into APVTS & engine.
@@ -322,8 +322,8 @@ void testPresets() {
     p.setCurrentProgram(-5);
     check(p.getCurrentProgram() == 0, "setCurrentProgram(-5) clamps to 0 (01: STUDIO DEFAULT)");
     p.setCurrentProgram(999);
-    check(p.getCurrentProgram() == 15 && p.getProgramName(p.getCurrentProgram()) == "16: BLUE DA BA DEE",
-          "setCurrentProgram(999) clamps to 15 (16: BLUE DA BA DEE)");
+    check(p.getCurrentProgram() == 15 && p.getProgramName(p.getCurrentProgram()) == "16: EURO BLUE 98",
+          "setCurrentProgram(999) clamps to 15 (16: EURO BLUE 98)");
 
     // Editor & PresetSelector integration test for all 15 presets.
     p.setCurrentProgram(0);
@@ -377,21 +377,21 @@ void testPresets() {
 
 constexpr std::array<const char*, robovox::kNumPresets> kPresetSlugs{{
     "01_studio_default",
-    "02_electronic_apeman",
-    "03_apeman_open",
-    "04_apeman_tube",
-    "05_apeman_grit",
-    "06_apeman_ambient",
-    "07_apeman_midi",
-    "08_electric_cafe",
-    "09_votrax_raw",
-    "10_kling_klang_strings",
-    "11_digital_love",
-    "12_dance_floor",
-    "13_computer_love",
-    "14_rydeen_joa",
-    "15_harder_better_talker",
-    "16_blue_da_ba_dee"
+    "02_cyber_primate",
+    "03_primate_open",
+    "04_primate_tube",
+    "05_primate_grit",
+    "06_primate_ambient",
+    "07_primate_midi",
+    "08_techno_bistro",
+    "09_phoneme_raw",
+    "10_dusseldorf_strings",
+    "11_love_digital",
+    "12_funk_floor",
+    "13_mainframe_love",
+    "14_thunder_cry",
+    "15_faster_stronger",
+    "16_euro_blue"
 }};
 
 juce::String buildAuPresetXml(const juce::String& name, const juce::MemoryBlock& state) {
@@ -607,7 +607,7 @@ void testAbCompareAndGuides() {
           "VOICE SIZE drag gets a gentle magnetic detent at the +0.3 st morph boundary");
     setPlain(p, robovox::param::kFormant, 0.5f);
     ed->setTouchExplainPreview(3);
-    check(ed->display().state().cliffBadge == "-> DIGI LOVE FADING", "VOICE SIZE inside +0.3..+0.8 shows -> DIGI LOVE FADING");
+    check(ed->display().state().cliffBadge == "-> LOVE DIGI FADING", "VOICE SIZE inside +0.3..+0.8 shows -> LOVE DIGI FADING");
     ed->setTouchExplainPreview(-1);
 
     ed->presetSelector().selectPreset(1);  // 02: ELECTRONIC APEMAN (RETRO, chorus 0)
@@ -1331,13 +1331,13 @@ void testPresetBrowserAndLiveAudition() {
     ed->setProfilerDrawerOpen(false);
     check(ed->getHeight() == 420, "v3.3: closing drawers restores 760x420");
 
-    ed->toggleFavoritePreset("digital_love");
-    check(ed->isFavoritePreset("digital_love"), "v3.3: favorite star toggles on");
+    ed->toggleFavoritePreset("love_digital");
+    check(ed->isFavoritePreset("love_digital"), "v3.3: favorite star toggles on");
     ed->presetBrowserDrawer().setCategory(robovox::ui::SoundCategory::Favorites);
     ed->setPresetBrowserOpen(true);
     check(ed->presetBrowserDrawer().filteredIndices().size() == 1, "v3.3: Favorites category filters to starred preset");
     ed->presetBrowserDrawer().setCategory(robovox::ui::SoundCategory::All);
-    ed->toggleFavoritePreset("digital_love");
+    ed->toggleFavoritePreset("love_digital");
     ed->setPresetBrowserOpen(false);
 
     // MIDI WAIT suppressed while auditioning MANUAL preset.
@@ -1359,13 +1359,13 @@ void testKeroTune97ProfileAndState() {
     tmpDir.createDirectory();
     robovox::UserPresetManager::setDirectoryOverride(tmpDir);
 
-    const auto srcFile = tmpDir.getChildFile("19_kero_tune_1997_cher.rvxprofile.json");
+    const auto srcFile = tmpDir.getChildFile("19_kero_tune_1997_hard.rvxprofile.json");
     const char* kKeroJson = R"JSON({
       "schema_version": 2,
-      "id": "19_kero_tune_1997_cher",
+      "id": "19_kero_tune_1997_hard",
       "name": "USER: 19 KERO TUNE 97",
-      "shortName": "KERO 97 CHER",
-      "source_ref": { "title": "Cher 1998 Reference", "duration_sec": 3.0 },
+      "shortName": "KERO 97 HARD",
+      "source_ref": { "title": "Late-90s Hard Snap Reference", "duration_sec": 3.0 },
       "selected_variant": 0,
       "variants": [
         {

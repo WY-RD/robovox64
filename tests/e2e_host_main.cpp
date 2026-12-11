@@ -168,21 +168,21 @@ int resolvePresetAlias(const juce::String& name) {
     struct Entry { const char* key; int idx; };
     static constexpr Entry kTable[] = {
         {"default", 0}, {"studio", 0}, {"01", 0},
-        {"apeman", 1}, {"electronic_apeman", 1}, {"bartos", 1}, {"02", 1},
-        {"apeman_open", 2}, {"apeman_direct", 2}, {"apeman_classic", 2}, {"03", 2},
-        {"apeman_tube", 3}, {"apeman_clean", 3}, {"04", 3},
-        {"apeman_grit", 4}, {"05", 4},
-        {"apeman_ambient", 5}, {"06", 5},
-        {"apeman_midi", 6}, {"07", 6},
-        {"electric_cafe", 7}, {"musique", 7}, {"08", 7},
-        {"votrax_raw", 8}, {"votrax", 8}, {"09", 8},
-        {"kling_klang", 9}, {"strings", 9}, {"10", 9},
-        {"digital_love", 10}, {"daft_punk", 10}, {"discovery", 10}, {"digi_love", 10}, {"11", 10},
-        {"dance_floor", 11}, {"zapp", 11}, {"roger", 11}, {"troutman", 11}, {"12", 11},
-        {"computer_love", 12}, {"fm_talkbox", 12}, {"comp_love", 12}, {"13", 12},
-        {"rydeen_joa", 13}, {"rydeen", 13}, {"ymo", 13}, {"joa", 13}, {"14", 13},
-        {"harder_better", 14}, {"hbfs", 14}, {"talker", 14}, {"digitech", 14}, {"nuvo", 14}, {"lpc24", 14}, {"15", 14},
-        {"blue_da_ba_dee", 15}, {"blue", 15}, {"blue65", 15}, {"im_blue", 15}, {"eiffel", 15}, {"eiffel65", 15}, {"vocalist", 15}, {"16", 15},
+        {"cyber_primate", 1}, {"apeman", 1}, {"electronic_apeman", 1}, {"bartos", 1}, {"02", 1},
+        {"primate_open", 2}, {"apeman_open", 2}, {"apeman_direct", 2}, {"apeman_classic", 2}, {"03", 2},
+        {"primate_tube", 3}, {"apeman_tube", 3}, {"apeman_clean", 3}, {"04", 3},
+        {"primate_grit", 4}, {"apeman_grit", 4}, {"05", 4},
+        {"primate_ambient", 5}, {"apeman_ambient", 5}, {"06", 5},
+        {"primate_midi", 6}, {"apeman_midi", 6}, {"07", 6},
+        {"techno_bistro", 7}, {"electric_cafe", 7}, {"musique", 7}, {"08", 7},
+        {"phoneme_raw", 8}, {"votrax_raw", 8}, {"votrax", 8}, {"09", 8},
+        {"dusseldorf_strings", 9}, {"kling_klang", 9}, {"strings", 9}, {"10", 9},
+        {"love_digital", 10}, {"digital_love", 10}, {"daft_punk", 10}, {"discovery", 10}, {"digi_love", 10}, {"11", 10},
+        {"funk_floor", 11}, {"dance_floor", 11}, {"zapp", 11}, {"roger", 11}, {"troutman", 11}, {"12", 11},
+        {"mainframe_love", 12}, {"computer_love", 12}, {"fm_talkbox", 12}, {"comp_love", 12}, {"13", 12},
+        {"thunder_cry", 13}, {"rydeen_joa", 13}, {"rydeen", 13}, {"ymo", 13}, {"joa", 13}, {"14", 13},
+        {"faster_stronger", 14}, {"harder_better", 14}, {"hbfs", 14}, {"talker", 14}, {"digitech", 14}, {"nuvo", 14}, {"lpc24", 14}, {"15", 14},
+        {"euro_blue", 15}, {"blue_da_ba_dee", 15}, {"blue", 15}, {"blue65", 15}, {"im_blue", 15}, {"eiffel", 15}, {"eiffel65", 15}, {"vocalist", 15}, {"16", 15},
     };
     for (const auto& e : kTable) {
         if (name.equalsIgnoreCase(e.key)) return e.idx;
@@ -409,21 +409,21 @@ bool paramValuesMatch(juce::AudioPluginInstance& plugin, const std::vector<float
 
 constexpr const char* kPresetSlugs[robovox::kNumPresets] = {
     "01_studio_default",
-    "02_electronic_apeman",
-    "03_apeman_open",
-    "04_apeman_tube",
-    "05_apeman_grit",
-    "06_apeman_ambient",
-    "07_apeman_midi",
-    "08_electric_cafe",
-    "09_votrax_raw",
-    "10_kling_klang_strings",
-    "11_digital_love",
-    "12_dance_floor",
-    "13_computer_love",
-    "14_rydeen_joa",
-    "15_harder_better_talker",
-    "16_blue_da_ba_dee"
+    "02_cyber_primate",
+    "03_primate_open",
+    "04_primate_tube",
+    "05_primate_grit",
+    "06_primate_ambient",
+    "07_primate_midi",
+    "08_techno_bistro",
+    "09_phoneme_raw",
+    "10_dusseldorf_strings",
+    "11_love_digital",
+    "12_funk_floor",
+    "13_mainframe_love",
+    "14_thunder_cry",
+    "15_faster_stronger",
+    "16_euro_blue"
 };
 
 int exportVstPresets(const HostOptions& o) {

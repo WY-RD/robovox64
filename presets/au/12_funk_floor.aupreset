@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIWYCAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSIxMSIgcHJlc2V0SWQ9ImZ1bmtfZmxvb3IiIHByZXNldE5hbWU9IjEyOiBGVU5LIEZMT09SIFRCIj48UEFSQU0gaWQ9ImNhcnJpZXIiIHZhbHVlPSIzLjAiLz48UEFSQU0gaWQ9ImNoYXJhY3RlciIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0iY2hvcnVzIiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJjb25zb25hbnQiIHZhbHVlPSIwLjQxOTk5OTk4Njg4Njk3ODEiLz48UEFSQU0gaWQ9ImNydXNoIiB2YWx1ZT0iMC4yODAwMDAwMDExOTIwOTI5Ii8+PFBBUkFNIGlkPSJkYXRhcmF0ZSIgdmFsdWU9IjExMi4wIi8+PFBBUkFNIGlkPSJmb3JtYW50IiB2YWx1ZT0iLTAuMTk5OTk5ODA5MjY1MTM2NyIvPjxQQVJBTSBpZD0ibWl4IiB2YWx1ZT0iMS4wIi8+PFBBUkFNIGlkPSJtb2RlIiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJvdXRwdXQiIHZhbHVlPSIwLjM5OTk5OTYxODUzMDI3MzQiLz48UEFSQU0gaWQ9InJlc29uYW5jZSIgdmFsdWU9IjExLjgwMDAwMDE5MDczNDg2Ii8+PFBBUkFNIGlkPSJyb2JvdCIgdmFsdWU9IjAuOTIwMDAwMDE2Njg5MzAwNSIvPjwvUk9CT1ZPWDY0PgA=</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>12: FUNK FLOOR TB</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

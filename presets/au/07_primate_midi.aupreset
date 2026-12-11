@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIYoCAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSI2IiBwcmVzZXRJZD0icHJpbWF0ZV9taWRpIiBwcmVzZXROYW1lPSIwNzogUFJJTUFURSBWT0NPREVSIChNSURJKSI+PFBBUkFNIGlkPSJjYXJyaWVyIiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJjaGFyYWN0ZXIiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9ImNob3J1cyIgdmFsdWU9IjAuMzYwMDAwMDE0MzA1MTE0NyIvPjxQQVJBTSBpZD0iY29uc29uYW50IiB2YWx1ZT0iMC4zNzk5OTk5OTUyMzE2Mjg0Ii8+PFBBUkFNIGlkPSJjcnVzaCIgdmFsdWU9IjAuNDAwMDAwMDA1OTYwNDY0NSIvPjxQQVJBTSBpZD0iZGF0YXJhdGUiIHZhbHVlPSI0Mi4wMDAwMDM4MTQ2OTcyNyIvPjxQQVJBTSBpZD0iZm9ybWFudCIgdmFsdWU9Ii0wLjYwMDAwMDE0MzA1MTE0NzUiLz48UEFSQU0gaWQ9Im1peCIgdmFsdWU9IjEuMCIvPjxQQVJBTSBpZD0ibW9kZSIgdmFsdWU9IjEuMCIvPjxQQVJBTSBpZD0ib3V0cHV0IiB2YWx1ZT0iMS40MDAwMDAwOTUzNjc0MzIiLz48UEFSQU0gaWQ9InJlc29uYW5jZSIgdmFsdWU9IjEwLjgwMDAwMDE5MDczNDg2Ii8+PFBBUkFNIGlkPSJyb2JvdCIgdmFsdWU9IjAuODk5OTk5OTc2MTU4MTQyMSIvPjwvUk9CT1ZPWDY0PgA=</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>07: PRIMATE VOCODER (MIDI)</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

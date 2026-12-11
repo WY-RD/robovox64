@@ -1,4 +1,4 @@
-// ROBOVOX-64 — Factory presets (Karl Bartos "Electronic Apeman", Kraftwerk "Electric Cafe", Votrax SC-01).
+// ROBOVOX-64 — Factory presets (generic hardware-inspired robot vocoder & vocal synthesis collection).
 // Pure C++20, zero heap allocation, shared by DSP engine, CLI, and JUCE AudioProcessor/Editor.
 #pragma once
 
@@ -39,11 +39,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             0.0f     // output (dB)
         }
     },
-    // 1: Karl Bartos "Electronic Apeman" — Deep Sub-Chest Resonance + Cold Mechanical Precision Speech Chip (Zero Plastic Tube)
+    // 1: Cyber Primate — Deep Sub-Chest Resonance + Cold Mechanical Precision Speech Chip (Zero Plastic Tube)
     {
-        "apeman",
-        "02: ELECTRONIC APEMAN",
-        "APEMAN",
+        "cyber_primate",
+        "02: CYBER PRIMATE",
+        "CYBER PRIMATE",
         RobovoxParams{
             Mode::Auto,
             Character::Retro,
@@ -58,11 +58,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             0.0f     // output (dB): authoritative deep level (~-3.5 dBFS peak, zero tanh clipping)
         }
     },
-    // 2: Open Direct "Electronic Apeman" — Natural Vocal-Tract Speech Chip (Zero Plastic Tube Hump)
+    // 2: Primate Open — Natural Vocal-Tract Speech Chip (Zero Plastic Tube Hump)
     {
-        "apeman_open",
-        "03: APEMAN OPEN (CLASSIC)",
-        "APEMAN OPEN",
+        "primate_open",
+        "03: PRIMATE OPEN (CLASSIC)",
+        "PRIMATE OPEN",
         RobovoxParams{
             Mode::Auto,
             Character::Retro,
@@ -77,11 +77,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             0.5f     // output (dB): balanced open loudness
         }
     },
-    // 3: Clean Tube-Resonant Chip "Electronic Apeman" (Speak & Spell / MacinTalk Clean LPC Resonator)
+    // 3: Primate Tube — Clean Tube-Resonant Chip (80s Plastic LPC Resonator)
     {
-        "apeman_tube",
-        "04: APEMAN TUBE (CLEAN CHIP)",
-        "APEMAN TUBE",
+        "primate_tube",
+        "04: PRIMATE TUBE (CLEAN CHIP)",
+        "PRIMATE TUBE",
         RobovoxParams{
             Mode::Auto,
             Character::Retro,
@@ -96,11 +96,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             0.2f     // output (dB)
         }
     },
-    // 4: Bone-Dry Gritty Chip "Electronic Apeman" (Driven Vintage 10-bit Speech LSI)
+    // 4: Primate Grit — Bone-Dry Gritty Chip (Driven Vintage 10-bit Speech LSI)
     {
-        "apeman_grit",
-        "05: APEMAN GRIT (CHIP)",
-        "APEMAN GRIT",
+        "primate_grit",
+        "05: PRIMATE GRIT (CHIP)",
+        "PRIMATE GRIT",
         RobovoxParams{
             Mode::Auto,
             Character::Retro,
@@ -115,11 +115,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             0.9f     // output (dB)
         }
     },
-    // 5: Karl Bartos "Electronic Apeman" Ambient 3xOsc Studio Mix
+    // 5: Primate Ambient — 3xOsc Studio Mix
     {
-        "apeman_ambient",
-        "06: APEMAN AMBIENT (3xOSC)",
-        "APEMAN AMB",
+        "primate_ambient",
+        "06: PRIMATE AMBIENT (3xOSC)",
+        "PRIMATE AMB",
         RobovoxParams{
             Mode::Auto,
             Character::Retro,
@@ -134,11 +134,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             1.4f     // output (dB)
         }
     },
-    // 6: "Electronic Apeman" Chorus / Melodic MIDI Polyphonic Vocoder (3x Osc sub-saw + detuned pulse)
+    // 6: Primate Vocoder (MIDI) — Melodic MIDI Polyphonic Vocoder (3x Osc sub-saw + detuned pulse)
     {
-        "apeman_midi",
-        "07: APEMAN VOCODER (MIDI)",
-        "APEMAN MIDI",
+        "primate_midi",
+        "07: PRIMATE VOCODER (MIDI)",
+        "PRIMATE MIDI",
         RobovoxParams{
             Mode::Manual,
             Character::Retro,
@@ -153,11 +153,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             1.4f     // output (dB)
         }
     },
-    // 7: Kraftwerk "Electric Cafe" 1986 ("Musique Non Stop" / "Boing Boom Tschak" / "The Telephone Call")
+    // 7: Techno Bistro 1986 — Crisp Dusseldorf Electro Staccato Matrix
     {
-        "electric_cafe",
-        "08: ELECTRIC CAFE 1986",
-        "ELEC CAFE",
+        "techno_bistro",
+        "08: TECHNO BISTRO 86",
+        "TECH BISTRO",
         RobovoxParams{
             Mode::Auto,
             Character::Retro,
@@ -172,11 +172,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             1.4f     // output (dB)
         }
     },
-    // 8: Pure Kling Klang Robovox / Votrax SC-01 Hardware Speech Chip (+180 cents small plastic speaker)
+    // 8: Pure Hardware Phoneme Speech IC (+180 cents small plastic speaker)
     {
-        "votrax_raw",
-        "09: VOTRAX SC-01 RAW",
-        "VOTRAX RAW",
+        "phoneme_raw",
+        "09: PHONEME IC-01 RAW",
+        "PHONEME RAW",
         RobovoxParams{
             Mode::Auto,
             Character::Retro,
@@ -191,11 +191,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             0.6f     // output (dB)
         }
     },
-    // 9: Lush Polyphonic Singing Vocoder Choir (Roland VP-330 8'+4' Divide-Down Strings + MN3004 Ensemble)
+    // 9: Dusseldorf Strings — Lush Polyphonic Singing Vocoder Choir (Divide-Down Strings + Ensemble)
     {
-        "kling_klang",
-        "10: KLING KLANG STRINGS",
-        "KK STRINGS",
+        "dusseldorf_strings",
+        "10: DUSSELDORF STRINGS",
+        "DUS STRINGS",
         RobovoxParams{
             Mode::Manual,
             Character::Modern,
@@ -210,11 +210,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             0.6f     // output (dB)
         }
     },
-    // 10: Daft Punk "Digital Love" (2001 Discovery) — Glossy French-Touch Diatonic Vocalist + Talkbox-Saw Vocoder
+    // 10: Love Digital — Glossy French-Touch Diatonic Vocalist + Talkbox-Saw Vocoder
     {
-        "digital_love",
-        "11: DIGITAL LOVE",
-        "DIGI LOVE",
+        "love_digital",
+        "11: LOVE DIGITAL",
+        "LOVE DIGI",
         RobovoxParams{
             Mode::Auto,
             Character::Modern,
@@ -229,11 +229,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             1.0f     // output (dB)
         }
     },
-    // 11: Zapp & Roger Troutman "Dance Floor" (1982 Zapp II) — Minimoog VCO + EV 1823M + 1.6m Vinyl Tube Talkbox
+    // 11: Funk Floor TB — Analog 3-VCO + Compression Driver + 1.6m Vinyl Tube Talkbox
     {
-        "dance_floor",
-        "12: DANCE FLOOR",
-        "DANCE FLOOR",
+        "funk_floor",
+        "12: FUNK FLOOR TB",
+        "FUNK FLOOR",
         RobovoxParams{
             Mode::Auto,
             Character::Modern,
@@ -249,11 +249,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             CarrierModel::MoogTalk  // Engine 1
         }
     },
-    // 12: Kraftwerk / Zapp "Computer Love FM" — Yamaha DX100 4-Op FM Talkbox Saw + 1.6m Vinyl Tube Talkbox
+    // 12: Mainframe Love FM — 4-Op FM Talkbox Saw + 1.6m Vinyl Tube Talkbox
     {
-        "computer_love",
-        "13: COMPUTER LOVE FM",
-        "COMP LOVE",
+        "mainframe_love",
+        "13: MAINFRAME LOVE FM",
+        "MAINFRAME FM",
         RobovoxParams{
             Mode::Auto,
             Character::Modern,
@@ -269,11 +269,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             CarrierModel::Dx100Fm   // Engine 2
         }
     },
-    // 13: YMO "Rydeen" (1979 Solid State Survivor) — Haruomi Hosono KORG PS-3100 KLM-62 Formant Cry ("Joa!")
+    // 13: Thunder God Cry — 1979 3-Band Vactrol Formant Cry Resonator
     {
-        "rydeen_joa",
-        "14: RYDEEN JOA",
-        "RYDEEN JOA",
+        "thunder_cry",
+        "14: THUNDER GOD CRY",
+        "THUNDER CRY",
         RobovoxParams{
             Mode::Auto,
             Character::Modern,
@@ -289,11 +289,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             CarrierModel::KorgFormant  // Engine 5
         }
     },
-    // 14: Daft Punk "Harder, Better, Faster, Stronger" (2001 Discovery) — DigiTech Talker (ADSP-2186 24-Order LPC NuVo)
+    // 14: Faster Stronger LPC — 24-Order All-Pole LPC Wideband Talker
     {
-        "harder_better",
-        "15: HARDER BETTER TALKER",
-        "HBFS TALKER",
+        "faster_stronger",
+        "15: FASTER STRONGER LPC",
+        "FAST LPC",
         RobovoxParams{
             Mode::Auto,
             Character::Modern,
@@ -309,11 +309,11 @@ inline constexpr std::array<RobovoxPreset, kNumPresets> kPresets{{
             CarrierModel::DigitechTalker  // Engine 6
         }
     },
-    // 15: Eiffel 65 "Blue (Da Ba Dee)" (1998 Eurodance) — DigiTech MIDI Vocalist / IVL TD-PSOLA Harmonizer
+    // 15: Euro Blue 98 — 1998 Eurodance TD-PSOLA Staircase Harmonizer
     {
-        "blue_da_ba_dee",
-        "16: BLUE DA BA DEE",
-        "BLUE 65",
+        "euro_blue",
+        "16: EURO BLUE 98",
+        "EURO BLUE",
         RobovoxParams{
             Mode::Auto,
             Character::Modern,
@@ -356,45 +356,79 @@ inline int findPresetIndex(std::string_view query) noexcept {
         const int idx = query[0] - '0';
         return idx < kNumPresets ? idx : -1;
     }
-    if (query == "10" && kNumPresets >= 10) {
-        return 9;
-    }
-    if ((query == "11" || iequalsAscii(query, "daft_punk") || iequalsAscii(query, "daft punk") ||
-         iequalsAscii(query, "discovery") || iequalsAscii(query, "digi_love")) && kNumPresets >= 11) {
-        return 10;
-    }
-    if ((query == "12" || iequalsAscii(query, "dance_floor") || iequalsAscii(query, "dance floor") ||
-         iequalsAscii(query, "zapp") || iequalsAscii(query, "roger") || iequalsAscii(query, "troutman")) && kNumPresets >= 12) {
-        return 11;
-    }
-    if ((query == "13" || iequalsAscii(query, "computer_love") || iequalsAscii(query, "computer love") ||
-         iequalsAscii(query, "fm_talkbox") || iequalsAscii(query, "comp_love")) && kNumPresets >= 13) {
-        return 12;
-    }
-    if ((query == "14" || iequalsAscii(query, "rydeen_joa") || iequalsAscii(query, "rydeen joa") ||
-         iequalsAscii(query, "rydeen") || iequalsAscii(query, "ymo") || iequalsAscii(query, "joa") ||
-         iequalsAscii(query, "ps3100") || iequalsAscii(query, "korg")) && kNumPresets >= 14) {
-        return 13;
-    }
-    if ((query == "15" || iequalsAscii(query, "harder_better") || iequalsAscii(query, "harder better") ||
-         iequalsAscii(query, "hbfs") || iequalsAscii(query, "talker") || iequalsAscii(query, "digitech") ||
-         iequalsAscii(query, "digitech_talker") || iequalsAscii(query, "nuvo") || iequalsAscii(query, "lpc24")) && kNumPresets >= 15) {
-        return 14;
-    }
-    if ((query == "16" || iequalsAscii(query, "blue_da_ba_dee") || iequalsAscii(query, "blue da ba dee") ||
-         iequalsAscii(query, "blue") || iequalsAscii(query, "blue65") || iequalsAscii(query, "im_blue") ||
-         iequalsAscii(query, "im blue") || iequalsAscii(query, "i'm blue") || iequalsAscii(query, "eiffel") ||
-         iequalsAscii(query, "eiffel65") || iequalsAscii(query, "eiffel_65") || iequalsAscii(query, "da_ba_dee") ||
-         iequalsAscii(query, "vocalist")) && kNumPresets >= 16) {
-        return 15;
+    if (iequalsAscii(query, "apeman") || iequalsAscii(query, "electronic apeman") ||
+        iequalsAscii(query, "electronic_apeman") || iequalsAscii(query, "bartos")) {
+        return 1;
     }
     if (iequalsAscii(query, "apeman_open") || iequalsAscii(query, "apeman open") ||
         iequalsAscii(query, "apeman_direct") || iequalsAscii(query, "apeman direct") ||
         iequalsAscii(query, "open_chip") || iequalsAscii(query, "apeman_classic")) {
         return 2;
     }
-    if (iequalsAscii(query, "apeman_clean") || iequalsAscii(query, "apeman clean") || iequalsAscii(query, "clean_chip")) {
+    if (iequalsAscii(query, "apeman_tube") || iequalsAscii(query, "apeman tube") ||
+        iequalsAscii(query, "apeman_clean") || iequalsAscii(query, "apeman clean") ||
+        iequalsAscii(query, "clean_chip")) {
         return 3;
+    }
+    if (iequalsAscii(query, "apeman_grit") || iequalsAscii(query, "apeman grit")) {
+        return 4;
+    }
+    if (iequalsAscii(query, "apeman_ambient") || iequalsAscii(query, "apeman ambient")) {
+        return 5;
+    }
+    if (iequalsAscii(query, "apeman_midi") || iequalsAscii(query, "apeman midi")) {
+        return 6;
+    }
+    if (iequalsAscii(query, "electric_cafe") || iequalsAscii(query, "electric cafe") ||
+        iequalsAscii(query, "08: electric cafe 1986")) {
+        return 7;
+    }
+    if (iequalsAscii(query, "votrax_raw") || iequalsAscii(query, "votrax raw") ||
+        iequalsAscii(query, "09: votrax sc-01 raw")) {
+        return 8;
+    }
+    if (iequalsAscii(query, "kling_klang") || iequalsAscii(query, "kling klang") ||
+        iequalsAscii(query, "10: kling klang strings")) {
+        return 9;
+    }
+    if ((query == "10" || iequalsAscii(query, "dusseldorf")) && kNumPresets >= 10) {
+        return 9;
+    }
+    if ((query == "11" || iequalsAscii(query, "love_digital") || iequalsAscii(query, "digital_love") ||
+         iequalsAscii(query, "11: digital love") || iequalsAscii(query, "daft_punk") ||
+         iequalsAscii(query, "daft punk") || iequalsAscii(query, "discovery") ||
+         iequalsAscii(query, "digi_love")) && kNumPresets >= 11) {
+        return 10;
+    }
+    if ((query == "12" || iequalsAscii(query, "funk_floor") || iequalsAscii(query, "dance_floor") ||
+         iequalsAscii(query, "dance floor") || iequalsAscii(query, "12: dance floor") ||
+         iequalsAscii(query, "zapp") || iequalsAscii(query, "roger") || iequalsAscii(query, "troutman")) && kNumPresets >= 12) {
+        return 11;
+    }
+    if ((query == "13" || iequalsAscii(query, "mainframe_love") || iequalsAscii(query, "computer_love") ||
+         iequalsAscii(query, "computer love") || iequalsAscii(query, "13: computer love fm") ||
+         iequalsAscii(query, "fm_talkbox") || iequalsAscii(query, "comp_love")) && kNumPresets >= 13) {
+        return 12;
+    }
+    if ((query == "14" || iequalsAscii(query, "thunder_cry") || iequalsAscii(query, "rydeen_joa") ||
+         iequalsAscii(query, "rydeen joa") || iequalsAscii(query, "14: rydeen joa") ||
+         iequalsAscii(query, "rydeen") || iequalsAscii(query, "ymo") || iequalsAscii(query, "joa") ||
+         iequalsAscii(query, "ps3100") || iequalsAscii(query, "korg")) && kNumPresets >= 14) {
+        return 13;
+    }
+    if ((query == "15" || iequalsAscii(query, "faster_stronger") || iequalsAscii(query, "harder_better") ||
+         iequalsAscii(query, "harder better") || iequalsAscii(query, "15: harder better talker") ||
+         iequalsAscii(query, "hbfs") || iequalsAscii(query, "talker") || iequalsAscii(query, "digitech") ||
+         iequalsAscii(query, "digitech_talker") || iequalsAscii(query, "nuvo") || iequalsAscii(query, "lpc24")) && kNumPresets >= 15) {
+        return 14;
+    }
+    if ((query == "16" || iequalsAscii(query, "euro_blue") || iequalsAscii(query, "blue_da_ba_dee") ||
+         iequalsAscii(query, "blue da ba dee") || iequalsAscii(query, "16: blue da ba dee") ||
+         iequalsAscii(query, "blue") || iequalsAscii(query, "blue65") || iequalsAscii(query, "im_blue") ||
+         iequalsAscii(query, "im blue") || iequalsAscii(query, "i'm blue") || iequalsAscii(query, "eiffel") ||
+         iequalsAscii(query, "eiffel65") || iequalsAscii(query, "eiffel_65") || iequalsAscii(query, "da_ba_dee") ||
+         iequalsAscii(query, "vocalist")) && kNumPresets >= 16) {
+        return 15;
     }
     for (int i = 0; i < kNumPresets; ++i) {
         if (iequalsAscii(query, kPresets[static_cast<std::size_t>(i)].id) ||

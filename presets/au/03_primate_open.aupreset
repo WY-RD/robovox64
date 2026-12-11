@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIV8CAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSIyIiBwcmVzZXRJZD0icHJpbWF0ZV9vcGVuIiBwcmVzZXROYW1lPSIwMzogUFJJTUFURSBPUEVOIChDTEFTU0lDKSI+PFBBUkFNIGlkPSJjYXJyaWVyIiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJjaGFyYWN0ZXIiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9ImNob3J1cyIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0iY29uc29uYW50IiB2YWx1ZT0iMC4zNzk5OTk5OTUyMzE2Mjg0Ii8+PFBBUkFNIGlkPSJjcnVzaCIgdmFsdWU9IjAuMTgwMDAwMDA3MTUyNTU3NCIvPjxQQVJBTSBpZD0iZGF0YXJhdGUiIHZhbHVlPSIyOC4wIi8+PFBBUkFNIGlkPSJmb3JtYW50IiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJtaXgiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9Im1vZGUiIHZhbHVlPSIwLjAiLz48UEFSQU0gaWQ9Im91dHB1dCIgdmFsdWU9IjAuNTAwMDAwOTUzNjc0MzE2NCIvPjxQQVJBTSBpZD0icmVzb25hbmNlIiB2YWx1ZT0iNi4xOTk5OTk4MDkyNjUxMzciLz48UEFSQU0gaWQ9InJvYm90IiB2YWx1ZT0iMC45NTk5OTk5Nzg1NDIzMjc5Ii8+PC9ST0JPVk9YNjQ+AA==</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>03: PRIMATE OPEN (CLASSIC)</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

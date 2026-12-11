@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIWsCAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSI0IiBwcmVzZXRJZD0icHJpbWF0ZV9ncml0IiBwcmVzZXROYW1lPSIwNTogUFJJTUFURSBHUklUIChDSElQKSI+PFBBUkFNIGlkPSJjYXJyaWVyIiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJjaGFyYWN0ZXIiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9ImNob3J1cyIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0iY29uc29uYW50IiB2YWx1ZT0iMC4zNzk5OTk5OTUyMzE2Mjg0Ii8+PFBBUkFNIGlkPSJjcnVzaCIgdmFsdWU9IjAuNjIwMDAwMDA0NzY4MzcxNiIvPjxQQVJBTSBpZD0iZGF0YXJhdGUiIHZhbHVlPSIyOC4wIi8+PFBBUkFNIGlkPSJmb3JtYW50IiB2YWx1ZT0iMC42OTk5OTkzMzI0Mjc5Nzg1Ii8+PFBBUkFNIGlkPSJtaXgiIHZhbHVlPSIxLjAiLz48UEFSQU0gaWQ9Im1vZGUiIHZhbHVlPSIwLjAiLz48UEFSQU0gaWQ9Im91dHB1dCIgdmFsdWU9IjAuODk5OTk5ODU2OTQ4ODUyNSIvPjxQQVJBTSBpZD0icmVzb25hbmNlIiB2YWx1ZT0iMTQuMzk5OTk5NjE4NTMwMjciLz48UEFSQU0gaWQ9InJvYm90IiB2YWx1ZT0iMC45NTk5OTk5Nzg1NDIzMjc5Ii8+PC9ST0JPVk9YNjQ+AA==</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>05: PRIMATE GRIT (CHIP)</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

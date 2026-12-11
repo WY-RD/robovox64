@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "id": "19_kero_tune_1997_cher",
+  "id": "19_kero_tune_1997_hard",
   "name": "USER: 19 KERO TUNE 97",
-  "shortName": "KERO 97 CHER",
+  "shortName": "KERO 97 HARD",
   "source_ref": {
-    "title": "ROBOVOX-64 v3.1 Early Auto-Tune (Cher 1998 Reference)",
+    "title": "ROBOVOX-64 v3.4 Late-90s Hard Pitch-Snap Showcase",
     "duration_sec": 3.0
   },
   "selected_variant": 0,
@@ -32,7 +32,7 @@
         "output": 0.0
       },
       "rationale": {
-        "summary": "1997-98 Antares ATR-1 / Believe F# Major 0ms instant staircase snap with ratio^1.0 formant flip",
+        "summary": "Late-90s diva F# Major 0ms instant staircase snap with ratio^1.0 formant flip",
         "gap_flags": []
       }
     },
@@ -113,7 +113,7 @@
         "output": 0.0
       },
       "rationale": {
-        "summary": "Slightly softer T-Pain style glide with optional stereo widening",
+        "summary": "Slightly softer 2000s R&B pitch glide with optional stereo widening",
         "gap_flags": []
       }
     }

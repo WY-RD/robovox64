@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<data></data>
+	<key>jucePluginState</key>
+	<data>VkMyIX8CAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk9CT1ZPWDY0IHByZXNldEluZGV4PSIxNCIgcHJlc2V0SWQ9ImZhc3Rlcl9zdHJvbmdlciIgcHJlc2V0TmFtZT0iMTU6IEZBU1RFUiBTVFJPTkdFUiBMUEMiPjxQQVJBTSBpZD0iY2FycmllciIgdmFsdWU9IjYuMCIvPjxQQVJBTSBpZD0iY2hhcmFjdGVyIiB2YWx1ZT0iMC4wIi8+PFBBUkFNIGlkPSJjaG9ydXMiIHZhbHVlPSIwLjE1OTk5OTk5NjQyMzcyMTMiLz48UEFSQU0gaWQ9ImNvbnNvbmFudCIgdmFsdWU9IjAuMzQwMDAwMDAzNTc2Mjc4NyIvPjxQQVJBTSBpZD0iY3J1c2giIHZhbHVlPSIwLjE4MDAwMDAwNzE1MjU1NzQiLz48UEFSQU0gaWQ9ImRhdGFyYXRlIiB2YWx1ZT0iMTc1LjAiLz48UEFSQU0gaWQ9ImZvcm1hbnQiIHZhbHVlPSIwLjE0OTk5OTE0MTY5MzExNTIiLz48UEFSQU0gaWQ9Im1peCIgdmFsdWU9IjEuMCIvPjxQQVJBTSBpZD0ibW9kZSIgdmFsdWU9IjAuMCIvPjxQQVJBTSBpZD0ib3V0cHV0IiB2YWx1ZT0iMC43OTk5OTg1MjE4MDQ4MDk2Ii8+PFBBUkFNIGlkPSJyZXNvbmFuY2UiIHZhbHVlPSIxMC4xOTk5OTk4MDkyNjUxNCIvPjxQQVJBTSBpZD0icm9ib3QiIHZhbHVlPSIwLjg3OTk5OTk5NTIzMTYyODQiLz48L1JPQk9WT1g2ND4A</data>
+	<key>manufacturer</key>
+	<integer>1249015411</integer>
+	<key>name</key>
+	<string>15: FASTER STRONGER LPC</string>
+	<key>subtype</key>
+	<integer>1383487028</integer>
+	<key>type</key>
+	<integer>1635085670</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>

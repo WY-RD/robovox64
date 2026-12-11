@@ -1,7 +1,7 @@
-# ROBOVOX-64 製品技術仕様書 (Technical Specification v3.4.0)
+# ROBOVOX-64 製品技術仕様書 (Technical Specification v3.4.1)
 
 - **プロダクト名**: ROBOVOX-64 (Model RV-64)
-- **確定バージョン**: **v3.4.0**（`KeroTune97Engine` 1997年式初期 Auto-Tune 風ケロボイス + 18+ Sound Preset Browser Drawer + Live Engine Preset Audition + Auto-MIDI Chord Injector + Interactive `CATALOG.html` + Bundled ONNX MDX-Net + Guided 3s My Voice Calibration Wizard + Ear-First Song-to-Robot + Carrier-Optional 4層 DSP + 16ファクトリープリセット + `.rvxprofile.json` v2 + 4スキン統合UI）
+- **確定バージョン**: **v3.4.1**（汎用プリセット名・キャリアラベル統一 + Windows/Linux クロスプラットフォーム対応 + `KeroTune97Engine` 1997年式ハードスナップケロボイス + 18+ Sound Preset Browser Drawer + Live Engine Preset Audition + Auto-MIDI Chord Injector + Interactive `CATALOG.html` + Bundled ONNX MDX-Net + Guided 3s My Voice Calibration Wizard + Ear-First Song-to-Robot + Carrier-Optional 4層 DSP + 16ファクトリープリセット + `.rvxprofile.json` v2 + 4スキン統合UI）
 - **開発元**: Jarvis Lab (`Manufacturer: Jrvs` / `Plugin Code: Rv64` / `AU Type: aumf`)
 - **対応フォーマット**: VST3 / Audio Unit (`aumf`) / Standalone App / CLI (`robovox_cli`)
 - **対応環境**: macOS 12.0+ Universal Binary（Apple Silicon `arm64` + Intel `x86_64`）、サンプルレート 44.1–192 kHz、任意ブロック長（1サンプル含む）

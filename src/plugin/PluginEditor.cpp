@@ -156,16 +156,16 @@ juce::String bandLabel(int k) {
 juce::String resolveCarrierReadout(int modelIndex, const std::array<float, 7>& weights, Colour& ledCol) {
     if (modelIndex == 1) { ledCol = colours::turquoise;   return "LOCK: 3xOSC"; }
     if (modelIndex == 2) { ledCol = colours::ruby;        return "LOCK: CHIP"; }
-    if (modelIndex == 3) { ledCol = colours::amber;       return "LOCK: MOOG"; }
-    if (modelIndex == 4) { ledCol = colours::cyan;        return "LOCK: DX100"; }
-    if (modelIndex == 5) { ledCol = colours::ymoGold;     return "KORG RES"; }
+    if (modelIndex == 3) { ledCol = colours::amber;       return "LOCK: VCO TB"; }
+    if (modelIndex == 4) { ledCol = colours::cyan;        return "LOCK: 4-OP FM"; }
+    if (modelIndex == 5) { ledCol = colours::ymoGold;     return "3-BAND RES"; }
     if (modelIndex == 6) { ledCol = colours::talkerGreen; return "LOCK: TALKER"; }
     if (modelIndex == 7) { ledCol = colours::eiffelBlue;  return "LOCK: VOCAL"; }
     if (weights[6] > 0.35f) { ledCol = colours::eiffelBlue;  return "AUTO: VOCALIST"; }
     if (weights[5] > 0.35f) { ledCol = colours::talkerGreen; return "AUTO: TALKER"; }
-    if (weights[4] > 0.35f) { ledCol = colours::ymoGold;     return "AUTO: KORG"; }
-    if (weights[3] > 0.35f) { ledCol = colours::cyan;    return "AUTO: DX100"; }
-    if (weights[2] > 0.35f) { ledCol = colours::amber;   return "AUTO: MOOG"; }
+    if (weights[4] > 0.35f) { ledCol = colours::ymoGold;     return "AUTO: RES3"; }
+    if (weights[3] > 0.35f) { ledCol = colours::cyan;    return "AUTO: 4-OP FM"; }
+    if (weights[2] > 0.35f) { ledCol = colours::amber;   return "AUTO: VCO TB"; }
     if (weights[1] > 0.35f) { ledCol = colours::ruby;    return "AUTO: CHIP"; }
     ledCol = colours::turquoise;
     return "AUTO: 3xOSC";
@@ -187,8 +187,8 @@ Colour presetLedColour(int index) {
 }
 
 const char* carrierLongName(robovox::CarrierModel model) {
-    static constexpr std::array<const char*, 8> kNames{{"AUTO MORPH", "3xOSC / VP-330", "SPEECH LSI", "MINIMOOG TB",
-                                                        "DX100 4-OP FM", "KORG PS-3100", "TALKER LPC-24",
+    static constexpr std::array<const char*, 8> kNames{{"AUTO MORPH", "3xOSC / STRINGS", "SPEECH LSI", "ANALOG VCO TB",
+                                                        "4-OP FM TB", "POLY RESONATOR", "TALKER LPC-24",
                                                         "EURO VOCALIST"}};
     const int idx = std::clamp(static_cast<int>(model), 0, 7);
     return kNames[static_cast<std::size_t>(idx)];
@@ -802,12 +802,12 @@ void CarrierSelector::mouseDown(const juce::MouseEvent& e) {
     }
     juce::PopupMenu menu;
     menu.addItem(1, "AUTO (PRESET MORPH)", true, modelIndex_ == 0);
-    menu.addItem(2, "3xOSC / VP-330 ENS", true, modelIndex_ == 1);
-    menu.addItem(3, "SPEECH LSI (TMS/SC-01)", true, modelIndex_ == 2);
-    menu.addItem(4, "MINIMOOG VCO TALKBOX", true, modelIndex_ == 3);
-    menu.addItem(5, "YAMAHA DX100 4-OP FM", true, modelIndex_ == 4);
-    menu.addItem(6, "KORG RES (PS-3100 KLM-62)", true, modelIndex_ == 5);
-    menu.addItem(7, "DIGITECH TALKER (LPC-24)", true, directMode_ == 0 && modelIndex_ == 6);
+    menu.addItem(2, "3xOSC / VINTAGE STRINGS", true, modelIndex_ == 1);
+    menu.addItem(3, "SPEECH LSI (80S LPC)", true, modelIndex_ == 2);
+    menu.addItem(4, "ANALOG VCO TALKBOX", true, modelIndex_ == 3);
+    menu.addItem(5, "4-OP FM TALKBOX", true, modelIndex_ == 4);
+    menu.addItem(6, "POLY 3-BAND RESONATOR", true, modelIndex_ == 5);
+    menu.addItem(7, "WIDEBAND TALKER (LPC-24)", true, directMode_ == 0 && modelIndex_ == 6);
     menu.addItem(8, "EURO VOCALIST (TD-PSOLA)", true, directMode_ == 0 && modelIndex_ == 7);
     if (onDirectEngineSelected) {
         menu.addSectionHeader("DIRECT & HYBRID ENGINES (v3.0)");
@@ -815,7 +815,7 @@ void CarrierSelector::mouseDown(const juce::MouseEvent& e) {
         menu.addItem(10, "SAMPLING GLITCH (CARRIER-LESS)", true, directMode_ == 2);
         menu.addItem(11, "METALLIC DROID (RING + COMB)", true, directMode_ == 3);
         menu.addItem(12, "DUAL HYBRID (CARRIER + PSOLA)", true, directMode_ == 4);
-        menu.addItem(13, "KEROTUNE 97 (EARLY AUTOTUNE)", true, directMode_ == 5);
+        menu.addItem(13, "KEROTUNE 97 (HARD SNAP)", true, directMode_ == 5);
     }
 
     juce::Component::SafePointer<CarrierSelector> safeThis(this);
@@ -869,9 +869,9 @@ void CarrierSelector::paint(Graphics& g) {
     } pills[7] = {
         {"3X", colours::turquoise, weights_[0]},
         {"CH", colours::ruby, weights_[1]},
-        {"MG", colours::amber, weights_[2]},
+        {"TB", colours::amber, weights_[2]},
         {"FM", colours::cyan, weights_[3]},
-        {"KG", colours::ymoGold, weights_[4]},
+        {"R3", colours::ymoGold, weights_[4]},
         {"TK", colours::talkerGreen, weights_[5]},
         {"VL", colours::eiffelBlue, weights_[6]}
     };
@@ -1344,9 +1344,9 @@ void TelemetryDisplay::paintStatus(Graphics& g, Rectangle<float> area) const {
     const std::array<StatusItem, 7> botItems{{
         {"3xO", colours::turquoise, state_.osc3xMorph},
         {"CHIP", colours::ruby, state_.chipMorph},
-        {"MOOG", colours::amber, state_.moogMorph},
-        {"DX100", colours::cyan, state_.dx100Morph},
-        {"KORG", colours::ymoGold, state_.korgMorph},
+        {"VCO", colours::amber, state_.moogMorph},
+        {"4OP", colours::cyan, state_.dx100Morph},
+        {"RES3", colours::ymoGold, state_.korgMorph},
         {"TALK", colours::talkerGreen, state_.talkerMorph},
         {"VOC", colours::eiffelBlue, state_.vocalistMorph}
     }};
@@ -3434,9 +3434,9 @@ juce::String RobovoxAudioProcessorEditor::cliffWarning(int knobIndex) const {
     if (juce::roundToInt(apvts.getRawParameterValue(robovox::param::kCarrier)->load()) != 0) return {};
     const bool retro = apvts.getRawParameterValue(robovox::param::kCharacter)->load() >= 0.5f;
     if (knobIndex == kVoiceSizeKnob && !retro) {
-        // Digital Love is live only while STEP RATE and CHORUS also sit in its window.
+        // Love Digital morph is live only while STEP RATE and CHORUS also sit in its window.
         const bool othersOn = robovox::RobovoxEngine::computeDigitalLove(knobPlain(2), 1.0f, knobPlain(kChorusKnob)) > 0.0f;
-        if (othersOn && knobPlain(kVoiceSizeKnob) < 0.8f) return "-> DIGI LOVE FADING";
+        if (othersOn && knobPlain(kVoiceSizeKnob) < 0.8f) return "-> LOVE DIGI FADING";
     }
     if (knobIndex == kChorusKnob && retro) {
         const float chorus = knobPlain(kChorusKnob);
@@ -3740,23 +3740,23 @@ void RobovoxAudioProcessorEditor::updateReadout(robovox::ui::TelemetryDisplay::S
         s.pathBadge = "TD-PSOLA + MIDI";
         s.engineColour = robovox::ui::colours::eiffelBlue;
     } else if (talkerActive) {
-        s.engineBadge = "[LPC-24 NUVO]";
-        s.pathBadge = "PCM3001E + BYPASS";
+        s.engineBadge = "[LPC-24 TALK]";
+        s.pathBadge = "18B + BYPASS";
         s.engineColour = robovox::ui::colours::talkerGreen;
     } else if (korgActive) {
-        s.engineBadge = "[KORG RES]";
-        s.pathBadge = "KLM-62 + QS-1";
+        s.engineBadge = "[3-BAND RES]";
+        s.pathBadge = "3-BAND + SWIRL";
         s.engineColour = robovox::ui::colours::ymoGold;
     } else if (fmM > 0.5f) {
-        s.engineBadge = "[DX100 4-OP]";
+        s.engineBadge = "[4-OP FM]";
         s.pathBadge = "TUBE 1.6M + VCA";
         s.engineColour = robovox::ui::colours::cyan;
     } else if (dfM > 0.5f) {
-        s.engineBadge = "[MINIMOOG TB]";
+        s.engineBadge = "[ANALOG TB]";
         s.pathBadge = "TUBE 1.6M + VCA";
         s.engineColour = robovox::ui::colours::amber;
     } else if (chipM > 0.5f) {
-        s.engineBadge = "[TMS/SC-01]";
+        s.engineBadge = "[SPEECH LSI]";
         s.pathBadge = "S&H + 12B DAC";
         s.engineColour = robovox::ui::colours::ruby;
     } else if (dlM > 0.5f) {
