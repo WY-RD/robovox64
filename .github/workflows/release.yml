@@ -59,7 +59,7 @@ jobs:
       - name: Build & test DSP core and CLI
         shell: pwsh
         run: |
-          cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DROBOVOX_BUILD_PLUGIN=OFF
+          cmake -S . -B build -A x64 -DROBOVOX_BUILD_PLUGIN=OFF
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cmake --build build --config Release --parallel
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -69,7 +69,7 @@ jobs:
       - name: Build & test JUCE VST3 and Standalone plugin
         shell: pwsh
         run: |
-          cmake -S . -B build-plugin -G "Visual Studio 17 2022" -A x64 -DROBOVOX_BUILD_PLUGIN=ON
+          cmake -S . -B build-plugin -A x64 -DROBOVOX_BUILD_PLUGIN=ON
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cmake --build build-plugin --config Release --parallel
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
